@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T03:12:23.093Z",
+  "generatedAt": "2026-11-29T01:57:24.076Z",
   "dataDateRange": {
     "start": "28daysAgo",
     "end": "today"
@@ -293,16 +293,16 @@
       "slug": "contact-net-kounyu-guide",
       "title": "コンタクトレンズはネットで買える？処方箋なしでも大丈夫？完全ガイド",
       "metrics": {
-        "sessions": 9,
-        "bounceRate": 0.5555555555555556,
-        "avgSessionDuration": 38.85658788888889,
+        "sessions": 10,
+        "bounceRate": 0.5,
+        "avgSessionDuration": 36.665664,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション9件・affiliate_clickゼロ"
+        "セッション10件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 4,
@@ -327,16 +327,16 @@
       "slug": "enkintsuyo-contact-guide",
       "title": "遠近両用コンタクトレンズとは？老眼が始まった人向け完全ガイド2026",
       "metrics": {
-        "sessions": 9,
+        "sessions": 10,
         "bounceRate": 0,
-        "avgSessionDuration": 140.89846444444444,
+        "avgSessionDuration": 137.7380099,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション9件・affiliate_clickゼロ"
+        "セッション10件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 4,
@@ -361,16 +361,16 @@
       "slug": "dailies-total1-vs-oasys",
       "title": "dailies-total1-vs-oasys",
       "metrics": {
-        "sessions": 8,
-        "bounceRate": 0.5,
-        "avgSessionDuration": 44.384226625,
+        "sessions": 9,
+        "bounceRate": 0.5555555555555556,
+        "avgSessionDuration": 27.341584555555553,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション8件・affiliate_clickゼロ"
+        "セッション9件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 4,
@@ -420,40 +420,6 @@
         "関連する楽天またはA8アフィリエイトリンクを記事内に追加する"
       ],
       "status": "未対応",
-      "business": "lens-navi",
-      "priority": "low",
-      "source": "auto-ga4"
-    },
-    {
-      "path": "/column/contact-shoshinsha-tsukehazushi-care-2026",
-      "slug": "contact-shoshinsha-tsukehazushi-care-2026",
-      "title": "contact-shoshinsha-tsukehazushi-care-2026",
-      "metrics": {
-        "sessions": 6,
-        "bounceRate": 0.5,
-        "avgSessionDuration": 83.69320133333333,
-        "affiliateClicks": 0
-      },
-      "flags": [
-        "no_affiliate_clicks"
-      ],
-      "flagLabels": [
-        "セッション6件・affiliate_clickゼロ"
-      ],
-      "analysis": {
-        "h2Count": 5,
-        "h3Count": 18,
-        "hasAffiliateLinks": true,
-        "ctaCount": 2,
-        "contentChars": 102849
-      },
-      "causes": [
-        "affiliate_clickイベントが未計測。GA4計測が最近実装されたためデータ蓄積中の可能性がある"
-      ],
-      "suggestions": [
-        "GA4リアルタイムレポートでリンクを1件クリックし、affiliate_clickイベントが記録されるか確認する"
-      ],
-      "status": "様子見",
       "business": "lens-navi",
       "priority": "low",
       "source": "auto-ga4"
