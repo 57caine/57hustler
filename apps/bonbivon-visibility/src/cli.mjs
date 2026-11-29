@@ -7,7 +7,7 @@ import { approve, clearFailure, dispatch, manualFileAdapter } from './dispatch.m
 import { fileLedger } from './ledger.mjs';
 import { diffAgainstMaster, detectDuplicates } from './diff.mjs';
 import { findExpired, generateDraft } from './drafts.mjs';
-import { buildJarvisTaskSpec, checkExistingAuth } from './integrations.mjs';
+import { buildJarvisTaskSpec, checkExistingAuth, freePermissionChecklist } from './integrations.mjs';
 import { exportForAudit, exportForDelivery, validateMaster } from './master.mjs';
 import { compute } from './metrics.mjs';
 import { resolveOptions } from './safety.mjs';
@@ -151,7 +151,7 @@ async function run({ command, flags }) {
     case 'channels':
       return CHANNEL_CAPABILITIES;
     case 'auth-check':
-      return checkExistingAuth(process.env);
+      return { ...checkExistingAuth(process.env), freePermissions: freePermissionChecklist() };
     case 'jarvis-spec':
       return buildJarvisTaskSpec({ checkedAt: need(flags, 'checked-at') });
     default:
