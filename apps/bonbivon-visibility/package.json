@@ -1,0 +1,14 @@
+{
+  "name": "@57hustler/bonbivon-visibility",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ボンビボン LLMO・MEO・SEO 集客基盤（Issue #257）。dry-run既定・公開禁止・追加課金0・依存なし・ネットワークなし。",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "check:master": "node src/cli.mjs master-check --master data/store-master.seed.json",
+    "check:diff": "node src/cli.mjs diff --master data/store-master.seed.json --observations data/observations.seed.json --listings data/listings.seed.json",
+    "check:visibility": "node src/cli.mjs visibility --master data/store-master.seed.json"
+  },
+  "engines": { "node": ">=22" }
+}
