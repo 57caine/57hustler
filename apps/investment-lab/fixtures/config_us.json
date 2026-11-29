@@ -1,0 +1,16 @@
+{
+  "market": "US_EQUITY",
+  "label": "FIXTURE demo values. Not validated safety standards (amounts in USD cents).",
+  "account": { "initialCashMinor": 10000000 },
+  "costs": { "feeBps": 5, "minFeeMinor": 100, "spreadBps": 10, "slippageBps": 5 },
+  "risk": {
+    "maxOrderValueMinor": 6000000,
+    "maxPositionValueMinor": 6000000,
+    "maxDailyLossMinor": 500000,
+    "maxDrawdownBps": 1500,
+    "staleAfterMs": 1209600000
+  },
+  "sizing": { "fractionBps": 5000 },
+  "data": { "maxJumpBps": 3000 },
+  "report": { "regimeWindowBars": 20, "regimeThresholdBps": 300 }
+}

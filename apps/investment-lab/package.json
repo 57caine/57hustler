@@ -1,0 +1,14 @@
+{
+  "name": "@57hustler/investment-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "JARVIS Investment Lab: paper-trading and backtest research sandbox. No real orders, no network, no dependencies.",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "fixtures": "node tools/generate-fixtures.mjs",
+    "demo:jp": "node src/cli.mjs backtest --bars fixtures/jp_bars.csv --meta fixtures/jp_bars.meta.json --calendar fixtures/calendar_jp_2024.json --config fixtures/config_jp.json --strategy sma_cross --fast 5 --slow 20",
+    "demo:us": "node src/cli.mjs backtest --bars fixtures/us_bars.csv --meta fixtures/us_bars.meta.json --calendar fixtures/calendar_us_2024.json --config fixtures/config_us.json --strategy sma_cross --fast 5 --slow 20"
+  },
+  "engines": { "node": ">=22" }
+}

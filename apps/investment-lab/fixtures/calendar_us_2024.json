@@ -1,0 +1,15 @@
+{
+  "market": "US_EQUITY",
+  "tz": "America/New_York",
+  "open": "09:30",
+  "close": "16:00",
+  "holidays": [
+    "2024-01-01", "2024-01-15", "2024-02-19", "2024-03-29", "2024-05-27",
+    "2024-06-19", "2024-07-04", "2024-09-02", "2024-11-28", "2024-12-25"
+  ],
+  "earlyCloses": { "2024-07-03": "13:00", "2024-11-29": "13:00", "2024-12-24": "13:00" },
+  "coverage": { "from": "2024-01-01", "to": "2024-12-31" },
+  "source": "FIXTURE: hand-entered for tests; NOT an authoritative exchange calendar. Verify against the exchange's published calendar before using real data.",
+  "license": "none (hand-written test data)",
+  "isFixture": true
+}
