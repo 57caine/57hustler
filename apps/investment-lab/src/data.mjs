@@ -67,7 +67,7 @@ export function buildDataset({ rows, meta, calendar, config, corporateActions = 
   const err = (code, line, detail) => issues.push({ severity: 'error', code, line, detail });
   const warn = (code, line, detail) => issues.push({ severity: 'warning', code, line, detail });
 
-  const splitDates = new Set(corporateActions.filter((a) => a.type === 'split').map((a) => a.exDate));
+  const splitDates = new Set(corporateActions.filter((a) => a.type === 'split' && rows.some((r) => r.symbol === a.symbol)).map((a) => a.exDate));
   const parsed = [];
 
   for (const row of rows) {
@@ -151,6 +151,14 @@ export function buildDataset({ rows, meta, calendar, config, corporateActions = 
     deduped.push(b);
   }
 
+  // availableAt は eventTime と同順で単調非減少でなければならない（時点整合ビューの前提）。
+  // 違反は黙って並べ替えず拒否する（過去バーの a が後のバーの a より遅い＝公表順が逆転している）。
+  for (let i = 1; i < deduped.length; i += 1) {
+    if (deduped[i].a < deduped[i - 1].a) {
+      err('AVAILABLE_AT_NOT_MONOTONIC', deduped[i].line, `availableAt ${msToIso(deduped[i].a)} is earlier than the previous bar's ${msToIso(deduped[i - 1].a)}; publication order must follow eventTime order`);
+    }
+  }
+
   for (let i = 1; i < deduped.length; i += 1) {
     const prev = deduped[i - 1];
     const b = deduped[i];
@@ -215,17 +223,13 @@ export function assertUsable(dataset) {
  * 約定価格は常に未調整の生バーから決まる。
  */
 export function createPointInTime(bars, corporateActions, calendar) {
-  const splits = corporateActions.filter((a) => a.type === 'split');
+  const symbols = new Set(bars.map((b) => b.symbol));
+  // 銘柄が異なる企業行動は混ぜない（別銘柄の分割で価格を調整してしまうのを防ぐ）
+  const splits = corporateActions.filter((a) => a.type === 'split' && symbols.has(a.symbol));
   return Object.freeze({
     asOf(tMs) {
-      let lo = 0;
-      let hi = bars.length;
-      while (lo < hi) {
-        const mid = (lo + hi) >> 1;
-        if (bars[mid].a <= tMs) lo = mid + 1;
-        else hi = mid;
-      }
-      const slice = bars.slice(0, lo);
+      // 二分探索は a が単調な場合しか正しくないため使わない。各バーの a <= tMs を直接確認する（O(n)）。
+      const slice = bars.filter((b) => b.a <= tMs);
       const today = calendar.localDate(tMs);
       const known = splits.filter((s) => s.exDate <= today);
       if (known.length === 0) return Object.freeze(slice);

@@ -62,13 +62,19 @@ export function holdStrategy() {
   });
 }
 
-/** ベンチマーク用: 初回の判断で買い、以後は保有し続ける。 */
+/**
+ * ベンチマーク用: 評価開始後の最初に取引可能な判断で買い、以後は保有し続ける。
+ * 「最初のバー」ではなく「未保有ならいつでも」を条件にするため、ウォームアップ区間（履歴のみのバー）があっても
+ * 評価開始時に買う。リスク拒否・欠損で約定しなかった場合は、約定するまで以降の判断ごとに再試行する（再試行方針）。
+ * 同一注文が二重に出ることはない: 買い注文は次バー始値で約定または拒否され、次の判断前に結果が確定するため。
+ * これは同じ費用・同じリスク上限の買い持ちであり、実際の市場指数ではない。
+ */
 export function buyAndHoldStrategy() {
   return Object.freeze({
     meta: { name: 'buy_and_hold', params: {} },
     decide({ view, position }) {
-      return baseDecision(position === 0 && view.length === 1 ? 'buy' : 'hold', view, {
-        hypothesis: 'ベンチマーク: 最初のバーで買い、以後保有する',
+      return baseDecision(position === 0 ? 'buy' : 'hold', view, {
+        hypothesis: 'ベンチマーク: 評価開始後の最初の取引可能な判断で買い、以後保有する（拒否時は約定まで再試行）',
         falsification: '現金保有を下回る',
         invalidation: '常時有効（比較対象のため）',
       });

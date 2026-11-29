@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { makeRunner, runBacktest } from '../src/backtest.mjs';
-import { decideAdoption } from '../src/improve.mjs';
+import { decideAdoption, validationFromReport } from '../src/improve.mjs';
 import { smaCrossStrategy } from '../src/strategy.mjs';
 import { chronologicalSplit, createHoldoutVault, selectParams, walkForward } from '../src/validation.mjs';
 import { SIX_BARS, datasetFromOhlc, jpCalendar, loadFixtureDataset, testConfig } from './helpers.mjs';
@@ -111,8 +111,14 @@ test('ウォークフォワード: データが短い・窓指定が不正なら
   assert.throws(() => walkForward({ bars, trainLen: 80, testLen: 0, grid: GRID, makeStrategy, runner }), (e) => e.code === 'WALK_FORWARD_INVALID');
 });
 
+const H1 = 'a'.repeat(64);
+const H2 = 'b'.repeat(64);
+const val = (totalPnlMinor, maxDrawdownBps, trades, over = {}) => ({
+  totalPnlMinor, maxDrawdownBps, trades, evalFromMs: 1_700_000_000_000, lastBar: '2024-06-28', dataHash: H1, configHash: H2, ...over,
+});
+
 test('改善ゲート: 合格基準が未設定・不完全なら旧戦略を維持（自動反映なし）', () => {
-  const v = (pnl, dd, trades) => ({ validation: { totalPnlMinor: pnl, maxDrawdownBps: dd, trades } });
+  const v = (pnl, dd, trades) => ({ validation: val(pnl, dd, trades) });
   const incumbent = { name: 'old', ...v(100, 500, 10) };
   const candidate = { name: 'new', ...v(10_000, 100, 20) };
   for (const criteria of [undefined, {}, { minPnlImprovementMinor: 1 }, { minPnlImprovementMinor: 1, maxDrawdownBps: 1000, minTrades: 1.5 }]) {
@@ -123,9 +129,9 @@ test('改善ゲート: 合格基準が未設定・不完全なら旧戦略を維
 
 test('改善ゲート: ホールドアウトの隔離が確認できなければ旧戦略を維持', () => {
   const criteria = { minPnlImprovementMinor: 1, maxDrawdownBps: 1000, minTrades: 1 };
-  const good = { validation: { totalPnlMinor: 999, maxDrawdownBps: 1, trades: 5 } };
+  const good = { validation: val(999, 1, 5) };
   for (const touched of [true, undefined, 'maybe']) {
-    const r = decideAdoption({ incumbent: { name: 'old', validation: { totalPnlMinor: 0, maxDrawdownBps: 1, trades: 5 } }, candidate: { name: 'new', ...good }, criteria, holdoutTouchedDuringTuning: touched });
+    const r = decideAdoption({ incumbent: { name: 'old', validation: val(0, 1, 5) }, candidate: { name: 'new', ...good }, criteria, holdoutTouchedDuringTuning: touched });
     assert.equal(r.decision, 'keep_incumbent');
     assert.equal(r.reason, 'HOLDOUT_NOT_CONFIRMED_ISOLATED');
   }
@@ -133,12 +139,12 @@ test('改善ゲート: ホールドアウトの隔離が確認できなければ
 
 test('改善ゲート: 不合格は理由つきで旧戦略を維持。合格しても人手レビュー対象止まりで自動反映しない', () => {
   const criteria = { minPnlImprovementMinor: 500, maxDrawdownBps: 800, minTrades: 5 };
-  const inc = { name: 'old', validation: { totalPnlMinor: 1000, maxDrawdownBps: 700, trades: 8 } };
-  const worse = decideAdoption({ incumbent: inc, candidate: { name: 'c1', validation: { totalPnlMinor: 1200, maxDrawdownBps: 900, trades: 3 } }, criteria, holdoutTouchedDuringTuning: false });
+  const inc = { name: 'old', validation: val(1000, 700, 8) };
+  const worse = decideAdoption({ incumbent: inc, candidate: { name: 'c1', validation: val(1200, 900, 3) }, criteria, holdoutTouchedDuringTuning: false });
   assert.equal(worse.decision, 'keep_incumbent');
   assert.equal(worse.reason, 'CRITERIA_NOT_MET');
   assert.equal(worse.failed.length, 3);
-  const better = decideAdoption({ incumbent: inc, candidate: { name: 'c2', validation: { totalPnlMinor: 1600, maxDrawdownBps: 600, trades: 9 } }, criteria, holdoutTouchedDuringTuning: false });
+  const better = decideAdoption({ incumbent: inc, candidate: { name: 'c2', validation: val(1600, 600, 9) }, criteria, holdoutTouchedDuringTuning: false });
   assert.deepEqual([better.decision, better.autoApply], ['candidate_eligible_for_manual_review', false]);
   const missing = decideAdoption({ incumbent: inc, candidate: { name: 'c3' }, criteria, holdoutTouchedDuringTuning: false });
   assert.equal(missing.reason, 'MISSING_VALIDATION_RESULTS');
@@ -180,4 +186,51 @@ test('ユニバース: 廃止予定銘柄を保有したまま終わる場合は
     universe: { symbols: [{ symbol: 'T1', listedAt: '2000-01-01', delistedAt: '2024-04-08' }] }, windowTo: '2024-04-08',
   });
   assert.ok(r.survivorship.issues.some((i) => i.code === 'DELISTED_POSITION_NOT_LIQUIDATED'));
+});
+
+test('改善ゲート(P0回帰): validation={}・NaN/undefined/null/Infinity/負数/小数/範囲外はすべて旧戦略維持', () => {
+  const criteria = { minPnlImprovementMinor: 1, maxDrawdownBps: 100, minTrades: 1 };
+  const ok = { name: 'old', validation: val(0, 0, 1) };
+  // 以前は {} と {} が CRITERIA_MET になっていた
+  const empty = decideAdoption({ incumbent: { name: 'old', validation: {} }, candidate: { name: 'new', validation: {} }, criteria, holdoutTouchedDuringTuning: false });
+  assert.deepEqual([empty.decision, empty.reason, empty.autoApply], ['keep_incumbent', 'INVALID_VALIDATION_RESULTS', false]);
+  for (const bad of [NaN, undefined, null, Infinity, -Infinity, '5', 1.5]) {
+    for (const key of ['totalPnlMinor', 'maxDrawdownBps', 'trades', 'evalFromMs']) {
+      if (key === 'evalFromMs' && bad === null) continue; // null = 全期間評価（正当）
+      const r = decideAdoption({ incumbent: ok, candidate: { name: 'new', validation: val(100, 50, 5, { [key]: bad }) }, criteria, holdoutTouchedDuringTuning: false });
+      assert.equal(r.decision, 'keep_incumbent', `${key}=${String(bad)}`);
+      assert.equal(r.reason, 'INVALID_VALIDATION_RESULTS', `${key}=${String(bad)}`);
+    }
+  }
+  for (const over of [{ maxDrawdownBps: -1 }, { maxDrawdownBps: 10_001 }, { trades: -1 }, { dataHash: '' }, { configHash: 'xyz' }, { lastBar: '2024/06/28' }]) {
+    const r = decideAdoption({ incumbent: ok, candidate: { name: 'new', validation: val(100, 50, 5, over) }, criteria, holdoutTouchedDuringTuning: false });
+    assert.equal(r.reason, 'INVALID_VALIDATION_RESULTS', JSON.stringify(over));
+  }
+  for (const c of [{ minPnlImprovementMinor: NaN, maxDrawdownBps: 100, minTrades: 1 }, { minPnlImprovementMinor: -1, maxDrawdownBps: 100, minTrades: 1 },
+    { minPnlImprovementMinor: 1, maxDrawdownBps: 10_001, minTrades: 1 }, { minPnlImprovementMinor: 1, maxDrawdownBps: 100, minTrades: 0 }, { minPnlImprovementMinor: Infinity, maxDrawdownBps: 100, minTrades: 1 }]) {
+    const r = decideAdoption({ incumbent: ok, candidate: { name: 'new', validation: val(100, 50, 5) }, criteria: c, holdoutTouchedDuringTuning: false });
+    assert.equal(r.reason, 'NO_CRITERIA', JSON.stringify(c));
+  }
+});
+
+test('改善ゲート(P0回帰): 評価窓・データ・費用/設定ハッシュが異なる比較は採用しない', () => {
+  const criteria = { minPnlImprovementMinor: 1, maxDrawdownBps: 1000, minTrades: 1 };
+  const incumbent = { name: 'old', validation: val(0, 100, 5) };
+  const good = decideAdoption({ incumbent, candidate: { name: 'new', validation: val(500, 100, 5) }, criteria, holdoutTouchedDuringTuning: false });
+  assert.equal(good.decision, 'candidate_eligible_for_manual_review');
+  for (const over of [{ evalFromMs: 1_700_000_000_001 }, { lastBar: '2024-06-27' }, { dataHash: 'c'.repeat(64) }, { configHash: 'c'.repeat(64) }]) {
+    const r = decideAdoption({ incumbent, candidate: { name: 'new', validation: val(500, 100, 5, over) }, criteria, holdoutTouchedDuringTuning: false });
+    assert.deepEqual([r.decision, r.reason, r.autoApply], ['keep_incumbent', 'VALIDATION_NOT_COMPARABLE', false], JSON.stringify(over));
+  }
+});
+
+test('改善ゲート: validationFromReport は実行結果のハッシュと評価窓を引き継ぐ', () => {
+  const dataset = datasetFromOhlc({ startDate: '2024-04-01', ohlc: SIX_BARS, config: testConfig() });
+  const report = runBacktest({ dataset, calendar: jpCalendar(), config: testConfig(), strategy: smaCrossStrategy({ fast: 2, slow: 3 }), includeBenchmarks: false });
+  const v = validationFromReport(report);
+  assert.equal(v.dataHash, report.reproducibility.dataHash);
+  assert.equal(v.configHash, report.reproducibility.configHash);
+  assert.equal(v.lastBar, '2024-04-08');
+  const r = decideAdoption({ incumbent: { name: 'a', validation: v }, candidate: { name: 'b', validation: { ...v, totalPnlMinor: v.totalPnlMinor + 10 } }, criteria: { minPnlImprovementMinor: 1, maxDrawdownBps: 10_000, minTrades: 0 + 1 }, holdoutTouchedDuringTuning: false });
+  assert.equal(r.reason, v.trades >= 1 ? 'CRITERIA_MET' : 'CRITERIA_NOT_MET');
 });

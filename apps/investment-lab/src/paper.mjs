@@ -103,6 +103,15 @@ export function createPaperAccount({ config, calendar, risk, audit, corporateAct
     const price = order.side === 'buy' ? ref + adverse : Math.max(1, ref - adverse);
     const notional = order.qty * price;
     const fee = feeFor(notional);
+    if (!Number.isSafeInteger(price) || !Number.isSafeInteger(notional) || !Number.isSafeInteger(fee)) {
+      reject(order, 'fill', ['AMOUNT_NOT_SAFE_INTEGER'], bar.t);
+      return;
+    }
+    if (order.side === 'sell' && cash + notional - fee < 0) {
+      // 手数料が売却代金＋現金を上回る場合は負の残高になるため約定しない
+      reject(order, 'fill', ['SELL_FEE_EXCEEDS_PROCEEDS_AND_CASH'], bar.t);
+      return;
+    }
     const verdict = risk.evaluate(order, {
       stage: 'fill', nowMs: bar.t, latestBar: bar, marketOpen: calendar.isWithinSession(bar.t),
       priceMinor: price, estimatedFeeMinor: fee, account: snapshot(), seenOrderIds: seen,
@@ -143,6 +152,8 @@ export function createPaperAccount({ config, calendar, risk, audit, corporateAct
     }
     if (curDate !== bar.date) { dayStart = equity(); curDate = bar.date; }
     applyCorporateActions(bar);
+    // 約定前に保有を当日始値で評価し直す（窓開けの損失を約定時のリスク判定・日次損失・DDに反映。分割後は新数量×始値で整合）。
+    if (positions.has(bar.symbol)) lastClose.set(bar.symbol, bar.open);
     const due = pending.filter((o) => o.decidedAtMs <= bar.t);
     pending = pending.filter((o) => o.decidedAtMs > bar.t);
     for (const order of due) attemptFill(order, bar);

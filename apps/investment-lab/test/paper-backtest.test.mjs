@@ -97,7 +97,9 @@ test('監査ログ: ハッシュ連鎖が検証でき、1件の改変・削除�
   const r = run();
   const types = r.auditEvents.map((e) => e.type);
   for (const t of ['DECISION', 'ORDER_ACCEPTED', 'ORDER_FILLED']) assert.ok(types.includes(t), t);
-  assert.deepEqual(verifyAuditChain(r.auditEvents), { ok: true, headHash: r.reproducibility.auditHeadHash });
+  assert.deepEqual(verifyAuditChain(r.auditEvents), { ok: true, headHash: r.reproducibility.auditHeadHash, anchored: false });
+  assert.equal(verifyAuditChain(r.auditEvents, { expectedHeadHash: r.reproducibility.auditHeadHash, expectedCount: r.reproducibility.auditEventCount }).anchored, true);
+  assert.equal(verifyAuditChain(r.auditEvents.slice(0, -1), { expectedCount: r.reproducibility.auditEventCount }).ok, false);
   const tampered = r.auditEvents.map((e) => ({ ...e }));
   const fill = tampered.find((e) => e.type === 'ORDER_FILLED');
   fill.payload = { ...fill.payload, priceMinor: 1 };
@@ -322,4 +324,93 @@ test('レポート: 架空データは fixture_only と明記され、実デー�
   const real = runBacktest({ dataset, calendar: cal, config: testConfig(), strategy: holdStrategy() });
   assert.equal(real.meta.evidenceLevel, 'local_data_unverified');
   assert.ok(!real.meta.notes.some((n) => n.startsWith('架空データ')));
+});
+
+test('最大DD(P0回帰): 初期元本をピークに含める（初回から含み損でも0にならない）', () => {
+  const r = summarizeRun({ initialCashMinor: 10_000, equityCurve: [{ t: 1, equityMinor: 9_000 }], closedTrades: [], totals: { feesMinor: 0, spreadMinor: 0, slippageMinor: 0, dividendsMinor: 0 } });
+  assert.equal(r.maxDrawdownBps, 1000);
+  assert.equal(r.totalPnlMinor, -1000);
+  // 端数境界: 10,000→9,999 = 1bps、10,000→9,994 = 6bps（切り上げ境界なし: 0.06% = 6bps ちょうど）
+  const dd = (e) => summarizeRun({ initialCashMinor: 10_000, equityCurve: [{ t: 1, equityMinor: e }], closedTrades: [], totals: { feesMinor: 0, spreadMinor: 0, slippageMinor: 0, dividendsMinor: 0 } }).maxDrawdownBps;
+  assert.deepEqual([dd(9_999), dd(9_994), dd(10_000), dd(11_000)], [1, 6, 0, 0]);
+  // 損益ゼロ取引・空の曲線
+  assert.equal(summarizeRun({ initialCashMinor: 10_000, equityCurve: [], closedTrades: [], totals: { feesMinor: 0, spreadMinor: 0, slippageMinor: 0, dividendsMinor: 0 } }).maxDrawdownBps, 0);
+});
+
+test('買い持ち(P0回帰): ウォームアップ区間があっても評価開始時に買い、全期間と同等に比較できる', () => {
+  const dataset = datasetFromOhlc({ startDate: START, ohlc: SIX_BARS, config: testConfig() });
+  const base = { dataset, calendar: cal, config: testConfig() };
+  const warm = runBacktest({ ...base, strategy: holdStrategy(), evalFromMs: dataset.bars[2].t });
+  assert.ok(warm.benchmarks.buyAndHold.trades === 0 && warm.fills.length === 0); // hold戦略自体は取引なし
+  assert.equal(warm.benchmarks.buyAndHold.finalEquityMinor !== warm.benchmarks.buyAndHold.initialCashMinor, true, 'buy&hold must have traded (non-zero PnL)');
+  assert.ok(warm.benchmarks.buyAndHold.costs.totalMinor > 0, 'benchmark paid costs');
+  // 評価開始バー(3本目 4/3)の引け判断で買い、4/4始値で約定 → 全期間の買い(4/2始値約定)とは異なる価格
+  const full = runBacktest({ ...base, strategy: holdStrategy() });
+  assert.notEqual(warm.benchmarks.buyAndHold.finalEquityMinor, full.benchmarks.buyAndHold.finalEquityMinor);
+  assert.ok(full.benchmarks.buyAndHold.totalPnlMinor > 0);
+});
+
+test('買い持ち(P0回帰): リスク拒否時は約定まで再試行する方針で、拒否は記録され二重発注しない', () => {
+  const tight = testConfig({ risk: { maxOrderValueMinor: 1_000, maxPositionValueMinor: 1_000 } });
+  const dataset = datasetFromOhlc({ startDate: START, ohlc: SIX_BARS, config: tight });
+  const r = runBacktest({ dataset, calendar: cal, config: tight, strategy: holdStrategy() });
+  assert.equal(r.benchmarks.buyAndHold.trades, 0);
+  assert.equal(r.benchmarks.buyAndHold.totalPnlMinor, 0);
+  // 買い持ち側の拒否は benchmark の内部実行で発生。戦略(hold)側には拒否が出ない
+  assert.equal(r.rejections.length, 0);
+  const bh = runBacktest({ dataset, calendar: cal, config: tight, strategy: buyAndHoldStrategy(), includeBenchmarks: false });
+  assert.ok(bh.rejections.length >= 1, 'rejections are recorded, not silently dropped');
+  const ids = bh.rejections.map((x) => x.id);
+  assert.equal(new Set(ids).size, ids.length, 'no duplicate order ids');
+});
+
+test('買い持ち: 欠損バーの日をはさんでも、約定するまで再試行して最終的に保有する', () => {
+  const dataset = datasetFromOhlc({ startDate: START, ohlc: SIX_BARS.slice(0, 5), config: testConfig(), skipIndexes: [1] });
+  const r = runBacktest({ dataset, calendar: cal, config: testConfig(), strategy: buyAndHoldStrategy(), includeBenchmarks: false });
+  assert.equal(r.fills.length, 1);
+  assert.equal(r.fills[0].side, 'buy');
+});
+
+test('窓開け(P1回帰): 約定前に保有を始値で評価し、窓開け損失で日次損失上限に達していれば買いを拒否', () => {
+  const config = testConfig({ risk: { maxPositionValueMinor: 1_000_000, maxDailyLossMinor: 50_000 } });
+  // 1本目で買い→2本目始値で約定、2本目引け後にもう一度買い→3本目始値(窓開け下落)で約定判定
+  const ohlc = [[10000, 10000, 10000, 10000], [10000, 10000, 10000, 10000], [8000, 8000, 8000, 8000], [8000, 8000, 8000, 8000]];
+  const strategy = scriptedStrategy('double_buy', ({ view }) => (view.length === 1 || view.length === 2 ? 'buy' : 'hold'));
+  const r = runBacktest({ dataset: datasetFromOhlc({ startDate: START, ohlc, config }), calendar: cal, config, strategy, includeBenchmarks: false });
+  assert.equal(r.fills.length, 1, 'only the first buy fills');
+  const rej = r.rejections.find((x) => x.stage === 'fill');
+  assert.ok(rej, 'second buy rejected at fill time');
+  assert.ok(rej.reasons.some((x) => x.code === 'DAILY_LOSS_LIMIT'), JSON.stringify(rej.reasons));
+});
+
+test('売り(P1回帰): 手数料が売却代金と現金を上回る場合は負残高にせず約定を拒否する', () => {
+  // 最低手数料50,000円。買いで現金を使い切り、価格が1円まで暴落した後の売りは 現金0 + 代金 - 手数料 < 0 になる
+  const config = testConfig({
+    account: { initialCashMinor: 100_000 },
+    costs: { feeBps: 0, minFeeMinor: 50_000, spreadBps: 0, slippageBps: 0 },
+    risk: { maxOrderValueMinor: 100_000, maxPositionValueMinor: 100_000 },
+    data: { maxJumpBps: 1_000_000 },
+  });
+  const ohlc = [[1000, 1000, 1000, 1000], [1000, 1000, 1000, 1000], [1, 1, 1, 1], [1, 1, 1, 1]];
+  const strategy = scriptedStrategy('buy_then_sell', ({ view, position }) => (view.length === 1 ? 'buy' : view.length === 3 && position > 0 ? 'sell' : 'hold'));
+  const r = runBacktest({ dataset: datasetFromOhlc({ startDate: START, ohlc, config }), calendar: cal, config, strategy, includeBenchmarks: false });
+  assert.equal(r.fills.length, 1, 'only the buy fills');
+  const rej = r.rejections.find((x) => x.stage === 'fill');
+  assert.ok(rej && JSON.stringify(rej.reasons).includes('SELL_FEE_EXCEEDS_PROCEEDS_AND_CASH'), JSON.stringify(r.rejections));
+});
+
+test('監査ログ(P1回帰): 末尾削除は期待値(head/件数)を渡したときだけ検出でき、渡さなければ anchored=false を明示', () => {
+  const audit = createAuditLog();
+  for (let i = 0; i < 5; i += 1) audit.append('E', i, { i });
+  const events = audit.events();
+  const anchor = { expectedHeadHash: audit.headHash(), expectedCount: audit.count() };
+  assert.deepEqual(verifyAuditChain(events, anchor), { ok: true, headHash: audit.headHash(), anchored: true });
+  const truncated = events.slice(0, 3);
+  assert.equal(verifyAuditChain(truncated).ok, true, 'chain alone cannot see tail truncation');
+  assert.equal(verifyAuditChain(truncated).anchored, false);
+  assert.equal(verifyAuditChain(truncated, anchor).ok, false);
+  assert.equal(verifyAuditChain(truncated, anchor).reason, 'COUNT_MISMATCH');
+  assert.equal(verifyAuditChain([], anchor).ok, false);
+  assert.equal(verifyAuditChain([], {}).ok, true);
+  assert.equal(verifyAuditChain(events, { expectedHeadHash: 'x'.repeat(64) }).reason, 'HEAD_MISMATCH');
 });

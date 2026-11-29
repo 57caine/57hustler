@@ -34,7 +34,8 @@ export function summarizeRun({ initialCashMinor, equityCurve, closedTrades, tota
     finalEquityMinor,
     totalPnlMinor,
     returnBps: roundDiv(totalPnlMinor * 10_000, initialCashMinor),
-    maxDrawdownBps: maxDrawdownBps(equityCurve),
+    // 初期元本を最初のピークとして含める（初回から含み損の場合もDDが0にならない）
+    maxDrawdownBps: maxDrawdownBps([{ equityMinor: initialCashMinor }, ...equityCurve]),
     trades: n,
     winRateBps: n ? roundDiv(wins.length * 10_000, n) : null,
     profitFactor: grossLossMinor > 0 ? r4(grossProfitMinor / grossLossMinor) : null,

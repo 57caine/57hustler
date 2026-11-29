@@ -230,3 +230,34 @@ test('データ: 米国カレンダー(DST・半日取引)のバーは、通貨�
   assert.equal(new Date(ok.bars[0].t).toISOString(), '2024-03-08T14:30:00.000Z'); // EST
   assert.equal(new Date(ok.bars[1].t).toISOString(), '2024-03-11T13:30:00.000Z'); // EDT（夏時間開始後）
 });
+
+test('時点整合(P0回帰): availableAt が逆転したデータは拒否し、直接渡しても未来バーを返さない', () => {
+  const rows = freshRows();
+  // 4/1 のバーの availableAt を 4/3 のバーの availableAt に変更（4/2 の時点で4/1が見えてはならない順序逆転ではなく、4/1が4/2より遅く公表される）
+  rows[0] = { ...rows[0], availableAt: rows[2].availableAt };
+  const ds = datasetFromRows(rows);
+  assert.equal(ds.ok, false);
+  assert.ok(codes(ds, 'error').includes('AVAILABLE_AT_NOT_MONOTONIC'));
+  assert.throws(() => assertUsable(ds), (e) => e.code === 'DATASET_NOT_USABLE');
+
+  // 検証を経ない生配列でも、各バーの a <= asOf だけが返る（二分探索の単調性仮定に依存しない）
+  const clean = datasetFromRows(freshRows());
+  const bars = clean.bars.map((b, i) => (i === 0 ? { ...b, a: clean.bars[2].a } : b));
+  const pit = createPointInTime(bars, [], jpCalendar());
+  const atBar2 = pit.asOf(bars[1].a);
+  assert.ok(atBar2.every((b) => b.a <= bars[1].a), 'no bar with availableAt after the query time');
+  assert.equal(atBar2.length, 1);
+  assert.equal(atBar2[0].t, bars[1].t);
+  assert.equal(pit.asOf(bars[2].a).length, 3);
+});
+
+test('時点整合(P1): 別銘柄の株式分割で過去バーを調整しない', () => {
+  const ds = datasetFromRows(freshRows());
+  const cal = jpCalendar();
+  const other = [{ type: 'split', symbol: 'OTHER', exDate: '2024-04-05', ratio: { num: 2, den: 1 } }];
+  const view = createPointInTime(ds.bars, other, cal).asOf(ds.bars[5].a);
+  assert.equal(view.length, 6);
+  assert.ok(view.every((b) => b.adjusted !== true && b.close === ds.bars.find((x) => x.t === b.t).close));
+  const own = [{ type: 'split', symbol: 'T1', exDate: '2024-04-05', ratio: { num: 2, den: 1 } }];
+  assert.ok(createPointInTime(ds.bars, own, cal).asOf(ds.bars[5].a).some((b) => b.adjusted === true));
+});

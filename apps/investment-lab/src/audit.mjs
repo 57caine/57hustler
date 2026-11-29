@@ -23,8 +23,13 @@ export function createAuditLog() {
   });
 }
 
-/** イベント列からハッシュ連鎖を再計算して改変を検出する。 */
-export function verifyAuditChain(events) {
+/**
+ * イベント列からハッシュ連鎖を再計算して改変を検出する。
+ * 連鎖だけでは「末尾の削除」は検出できない（残った部分は自己整合のまま）ため、
+ * 外部に保存した期待値（expectedHeadHash / expectedCount。レポートの reproducibility.auditHeadHash / auditEventCount）を
+ * 渡した場合は照合する。渡さない場合の ok は「内部整合のみ」で、anchored=false を返す。
+ */
+export function verifyAuditChain(events, { expectedHeadHash, expectedCount } = {}) {
   let head = GENESIS;
   for (const e of events) {
     if (e.prevHash !== head) return { ok: false, brokenAt: e.seq };
@@ -32,5 +37,8 @@ export function verifyAuditChain(events) {
     if (hash !== e.hash) return { ok: false, brokenAt: e.seq };
     head = hash;
   }
-  return { ok: true, headHash: head };
+  const anchored = expectedHeadHash !== undefined || expectedCount !== undefined;
+  if (expectedCount !== undefined && events.length !== expectedCount) return { ok: false, reason: 'COUNT_MISMATCH', expected: expectedCount, actual: events.length, anchored };
+  if (expectedHeadHash !== undefined && head !== expectedHeadHash) return { ok: false, reason: 'HEAD_MISMATCH', anchored };
+  return { ok: true, headHash: head, anchored };
 }
