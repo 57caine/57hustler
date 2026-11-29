@@ -2,7 +2,7 @@
 // 使う事実は「承認済み（verified）の店舗情報」と「承認済み素材」のみ。投稿は一切行わない。
 import { fail } from './errors.mjs';
 import { GATED_FIELDS, resolveField } from './master.mjs';
-import { addDays, isDateOrIso, isoWeekKey, sha256Hex, similarity } from './util.mjs';
+import { addDays, canonicalJson, isDateOrIso, isoWeekKey, normalizePhone, normalizeUrl, sha256Hex, similarity } from './util.mjs';
 
 export const WEEKLY_CAP = 3; // 仮上限（Issue #257）
 export const DUPLICATE_THRESHOLD = 0.6;
@@ -13,10 +13,32 @@ const SUPERLATIVE = /(No\.?\s?1|ナンバーワン|日本一|最高|絶対|必�
 
 const GATED_PATTERNS = {
   priceRange: /(\d[\d,]*\s*円|[¥￥]\s*\d)/,
-  hours: /(\d{1,2}\s*[:：]\s*\d{2}|\d{1,2}\s*時|営業時間|定休|ランチ営業|ディナー営業)/,
+  hours: /(\d{1,2}\s*[:：]\s*\d{2}|(?<!\d)\d{1,2}\s*時(?!間)|営業時間|定休|ランチ営業|ディナー営業)/,
   temporaryClosure: /(臨時休業|臨時休み)/,
   reservationUrl: /https?:\/\//,
 };
+
+// 本文から取り出す「重要情報」の語。承認済みでも、本文の値が承認値と一致しなければ拒否する。
+const URL_RE = /https?:\/\/[^\s)）」』>"'、。]+/g;
+const PRICE_RE = /[¥￥]\s*\d[\d,]*|\d[\d,]*\s*円/g;
+const TIME_RE = /(\d{1,2})\s*[:：]\s*(\d{2})|(?<!\d)(\d{1,2})\s*時(?!間)(?:\s*(\d{1,2})\s*分)?/g;
+const PHONE_RE = /0\d{1,4}[-‐ー]?\d{1,4}[-‐ー]?\d{3,4}/g;
+
+const digitsOf = (t) => t.normalize('NFKC').replace(/[^\d]/g, '').replace(/^0+(?=\d)/, '');
+const priceTokens = (text) => new Set((text.normalize('NFKC').match(PRICE_RE) ?? []).map(digitsOf));
+const timeTokens = (text) => {
+  const out = new Set();
+  for (const m of text.normalize('NFKC').matchAll(TIME_RE)) {
+    const h = m[1] ?? m[3];
+    const mi = m[2] ?? m[4] ?? '00';
+    out.add(`${Number(h)}:${mi.padStart(2, '0')}`);
+  }
+  return out;
+};
+const urlTokens = (text) => new Set((text.match(URL_RE) ?? []).map((u) => normalizeUrl(u) ?? u));
+const phoneTokens = (text) => new Set((text.normalize('NFKC').match(PHONE_RE) ?? []).map(normalizePhone));
+const notSubset = (found, allowed) => [...found].filter((x) => !allowed.has(x));
+const squash = (t) => t.normalize('NFKC').replace(/\s+/g, '');
 
 export function validateAsset(a) {
   if (!a || typeof a.id !== 'string' || !a.id) fail('INVALID_ASSET', '素材に id が必要');
@@ -28,14 +50,56 @@ export function validateAsset(a) {
   return a;
 }
 
-/** 本文中の未承認の主張（営業時間・価格・予約URL・臨時休業）と、景表法上の断定表現を検出する。 */
+/**
+ * 本文中の未承認の主張・承認値と食い違う重要情報・景表法上の断定表現を検出する。
+ * - 営業時間・臨時休業・価格・予約URL: 承認前なら本文に含められない。承認済みでも、本文の値（金額・時刻・URL）は承認値と一致が必要。
+ * - 電話番号・URL: 本文に出す場合は承認済みの値のみ許可（予約URL・公式サイト・電話）。
+ */
 export function detectUnbackedClaims(body, master) {
   const found = [];
+  const text = body.normalize('NFKC');
   for (const field of GATED_FIELDS) {
-    if (GATED_PATTERNS[field].test(body) && resolveField(master, field).status !== 'verified') found.push({ field, reason: '承認前の情報を本文に含んでいる' });
+    if (field === 'reservationUrl') continue; // URLは下で一括判定（予約URL・公式サイトURLのみ許可）
+    if (!GATED_PATTERNS[field].test(text)) continue;
+    const r = resolveField(master, field);
+    if (r.status !== 'verified') {
+      found.push({ field, reason: '承認前の情報を本文に含んでいる' });
+      continue;
+    }
+    const approved = r.value;
+    if (field === 'priceRange') {
+      const extra = notSubset(priceTokens(text), priceTokens(approved));
+      if (extra.length) found.push({ field, reason: '承認済みの価格と異なる金額を含んでいる', values: extra });
+    } else if (field === 'hours') {
+      const extra = notSubset(timeTokens(text), timeTokens(approved));
+      if (extra.length) found.push({ field, reason: '承認済みの営業時間と異なる時刻を含んでいる', values: extra });
+      else if (timeTokens(text).size === 0 && !squash(text).includes(squash(approved))) found.push({ field, reason: '営業時間に触れる自由文は、承認済みの値をそのまま含める場合のみ許可' });
+    } else if (field === 'temporaryClosure') {
+      if (!squash(text).includes(squash(approved))) found.push({ field, reason: '臨時休業の記載が承認済みの文言と一致しない' });
+    }
   }
-  if (SUPERLATIVE.test(body)) found.push({ field: 'claim', reason: '根拠のない断定・最上級表現' });
+  // URLは、承認済みの予約URL・公式サイトURLのみ許可。それ以外（未承認・別URL）は拒否。
+  const allowedUrls = new Set();
+  for (const f of ['reservationUrl', 'officialUrl']) {
+    const r = resolveField(master, f);
+    if (r.status === 'verified') allowedUrls.add(normalizeUrl(r.value));
+  }
+  const strayUrls = notSubset(urlTokens(text), allowedUrls);
+  if (strayUrls.length) found.push({ field: 'reservationUrl', reason: allowedUrls.size ? '承認済みの予約URL・公式サイトURLと異なるURLを含んでいる' : '承認前のURLを本文に含んでいる', values: strayUrls });
+  const phone = resolveField(master, 'phone');
+  const phones = phoneTokens(text);
+  if (phones.size) {
+    const allowed = new Set(phone.status === 'verified' ? [normalizePhone(phone.value)] : []);
+    const extra = notSubset(phones, allowed);
+    if (extra.length) found.push({ field: 'phone', reason: phone.status === 'verified' ? '承認済みの電話番号と異なる番号を含んでいる' : '承認前の電話番号を含んでいる' });
+  }
+  if (SUPERLATIVE.test(text)) found.push({ field: 'claim', reason: '根拠のない断定・最上級表現' });
   return found;
+}
+
+/** 承認と結合する下書きの内容ハッシュ（本文・事実・素材・期限・チャネル）。承認後に1文字でも変われば一致しない。 */
+export function draftContentHash(draft) {
+  return sha256Hex(canonicalJson({ channel: draft.channel, body: draft.body, facts: draft.facts, assetIds: draft.assetIds, assetDigests: draft.assetDigests ?? null, createdAt: draft.createdAt, validUntil: draft.validUntil, publish: draft.publish }));
 }
 
 /** 下書きに添えた事実が承認済みマスターと一致し、本文にも含まれているか。 */
@@ -83,6 +147,7 @@ export function generateDraft({ master, asset, channel, now, existingDrafts = []
     body,
     facts,
     assetIds: [asset.id],
+    assetDigests: { [asset.id]: sha256Hex(asset.description) },
     status: 'draft',
     publish: false,
     createdAt,
@@ -91,7 +156,7 @@ export function generateDraft({ master, asset, channel, now, existingDrafts = []
   };
   const problems = checkSources(draft, master);
   if (problems.length) fail('SOURCE_CHECK_FAILED', '出典チェックに失敗', { problems });
-  return draft;
+  return { ...draft, contentHash: draftContentHash(draft) };
 }
 
 export function findExpired(drafts, now) {

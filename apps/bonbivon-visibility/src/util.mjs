@@ -20,8 +20,24 @@ export function deepFreeze(obj) {
 const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
 const ISO_UTC = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{3})?Z$/;
 
-export const isDateOnly = (s) => typeof s === 'string' && DATE_ONLY.test(s) && !Number.isNaN(Date.parse(s));
-export const isIsoUtc = (s) => typeof s === 'string' && ISO_UTC.test(s) && !Number.isNaN(Date.parse(s));
+/** 実在する暦日か（2026-02-30 や 2026-13-01 は不可。うるう年も判定）。 */
+export function isCalendarDate(y, m, d) {
+  if (!Number.isInteger(y) || !Number.isInteger(m) || !Number.isInteger(d) || m < 1 || m > 12 || d < 1) return false;
+  const t = new Date(Date.UTC(y, m - 1, d));
+  return t.getUTCFullYear() === y && t.getUTCMonth() === m - 1 && t.getUTCDate() === d;
+}
+
+export const isDateOnly = (s) => {
+  if (typeof s !== 'string' || !DATE_ONLY.test(s)) return false;
+  const [y, m, d] = s.split('-').map(Number);
+  return isCalendarDate(y, m, d);
+};
+export const isIsoUtc = (s) => {
+  if (typeof s !== 'string' || !ISO_UTC.test(s)) return false;
+  if (!isDateOnly(s.slice(0, 10))) return false;
+  const [hh, mm, ss] = s.slice(11, 19).split(':').map(Number);
+  return hh < 24 && mm < 60 && ss < 60;
+};
 export const isDateOrIso = (s) => isDateOnly(s) || isIsoUtc(s);
 
 export function isHttpsUrl(s) {
@@ -92,6 +108,27 @@ export function similarity(a, b) {
   let inter = 0;
   for (const g of x) if (y.has(g)) inter++;
   return inter / (x.size + y.size - inter);
+}
+
+/** 項目別の比較用正規化（電話・住所は表記ゆれを吸収、その他は文字列）。 */
+export function normalizeFieldValue(field, v) {
+  if (field === 'phone') return normalizePhone(v);
+  if (field === 'address') return normalizeAddress(v);
+  if (field === 'officialUrl' || field === 'reservationUrl') return normalizeUrl(v);
+  return normalizeText(v);
+}
+
+/** URLの同一性判定用: https のみ、ホストは小文字・www除去、クエリ・フラグメント・末尾スラッシュを無視。 */
+export function normalizeUrl(u) {
+  if (typeof u !== 'string') return null;
+  try {
+    const x = new URL(u);
+    if (x.protocol !== 'https:' && x.protocol !== 'http:') return null;
+    const path = x.pathname.replace(/\/+$/, '');
+    return `https://${x.hostname.toLowerCase().replace(/^www\./, '')}${path}`;
+  } catch {
+    return null;
+  }
 }
 
 export function hostOf(url) {

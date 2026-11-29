@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { detectDuplicates, diffAgainstMaster } from '../src/diff.mjs';
-import { exportForDelivery, resolveField, validateMaster, validateRecord } from '../src/master.mjs';
-import { normalizeAddress, normalizePhone } from '../src/util.mjs';
+import { exportForAudit, exportForDelivery, resolveField, validateMaster, validateRecord } from '../src/master.mjs';
+import { isDateOnly, isDateOrIso, isIsoUtc, normalizeAddress, normalizePhone } from '../src/util.mjs';
 import { masterWithName, rec, verified } from './helpers.mjs';
 
 test('verified には承認者が必須。承認者なしは拒否', () => {
@@ -25,9 +25,51 @@ test('同一レコードの重複登録を拒否', () => {
 test('営業時間・臨時休業・価格・予約URLは承認なしでは配信されない（候補値があっても null）', () => {
   const m = validateMaster(masterWithName([rec('hours', '11:00-22:00'), rec('priceRange', '5000円'), rec('reservationUrl', 'https://example.test/r'), rec('temporaryClosure', '12/31')]));
   const d = exportForDelivery(m).fields;
-  for (const f of ['hours', 'priceRange', 'reservationUrl', 'temporaryClosure']) assert.deepEqual(d[f], { value: null, status: 'unverified', provisional: false }, f);
+  for (const f of ['hours', 'priceRange', 'reservationUrl', 'temporaryClosure']) assert.deepEqual(d[f], { value: null, status: 'unverified' }, f);
   assert.equal(d.name.status, 'verified');
-  assert.equal(d.phone.provisional, true); // 非gated項目の候補値は provisional として明示
+  // P1-5 候補値は配信用出力に一切含めない（非gated項目も null）。候補は監査用出力にだけ出る
+  assert.deepEqual(d.phone, { value: null, status: 'unverified' });
+  assert.ok(!JSON.stringify(exportForDelivery(m)).includes('0422-00-0000'));
+  assert.equal(exportForDelivery(m).purpose, 'delivery');
+  const audit = exportForAudit(m);
+  assert.equal(audit.purpose, 'audit-only-not-for-delivery');
+  assert.equal(audit.fields.phone.candidateValue, '0422-00-0000');
+});
+
+test('P1-5 承認済みの値と矛盾する新しい観測は、黙って通らず要再承認として配信を止める', () => {
+  const m = validateMaster(masterWithName([verified('hours', '11:00-22:00', { observedAt: '2026-11-20' }), rec('hours', '12:00-21:00', { observedAt: '2026-11-25', source: 'https://example.test/new' }), rec('address', '東京都武蔵野市吉祥寺本町1-31-3', { observedAt: '2026-11-26', source: 'https://example.test/new2' })]));
+  assert.equal(resolveField(m, 'hours').status, 'needs-reapproval');
+  const d = exportForDelivery(m).fields;
+  assert.deepEqual(d.hours, { value: null, status: 'needs-reapproval' }); // 重要情報の出力停止
+  assert.deepEqual(d.address, { value: null, status: 'needs-reapproval' }); // 承認済み住所も止まる
+  assert.equal(d.name.status, 'verified'); // 矛盾のない項目は影響を受けない
+  const warnings = exportForAudit(m).warnings;
+  assert.deepEqual(warnings.map((w) => w.field).sort(), ['address', 'hours']);
+  assert.equal(warnings[0].code, 'NEEDS_REAPPROVAL');
+  assert.equal(warnings.find((w) => w.field === 'hours').approvedValue, '11:00-22:00');
+  // 承認より古い観測は影響しない。同じ値の再観測（表記ゆれ）も警告にしない
+  const old = validateMaster(masterWithName([verified('hours', '11:00-22:00', { observedAt: '2026-11-20' }), rec('hours', '12:00-21:00', { observedAt: '2026-11-10', source: 'https://example.test/old' }), rec('address', '東京都武蔵野市吉祥寺本町２丁目１４番５号', { observedAt: '2026-11-26', source: 'https://example.test/same' })]));
+  assert.equal(resolveField(old, 'hours').status, 'verified');
+  assert.equal(resolveField(old, 'address').status, 'verified');
+  // 再承認（新しい日付で verified）すれば解消
+  const re = validateMaster(masterWithName([verified('hours', '11:00-22:00', { observedAt: '2026-11-20' }), rec('hours', '12:00-21:00', { observedAt: '2026-11-25', source: 'https://example.test/new' }), verified('hours', '12:00-21:00', { observedAt: '2026-11-27', source: 'https://example.test/new' })]));
+  assert.equal(resolveField(re, 'hours').status, 'verified');
+  assert.equal(resolveField(re, 'hours').value, '12:00-21:00');
+  // 媒体差分でも「基準が矛盾中」として扱い、修正指示にしない
+  const r = diffAgainstMaster(m, [{ medium: 'a', url: 'https://a.test/x', field: 'hours', value: '11:00-22:00', observedAt: '2026-11-29' }]);
+  assert.equal(r.rows[0].status, 'master_conflict');
+  assert.deepEqual(r.actionableFixes, []);
+});
+
+test('P1-5 暦日の検証を厳密に行う（存在しない日付・うるう年・時刻範囲）', () => {
+  for (const bad of ['2026-02-30', '2026-13-01', '2026-00-10', '2025-02-29', '2026-04-31', '2026-1-1', '']) assert.equal(isDateOnly(bad), false, bad);
+  for (const ok of ['2024-02-29', '2026-11-29', '2026-12-31']) assert.equal(isDateOnly(ok), true, ok);
+  assert.equal(isIsoUtc('2026-11-29T24:00:00Z'), false);
+  assert.equal(isIsoUtc('2026-11-29T23:59:60Z'), false);
+  assert.equal(isIsoUtc('2026-02-30T01:00:00Z'), false);
+  assert.equal(isIsoUtc('2026-11-29T23:59:59Z'), true);
+  assert.equal(isDateOrIso('2026-02-30'), false);
+  assert.throws(() => validateRecord(rec('name', 'x', { observedAt: '2026-02-30' })), { code: 'INVALID_RECORD' });
 });
 
 test('承認すれば配信できる。承認済み値が食い違う・最新判断がconflictなら fail-closed', () => {

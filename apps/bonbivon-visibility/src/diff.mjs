@@ -1,10 +1,9 @@
 // 外部媒体の掲載情報と店舗マスターの差分検知、同一媒体内の重複レコード検出。ネットワークは使わず、観測済みデータのみ扱う。
 import { fail } from './errors.mjs';
 import { baselineFor, nameMatchesStore } from './master.mjs';
-import { isDateOrIso, isHttpsUrl, normalizeAddress, normalizePhone, normalizeText } from './util.mjs';
+import { isDateOrIso, isHttpsUrl, normalizeFieldValue, normalizePhone } from './util.mjs';
 
-const NORMALIZERS = { phone: normalizePhone, address: normalizeAddress };
-const norm = (field, v) => (NORMALIZERS[field] ?? normalizeText)(v);
+const norm = normalizeFieldValue;
 
 export function diffAgainstMaster(master, observations) {
   const rows = observations.map((o) => {
