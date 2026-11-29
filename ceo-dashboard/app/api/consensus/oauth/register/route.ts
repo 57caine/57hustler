@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic';
 export async function POST(request: NextRequest) {
   const rt = loadRuntime(requestOrigin(request));
   if (!rt || !rt.dcr) return jsonError(503, 'temporarily_unavailable');
-  if (!(await allowRequest('register:' + clientIp(request.headers)))) return jsonError(429, 'rate_limited');
+  if (!(await allowRequest('register:' + clientIp(request.headers), 'oauth', 'fallback'))) return jsonError(429, 'rate_limited');
   if (!(request.headers.get('content-type') ?? '').toLowerCase().startsWith('application/json')) return jsonError(415, 'invalid_client_metadata');
   const text = await request.text();
   if (text.length > 4096) return jsonError(413, 'invalid_client_metadata');

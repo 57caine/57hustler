@@ -2,7 +2,8 @@ import { NextResponse } from 'next/server';
 import { createRateLimiter } from './rate-limit';
 import { clientIp } from './oauth-http-ip';
 export { clientIp };
-import { createSharedLimiter } from './shared-rate-limit';
+import { createSharedLimiter, sharedLimitRequired, type BackendFailurePolicy } from './shared-rate-limit';
+export { sharedLimitRequired };
 import { serverDatabase } from './oauth-server';
 
 export const noStore = { 'Cache-Control': 'no-store', Pragma: 'no-cache' };
@@ -12,12 +13,16 @@ export const oauthLimiter = createRateLimiter(Number.isInteger(configured) && co
 export const mcpLimiter = createRateLimiter(120, 60_000);
 const OAUTH_LIMIT = Number.isInteger(configured) && configured >= 1 && configured <= 1000 ? configured : 30;
 
-/** Shared (database) rate limit across all instances; per-instance fallback if the database is unavailable. */
-export async function allowRequest(key: string, kind: 'oauth' | 'mcp' = 'oauth'): Promise<boolean> {
-  const db = process.env.CONSENSUS_SHARED_RATE_LIMIT === 'true' ? serverDatabase()?.db ?? null : null;
+export async function allowRequest(
+  key: string, kind: 'oauth' | 'mcp' = 'oauth', onBackendFailure: BackendFailurePolicy = 'deny',
+  env: Record<string, string | undefined> = process.env,
+): Promise<boolean> {
+  const required = sharedLimitRequired(env);
+  const db = required ? serverDatabase()?.db ?? null : null;
+  const options = { required, onBackendFailure };
   const shared = kind === 'mcp'
-    ? createSharedLimiter(db as never, mcpLimiter, 120, 60)
-    : createSharedLimiter(db as never, oauthLimiter, OAUTH_LIMIT, 60);
+    ? createSharedLimiter(db as never, mcpLimiter, 120, 60, options)
+    : createSharedLimiter(db as never, oauthLimiter, OAUTH_LIMIT, 60, options);
   return shared.allow(kind + '|' + key, Date.now());
 }
 

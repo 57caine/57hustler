@@ -54,11 +54,16 @@ export async function POST(request: NextRequest) {
   try {
     claims = await verifyOAuthBearer(auth.slice(7), {
       issuer: rt.issuer, audience: rt.issuer + '/api/consensus/mcp', nowSeconds: Math.floor(Date.now() / 1000),
-      secret: rt.secret, isRevoked: createRevocationLookup(db as unknown as RevocationDatabase),
+      secret: rt.secret, previousSecrets: rt.previousSecrets, isRevoked: createRevocationLookup(db as unknown as RevocationDatabase),
       // Owner/client revocation and refresh-reuse detection take effect on the very next call.
       isGrantDead: createRefreshStore(db as unknown as RefreshDatabase).grantIsDead, requireGrant: true,
     });
-  } catch { return fail(503, 'Authorization backend unavailable'); } // revocation lookup failure => deny
+  } catch {
+    // verifyOAuthBearer throws OAuthBackendUnavailableError ONLY when a revocation/grant lookup could not be
+    // answered. Access is denied, but the client is told to retry (503), not to re-authenticate (401).
+    // Any other unexpected failure is also an undecided state, never an implicit "valid".
+    return NextResponse.json({ error: 'Authorization backend unavailable' }, { status: 503, headers: { ...heads, 'Retry-After': '5' } });
+  }
   if (!claims) return unauthorized(rt.issuer, 'invalid_token');
   const granted = parseRequestedScopes(claims.scope);
   if (!granted) return unauthorized(rt.issuer, 'invalid_token');

@@ -16,7 +16,7 @@ export async function GET(request: NextRequest) {
   const rt = loadRuntime(requestOrigin(request));
   if (!rt) return jsonError(503, 'temporarily_unavailable');
   if (!(await allowRequest('authorize:' + clientIp(request.headers)))) return jsonError(429, 'rate_limited');
-  const parsed = parseAuthorizationRequest(request.nextUrl.searchParams, await clientsFor(rt.clients, request.nextUrl.searchParams.get('client_id'), rt.secret, rt.dcr), rt.issuer + '/api/consensus/mcp');
+  const parsed = parseAuthorizationRequest(request.nextUrl.searchParams, await clientsFor(rt.clients, request.nextUrl.searchParams.get('client_id'), rt.secret, rt.dcr, rt.previousSecrets), rt.issuer + '/api/consensus/mcp');
   if (!parsed) return jsonError(400, 'invalid_request');
   const user = await getCurrentUser();
   if (!user) {

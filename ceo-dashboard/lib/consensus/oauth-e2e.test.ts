@@ -4,7 +4,7 @@ import { verifyOAuthBearer } from './oauth-bearer';
 import { scopesPermit, parseRequestedScopes } from './oauth-contract';
 import { authorizationCodeDigest, type AtomicCodeStore, type StoredAuthorizationCode } from './oauth-code-exchange';
 import type { AuthorizationCodeWriter } from './oauth-code-issuance';
-import type { ConsensusStore, RequestRow, ContributionRow } from './mcp-store';
+import { createSupabaseConsensusStore, type ConsensusStore, type RequestRow, type ContributionRow } from './mcp-store';
 import { runTool } from './mcp-tools';
 function assert(ok: unknown, label: string): asserts ok { if (!ok) throw new Error(label); }
 const SECRET = 'k'.repeat(40), ISSUER = 'https://dash.example', AUD = ISSUER + '/api/consensus/mcp';
@@ -39,9 +39,11 @@ function memStore(): ConsensusStore {
     async getRequest(owner, id) { const r = reqs.find(x => x.owner === owner && x.id === id); return r ? pub(r) : null; },
     async listContributions(owner, id) { return reqs.some(x => x.owner === owner && x.id === id) ? contribs.filter(c => c.request_id === id) : []; },
     async addContribution(owner, id, v) {
-      if (!reqs.some(x => x.owner === owner && x.id === id)) return 'error';
+      if (!reqs.some(x => x.owner === owner && x.id === id)) return null;
+      const same = contribs.find(c => c.request_id === id && c.agent === v.agent && c.content === v.content);
+      if (same) return { id: same.id, agent: same.agent, provenance: same.provenance, created_at: same.created_at, deduplicated: true };
       const c = { id: uuid(), agent: v.agent, content: v.content, provenance: 'user_supplied', created_at: 'now', request_id: id };
-      contribs.push(c); return { id: c.id, agent: c.agent, provenance: c.provenance, created_at: c.created_at };
+      contribs.push(c); return { id: c.id, agent: c.agent, provenance: c.provenance, created_at: c.created_at, deduplicated: false };
     },
   };
 }
@@ -136,5 +138,40 @@ export async function testOAuthEndToEnd(): Promise<string> {
   const failClosed = backendDown || (await verifyOAuthBearer(bearer, { issuer: ISSUER, audience: AUD, nowSeconds: now + 2, secret: SECRET, isRevoked: async () => { throw new Error('down'); } })) === null;
   assert(failClosed, 'revocation backend failure never authorizes');
   assert((await authorizationCodeDigest(code)).length === 64, 'digest helper');
+
+  // ---- #252 P1: submit_review is retry-safe without changing the client contract ----
+  const r1 = await runTool(store, claims.sub, 20, 'submit_review', { requestId: reqId, agent: 'gemini', content: 'same answer' });
+  const r2 = await runTool(store, claims.sub, 21, 'submit_review', { requestId: reqId, agent: 'gemini', content: '  same answer  ' });
+  const rc1 = JSON.parse((r1 as { result: { content: [{ text: string }] } }).result.content[0].text).contribution;
+  const rc2 = JSON.parse((r2 as { result: { content: [{ text: string }] } }).result.content[0].text).contribution;
+  assert(rc1.id === rc2.id && rc1.deduplicated === false && rc2.deduplicated === true, 'retrying the identical review returns the original, not a duplicate');
+  const afterRetry = JSON.parse((await runTool(store, claims.sub, 22, 'get_result', { requestId: reqId }) as { result: { content: [{ text: string }] } }).result.content[0].text);
+  assert(afterRetry.contributions.filter((c: { agent: string }) => c.agent === 'gemini').length === 1, 'exactly one stored copy after a retry');
+  const other = await runTool(store, claims.sub, 23, 'submit_review', { requestId: reqId, agent: 'gemini', content: 'a different answer' });
+  assert('result' in other && JSON.parse((other as { result: { content: [{ text: string }] } }).result.content[0].text).contribution.deduplicated === false, 'a different answer is stored separately');
+  const unknownKey = await runTool(store, claims.sub, 24, 'submit_review', { requestId: reqId, agent: 'gemini', content: 'x', idempotencyKey: 'abcdefgh' });
+  assert('error' in unknownKey, 'the tool input contract is unchanged (still no extra arguments)');
+  // the parent request disappears / changes owner between the early check and the insert -> "not found", never a write
+  const racy: ConsensusStore = { ...store, async addContribution() { return null; } };
+  const gone = await runTool(racy, claims.sub, 25, 'submit_review', { requestId: reqId, agent: 'claude', content: 'late' });
+  assert('error' in gone && (gone as { error: { code: number } }).error.code === -32004, 'parent vanished before the atomic insert: not found, not a storage error');
+
+  // ---- the Supabase adapter talks to the atomic SQL functions only (no table read/write for contributions) ----
+  const calls: Array<{ fn: string; args: Record<string, unknown> }> = [];
+  let tableTouched = false;
+  const fake = (rpcResult: { data: unknown; error: unknown }) => ({
+    from() { tableTouched = true; throw new Error('contributions must not be read or written through the table API'); },
+    async rpc(fn: string, args: Record<string, unknown>) { calls.push({ fn, args }); return rpcResult; },
+  });
+  const row = { id: '33333333-3333-4333-8333-333333333333', agent: 'claude', provenance: 'user_supplied', created_at: '2026-11-29T00:00:00Z', deduplicated: false };
+  const okAdd = await createSupabaseConsensusStore(fake({ data: [row], error: null })).addContribution(userA, reqId, { agent: 'claude', content: 'x' });
+  assert(typeof okAdd === 'object' && okAdd !== null && okAdd.id === row.id && calls[0].fn === 'add_ai_consensus_contribution' &&
+    calls[0].args.p_owner === userA && calls[0].args.p_request_id === reqId, 'add goes through the owner-scoped atomic function with the VERIFIED owner');
+  assert(await createSupabaseConsensusStore(fake({ data: [], error: null })).addContribution(userB, reqId, { agent: 'claude', content: 'x' }) === null, 'no row back => not the owner / not found');
+  assert(await createSupabaseConsensusStore(fake({ data: null, error: { message: 'boom' } })).addContribution(userA, reqId, { agent: 'claude', content: 'x' }) === 'error', 'database error => error, never success');
+  assert(await createSupabaseConsensusStore(fake({ data: [{ id: 5 }], error: null })).addContribution(userA, reqId, { agent: 'claude', content: 'x' }) === 'error', 'malformed row => error');
+  assert(await createSupabaseConsensusStore(fake({ data: [row], error: null })).listContributions(userA, reqId) !== 'error' && calls.at(-1)!.fn === 'list_ai_consensus_contributions', 'list goes through the owner-joined function');
+  assert(await createSupabaseConsensusStore(fake({ data: null, error: { message: 'boom' } })).listContributions(userA, reqId) === 'error', 'list database error => error');
+  assert(!tableTouched, 'no direct table access for contributions');
   return 'oauth end-to-end checks passed';
 }

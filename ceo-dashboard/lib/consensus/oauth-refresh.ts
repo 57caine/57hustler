@@ -24,6 +24,11 @@ export type GrantView = {
 };
 
 export type RefreshStore = {
+  /**
+   * true  = grant + first refresh token committed.
+   * false = the origin authorization code was replayed before the grant existed: NOTHING was created.
+   * THROWS on storage failure (the caller answers 503; it must not treat it as a replay).
+   */
   createGrant(input: {
     grantId: string; tokenDigest: string; subject: string; clientId: string; scopes: string[];
     originCodeDigest: string; tokenExpiresAtSeconds: number; grantExpiresAtSeconds: number;
@@ -32,7 +37,7 @@ export type RefreshStore = {
   /** RFC 7009: revokes the grant owned by `clientId` that this refresh token belongs to. */
   revokeRefreshToken(digest: string, clientId: string): Promise<string | null>;
   revokeGrant(grantId: string, reason: GrantRevokeReason, guard?: { subject?: string; clientId?: string }): Promise<boolean>;
-  /** A replayed authorization code revokes whatever grant it produced. */
+  /** A replayed authorization code is marked and revokes whatever grant it already produced. THROWS on storage failure. */
   revokeByCode(codeDigest: string): Promise<boolean>;
   /** Fail closed: unknown, revoked and expired grants are dead; storage errors THROW. */
   grantIsDead(grantId: string): Promise<boolean>;
@@ -74,13 +79,14 @@ export function createRefreshStore(db: RefreshDatabase): RefreshStore {
   return {
     async createGrant(i) {
       if (!validGrantId(i.grantId) || !/^[0-9a-f]{64}$/.test(i.tokenDigest) ||
-          !/^[0-9a-f]{64}$/.test(i.originCodeDigest)) return false;
+          !/^[0-9a-f]{64}$/.test(i.originCodeDigest)) throw new Error('invalid grant input');
       const { data, error } = await db.rpc('create_ai_consensus_oauth_grant', {
         p_grant_id: i.grantId, p_token_digest: i.tokenDigest, p_subject: i.subject,
         p_client_id: i.clientId, p_scopes: i.scopes, p_origin_code_digest: i.originCodeDigest,
         p_token_expires_at: iso(i.tokenExpiresAtSeconds), p_grant_expires_at: iso(i.grantExpiresAtSeconds),
       });
-      return !error && data === true;
+      if (error || typeof data !== 'boolean') throw new Error('refresh store unavailable');
+      return data;
     },
     async rotate(i) {
       if (!/^[0-9a-f]{64}$/.test(i.oldDigest) || !/^[0-9a-f]{64}$/.test(i.newDigest)) return { status: 'invalid' };

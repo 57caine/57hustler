@@ -9,3 +9,7 @@ create schema if not exists auth;
 create table if not exists auth.users (id uuid primary key default gen_random_uuid());
 grant usage on schema public to anon, authenticated, service_role;
 grant usage on schema auth to service_role;
+
+-- A hosted Supabase project grants service_role ALL (incl. TRUNCATE) on every table later created in public.
+-- Emulate it so the tests prove that the migrations actually take those defaults away.
+alter default privileges in schema public grant all on tables to service_role;

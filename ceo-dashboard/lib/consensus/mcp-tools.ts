@@ -44,6 +44,8 @@ export async function runTool(store: ConsensusStore, owner: string, id: string |
     if (q === 'error' || !q) return rpcError(id, -32004, 'Request not found');
     const saved = await store.addContribution(owner, a.requestId, { agent: a.agent, content: a.content.trim() });
     if (saved === 'error') return rpcError(id, -32000, 'Storage unavailable');
+    // The request vanished or changed owner between the check above and the insert: same answer as "not found".
+    if (saved === null) return rpcError(id, -32004, 'Request not found');
     return rpcOk(id, resultText({ contribution: saved, automatedConsensus: false }));
   }
   return rpcError(id, -32601, 'Tool not found');

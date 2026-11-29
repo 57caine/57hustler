@@ -6,6 +6,8 @@ import { createRefreshStore, newRefreshToken, refreshTokenDigest, type RefreshDa
 import { issueAuthorizationCode } from './oauth-code-issuance';
 import { handleRevokeRequest, handleTokenRequest, type TokenDeps } from './oauth-token-endpoint';
 import { verifyOAuthBearer } from './oauth-bearer';
+import { authorizationCodeDigest } from './oauth-code-exchange';
+import { createSupabaseConsensusStore } from './mcp-store';
 import { createSharedLimiter, keyDigest } from './shared-rate-limit';
 import { createRateLimiter } from './rate-limit';
 
@@ -158,12 +160,13 @@ export async function testOAuthRefreshRealDb(): Promise<string> {
     // 10. atomicity: a failure midway leaves NOTHING behind
     const k = await exchange(await mintCode(owner));
     const kGid = gidOf(k.body.access_token as string);
-    const dupe = await refresh.createGrant({
+    let dupe: boolean | 'threw' = true;
+    try { dupe = await refresh.createGrant({
       grantId: crypto.randomUUID(), tokenDigest: await refreshTokenDigest(k.body.refresh_token as string), subject: owner,
       clientId: 'claude', scopes: ['consensus.read'], originCodeDigest: 'a'.repeat(64),
       tokenExpiresAtSeconds: Math.floor(Date.now() / 1000) + 600, grantExpiresAtSeconds: Math.floor(Date.now() / 1000) + 3600,
-    });
-    check(dupe === false, 'duplicate token digest rejected'); n++;
+    }); } catch { dupe = 'threw'; }
+    check(dupe === 'threw', 'duplicate token digest is a storage error (thrown), not a "replay" answer'); n++;
     check((await q("select count(*)::int c from public.ai_consensus_oauth_grants where origin_code_digest=$1", ['a'.repeat(64)])).rows[0].c === 0, 'grant insert rolled back with the failed token insert'); n++;
     // rotation whose successor collides with an existing token must NOT consume the old token
     const m = await exchange(await mintCode(owner));
@@ -232,6 +235,163 @@ export async function testOAuthRefreshRealDb(): Promise<string> {
       }
       check(bad === 4, 'invalid limiter parameters rejected');
       n++;
+    }
+
+
+    // ======================= Issue #252 hardening (migration 20261129090000) =======================
+    // 13. privileges: what service_role may still do directly, per table, against the REAL grants
+    {
+      const priv = async (t: string, p: string) => (await q('select has_table_privilege($1, $2, $3) as ok', ['service_role', 'public.' + t, p])).rows[0].ok as boolean;
+      const intended: Record<string, string[]> = {
+        ai_consensus_oauth_codes: ['SELECT', 'INSERT', 'UPDATE', 'DELETE'],
+        ai_consensus_oauth_consents: ['SELECT', 'INSERT'],
+        ai_consensus_oauth_revocations: ['SELECT', 'INSERT', 'DELETE'],
+        ai_consensus_oauth_grants: ['SELECT'],
+        ai_consensus_oauth_refresh_tokens: ['SELECT'],
+        ai_consensus_rate_limits: [],
+        ai_consensus_requests: ['SELECT', 'INSERT'],
+        ai_consensus_contributions: [],
+      };
+      for (const [table, allowed] of Object.entries(intended)) {
+        for (const p of ['SELECT', 'INSERT', 'UPDATE', 'DELETE', 'TRUNCATE', 'REFERENCES', 'TRIGGER']) {
+          check((await priv(table, p)) === allowed.includes(p), `service_role ${p} on ${table} must be ${allowed.includes(p) ? 'granted' : 'denied'}`);
+        }
+      }
+      n++;
+      // ...and the denial is real when the application connection (role service_role) tries.
+      const denyDirect = async (sql: string, label: string) => {
+        let denied = false; try { await appPool.query(sql); } catch (e) { denied = /permission denied/i.test(String((e as Error).message)); }
+        check(denied, label);
+      };
+      await denyDirect('truncate public.ai_consensus_oauth_grants', 'TRUNCATE grants denied');
+      await denyDirect("update public.ai_consensus_oauth_refresh_tokens set rotated_at = null", 'direct UPDATE refresh tokens denied');
+      await denyDirect("delete from public.ai_consensus_oauth_refresh_tokens", 'direct DELETE refresh tokens denied');
+      await denyDirect("insert into public.ai_consensus_oauth_grants (grant_id, subject, client_id, scopes, expires_at) values (gen_random_uuid(), gen_random_uuid(), 'c', array['consensus.read'], now() + interval '1 day')", 'direct INSERT grants denied');
+      await denyDirect('select * from public.ai_consensus_rate_limits', 'rate-limit table not readable directly');
+      await denyDirect('truncate public.ai_consensus_rate_limits', 'rate-limit table not truncatable');
+      await denyDirect('select * from public.ai_consensus_contributions', 'contributions not readable directly');
+      await denyDirect("insert into public.ai_consensus_contributions (request_id, agent, content) values (gen_random_uuid(), 'gpt', 'x')", 'contributions not writable directly');
+      await denyDirect('update public.ai_consensus_requests set owner_id = owner_id', 'requests not updatable directly (ownership cannot be rewritten)');
+      await denyDirect('delete from public.ai_consensus_requests', 'requests not deletable directly');
+      await denyDirect('truncate public.ai_consensus_requests', 'requests not truncatable');
+      await denyDirect('update public.ai_consensus_oauth_consents set client_id = client_id', 'consent audit rows cannot be rewritten');
+      await denyDirect('truncate public.ai_consensus_oauth_codes', 'codes not truncatable');
+      n++;
+      // every RPC transition still works under the reduced privileges (full flow already ran above as service_role)
+      check((await exchange(await mintCode(owner))).status === 200, 'code exchange still works with reduced privileges');
+      check(typeof (await refresh.grantIsDead(crypto.randomUUID())) === 'boolean', 'grant check still works'); n++;
+    }
+
+    // 14. authorization-code replay vs grant creation, on the real SQL
+    {
+      const digestOf = async (code: string) => authorizationCodeDigest(code);
+      const liveGrantsFor = async (digest: string) => (await q('select count(*)::int c from public.ai_consensus_oauth_grants where origin_code_digest=$1 and revoked_at is null', [digest])).rows[0].c as number;
+      // (a) replay lands BEFORE the grant exists: the later createGrant must refuse and create nothing
+      const codeA = await mintCode(owner), dA = await digestOf(codeA);
+      check((await codes.consumeOnce(dA)) !== null, 'first exchange consumed the code');
+      check((await codes.consumeOnce(dA)) === null, 'second consume sees it spent');
+      check((await refresh.revokeByCode(dA)) === true, 'replay is recorded even though no grant exists yet');
+      check((await q('select replay_detected_at from public.ai_consensus_oauth_codes where code_digest=$1', [dA])).rows[0].replay_detected_at !== null, 'replay marker persisted on the code row');
+      const lateGrant = await refresh.createGrant({
+        grantId: crypto.randomUUID(), tokenDigest: await refreshTokenDigest(newRefreshToken()), subject: owner, clientId: 'claude',
+        scopes: ['consensus.read'], originCodeDigest: dA, tokenExpiresAtSeconds: Math.floor(Date.now() / 1000) + 600, grantExpiresAtSeconds: Math.floor(Date.now() / 1000) + 3600,
+      });
+      check(lateGrant === false, 'grant creation after a recorded replay is refused');
+      check((await q('select count(*)::int c from public.ai_consensus_oauth_grants where origin_code_digest=$1', [dA])).rows[0].c === 0, 'no grant row and no refresh token were created');
+      // (b) replay lands AFTER the grant exists: the grant is revoked
+      const codeB = await mintCode(owner), dB = await digestOf(codeB);
+      const gB = await exchange(codeB);
+      check(gB.status === 200 && !(await dead(gidOf(gB.body.access_token as string))), 'normal exchange creates a live grant');
+      check((await exchange(codeB)).status === 400 && await dead(gidOf(gB.body.access_token as string)), 'replayed code revokes the grant it produced');
+      check((await q('select revoke_reason r from public.ai_consensus_oauth_grants where origin_code_digest=$1', [dB])).rows[0].r === 'code_reuse', 'reason recorded as code_reuse');
+      // (c) real race: the same code presented twice at once, 25 times. Invariant: never a live grant afterwards.
+      let bothWon = 0;
+      for (let i = 0; i < 25; i++) {
+        const code = await mintCode(owner), d = await digestOf(code);
+        const [r1, r2] = await Promise.all([exchange(code), exchange(code)]);
+        if (r1.status === 200 && r2.status === 200) bothWon++;
+        check([r1, r2].every(r => r.status === 200 || r.status === 400 || r.status === 503), 'race outcomes are only success / invalid_grant / 503');
+        check(await liveGrantsFor(d) === 0, `race ${i}: a replayed code never leaves a live grant`);
+        for (const r of [r1, r2]) if (r.status === 200) check(await dead(gidOf(r.body.access_token as string)), `race ${i}: any access token handed out is already dead`);
+      }
+      check(bothWon === 0, 'a code can never succeed twice');
+      n++;
+      // (d) failure AFTER the one-time code was consumed: 503, no credentials, the code is spent, nothing is live
+      const codeC = await mintCode(owner), dC = await digestOf(codeC);
+      const failingStore = { ...refresh, async createGrant() { throw new Error('simulated storage failure'); } };
+      const afterFail = await handleTokenRequest(form({ grant_type: 'authorization_code', code: codeC, redirect_uri: REDIRECT, client_id: 'claude', code_verifier: VERIFIER }), { ...deps(Math.floor(Date.now() / 1000)), refresh: failingStore });
+      check(afterFail.status === 503 && afterFail.body.access_token === undefined, 'failure after consume answers 503 without credentials');
+      check((await exchange(codeC)).status === 400 && await liveGrantsFor(dC) === 0, 'the burnt code cannot be used again and no grant exists (client must restart authorization)');
+      // (e) the replay marker cannot be stored: 503, not a silent invalid_grant
+      const brokenMark = await handleTokenRequest(form({ grant_type: 'authorization_code', code: codeC, redirect_uri: REDIRECT, client_id: 'claude', code_verifier: VERIFIER }), { ...deps(Math.floor(Date.now() / 1000)), refresh: { ...refresh, async revokeByCode() { throw new Error('simulated storage failure'); } } });
+      check(brokenMark.status === 503 && brokenMark.body.error === 'temporarily_unavailable', 'replay-revocation failure is surfaced');
+      n++;
+    }
+
+    // 15. a broken signing key must not burn credentials
+    {
+      const goodNow = Math.floor(Date.now() / 1000);
+      const weak = { ...deps(goodNow), signingSecret: 'short' };
+      const codeD = await mintCode(owner);
+      const burned = await handleTokenRequest(form({ grant_type: 'authorization_code', code: codeD, redirect_uri: REDIRECT, client_id: 'claude', code_verifier: VERIFIER }), weak);
+      check(burned.status === 503, 'unusable signing key: code exchange answers 503');
+      check((await exchange(codeD)).status === 200, 'the one-time code was NOT consumed by the failed attempt');
+      const live = await exchange(await mintCode(owner));
+      const rtok = live.body.refresh_token as string;
+      const noRotate = await handleTokenRequest(form({ grant_type: 'refresh_token', refresh_token: rtok, client_id: 'claude' }), weak);
+      check(noRotate.status === 503, 'unusable signing key: refresh answers 503');
+      check((await q('select rotated_at from public.ai_consensus_oauth_refresh_tokens where token_digest=$1', [await refreshTokenDigest(rtok)])).rows[0].rotated_at === null, 'refresh token was NOT rotated by the failed attempt');
+      const recovered = await doRefresh(rtok);
+      check(recovered.status === 200 && !(await dead(gidOf(recovered.body.access_token as string))), 'after the key is fixed the same refresh token still works (no re-authorization needed)');
+      n++;
+    }
+
+    // 16. revoke: an EXPIRED access token still revokes its grant; others are silent no-ops
+    {
+      const now0 = Math.floor(Date.now() / 1000);
+      const g = await exchange(await mintCode(owner));
+      const gid2 = gidOf(g.body.access_token as string);
+      const later = { ...deps(now0 + 10_000) };
+      const foreignRevoke = await handleRevokeRequest(form({ token: g.body.access_token as string, client_id: 'chatgpt' }), later);
+      check(foreignRevoke.status === 200 && !(await dead(gid2)), 'another client cannot revoke it (indistinguishable 200)');
+      const expiredRevoke = await handleRevokeRequest(form({ token: g.body.access_token as string, client_id: 'claude' }), later);
+      check(expiredRevoke.status === 200 && await dead(gid2), 'expired access token still revokes its grant');
+      check((await q('select revoke_reason r from public.ai_consensus_oauth_grants where grant_id=$1', [gid2])).rows[0].r === 'client', 'reason recorded as client');
+      n++;
+    }
+
+    // 17. contributions: owner isolation, atomicity and de-duplication on the real SQL
+    {
+      const mkRequest = async (ownerId: string) => (await q("insert into public.ai_consensus_requests (owner_id, origin, question, idempotency_key) values ($1,'claude','q', $2) returning id", [ownerId, crypto.randomUUID().replace(/-/g, '')])).rows[0].id as string;
+      const store = createSupabaseConsensusStore(rpc as never);
+      const reqA = await mkRequest(owner);
+      const add = (who: string, req: string, content: string, agent = 'gpt') => store.addContribution(who, req, { agent, content });
+      const first = await add(owner, reqA, 'answer one');
+      check(typeof first === 'object' && first !== null && first.deduplicated === false && first.provenance === 'user_supplied', 'owner can add a contribution');
+      check(await add(stranger, reqA, 'intruder') === null, 'another user cannot add to my request (no row, not an error)');
+      check(await add(owner, crypto.randomUUID(), 'nowhere') === null, 'unknown request id answers not-found');
+      check(await add(owner, reqA, 'answer one', 'claude') !== null && (await q('select count(*)::int c from public.ai_consensus_contributions where request_id=$1', [reqA])).rows[0].c === 2, 'same text from a different agent is a different contribution');
+      const retry = await add(owner, reqA, 'answer one');
+      check(typeof retry === 'object' && retry !== null && typeof first === 'object' && first !== null && retry.id === first.id && retry.deduplicated === true, 'identical retry returns the original (idempotent)');
+      check((await q('select count(*)::int c from public.ai_consensus_contributions where request_id=$1', [reqA])).rows[0].c === 2, 'retry stored nothing new');
+      const mine = await store.listContributions(owner, reqA), theirs = await store.listContributions(stranger, reqA);
+      check(Array.isArray(mine) && mine.length === 2 && Array.isArray(theirs) && theirs.length === 0 && !JSON.stringify(theirs).includes('answer one'), 'listing never shows another owner\'s contributions');
+      // 25 concurrent identical retries -> exactly one stored row, one non-duplicate answer
+      const burst = await Promise.all(Array.from({ length: 25 }, () => add(owner, reqA, 'burst answer')));
+      check(burst.every(r => typeof r === 'object' && r !== null) && burst.filter(r => typeof r === 'object' && r !== null && !r.deduplicated).length === 1, 'concurrent identical retries produce exactly one new row');
+      check((await q("select count(*)::int c from public.ai_consensus_contributions where request_id=$1 and content='burst answer'", [reqA])).rows[0].c === 1, 'database holds exactly one copy');
+      // concurrent ownership change: no write may land for a non-owner once the change is visible
+      const reqB = await mkRequest(owner);
+      const writers = Array.from({ length: 40 }, (_, i) => add(owner, reqB, 'race ' + i));
+      const flip = pool.query('update public.ai_consensus_requests set owner_id=$1 where id=$2', [stranger, reqB]);
+      const outcomes = await Promise.all([...writers, flip.then(() => 'flipped' as const)]);
+      const stored = (await q('select count(*)::int c from public.ai_consensus_contributions where request_id=$1', [reqB])).rows[0].c as number;
+      const acknowledged = outcomes.filter(o => typeof o === 'object' && o !== null && !('rowCount' in (o as object))).length;
+      check(stored === acknowledged, `every stored contribution was acknowledged and every acknowledgement is stored (${stored} vs ${acknowledged})`);
+      check(outcomes.every(o => o === 'flipped' || o === null || (typeof o === 'object' && o !== null)), 'no write produced an error during the ownership change');
+      check(await add(owner, reqB, 'after the change') === null && theirsOnly(await add(stranger, reqB, 'new owner works')), 'after the change the old owner is refused and the new owner is accepted');
+      n++;
+      function theirsOnly(r: unknown) { return typeof r === 'object' && r !== null; }
     }
 
     // 12. housekeeping never resurrects anything

@@ -20,7 +20,7 @@ export async function POST(request: NextRequest) {
   const server = serverDatabase();
   if (!server) return jsonError(503, 'temporarily_unavailable');
   const result = await handleRevokeRequest(form, {
-    clients: await clientsFor(rt.clients, form.get('client_id'), rt.secret, rt.dcr), issuer: rt.issuer, signingSecret: rt.secret,
+    clients: await clientsFor(rt.clients, form.get('client_id'), rt.secret, rt.dcr, rt.previousSecrets), issuer: rt.issuer, signingSecret: rt.secret, previousSecrets: rt.previousSecrets,
     nowSeconds: Math.floor(Date.now() / 1000), refresh: server.refresh,
   });
   return NextResponse.json(result.body, { status: result.status, headers: noStore });

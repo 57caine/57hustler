@@ -41,7 +41,7 @@ export async function POST(request: NextRequest) {
   const db = createClient(url, serviceRole, { auth: { persistSession: false, autoRefreshToken: false } });
   const authQuery = new URLSearchParams(form.get('authorization_query') ?? '');
   const result = await decideConsent({
-    query: authQuery, clients: await clientsFor(rt.clients, authQuery.get('client_id'), rt.secret, rt.dcr),
+    query: authQuery, clients: await clientsFor(rt.clients, authQuery.get('client_id'), rt.secret, rt.dcr, rt.previousSecrets),
     subject: user.id, secret: rt.secret, csrfToken: form.get('csrf'),
     approve: decision === 'approve', nowSeconds: Math.floor(Date.now() / 1000),
     expectedResource: rt.issuer + '/api/consensus/mcp', issuer: rt.issuer,

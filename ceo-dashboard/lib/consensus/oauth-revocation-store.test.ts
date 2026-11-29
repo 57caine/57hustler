@@ -1,3 +1,4 @@
+import { OAuthBackendUnavailableError } from './oauth-bearer';
 import { createRevocationLookup, type RevocationDatabase } from './oauth-revocation-store';
 import { issueOAuthBearer } from './oauth-bearer';
 import { authorizeMcpTool } from './oauth-resource-authorization';
@@ -28,7 +29,8 @@ export async function testOAuthRevocationStore(): Promise<string> {
   const jti=(JSON.parse(Buffer.from(token.split('.')[1],'base64url').toString('utf8')) as {jti:string}).jti;
   assert(!(await authorizeMcpTool({...params,isRevoked:createRevocationLookup(mock({jti}))})),
     'revoked token rejected');
-  assert(!(await authorizeMcpTool({...params,isRevoked:createRevocationLookup(mock(null,{message:'offline'}))})),
-    'database outage rejects MCP tool');
+  let outage: unknown=null;
+  try { await authorizeMcpTool({...params,isRevoked:createRevocationLookup(mock(null,{message:'offline'}))}); } catch(e){ outage=e; }
+  assert(outage instanceof OAuthBackendUnavailableError,'database outage rejects MCP tool and is reported as backend failure');
   return 'OAuth persistent revocation adapter 7 checks passed';
 }

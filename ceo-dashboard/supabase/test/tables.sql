@@ -14,4 +14,4 @@ create table if not exists public.ai_consensus_contributions (
   agent text not null, content text not null, provenance text not null default 'user_supplied',
   created_at timestamptz not null default now()
 );
-grant select, insert, update, delete on public.ai_consensus_requests, public.ai_consensus_contributions to service_role;
+-- No explicit grant: like a hosted project, service_role receives the default privileges from bootstrap.sql.

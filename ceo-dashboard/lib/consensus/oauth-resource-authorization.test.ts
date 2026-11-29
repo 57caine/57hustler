@@ -1,3 +1,4 @@
+import { OAuthBackendUnavailableError } from './oauth-bearer';
 import { issueOAuthBearer } from './oauth-bearer';
 import { authorizeMcpTool } from './oauth-resource-authorization';
 
@@ -25,6 +26,9 @@ export async function testOAuthResourceAuthorization(): Promise<string> {
   assert(!(await verify('Bearer '+read,'get_result',{audience:'other'})),'wrong audience denied');
   assert(!(await verify('Bearer '+read,'get_result',{nowSeconds:nowSeconds+600})),'expired denied');
   assert(!(await verify('Bearer '+read,'get_result',{isRevoked:async()=>true})),'revoked denied');
-  assert(!(await verify('Bearer '+read,'get_result',{isRevoked:async()=>{throw Error('DB offline')}})),'revocation outage denied');
+  // An outage is denied AND reported as a backend failure (503 for the caller), never as success or as an invalid token.
+  let outage: unknown=null;
+  try { await verify('Bearer '+read,'get_result',{isRevoked:async()=>{throw Error('DB offline')}}); } catch(e){ outage=e; }
+  assert(outage instanceof OAuthBackendUnavailableError,'revocation outage denied and reported as backend failure');
   return 'OAuth MCP resource authorization 13 checks passed';
 }

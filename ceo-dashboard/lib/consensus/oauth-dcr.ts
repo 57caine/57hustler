@@ -63,7 +63,19 @@ export async function registerClient(meta: unknown, secret: string): Promise<Dcr
 }
 
 /** Verifies a dynamically issued client_id. Constant-structure check; null on any problem. */
-export async function verifyDynamicClient(clientId: unknown, secret: string): Promise<RegisteredClient | null> {
+export async function verifyDynamicClient(
+  clientId: unknown, secret: string, previousSecrets: readonly string[] = [],
+): Promise<RegisteredClient | null> {
+  // Rotation: a client_id registered under a previous secret stays valid while that secret is configured.
+  const own = await verifyDynamicClientWith(clientId, secret);
+  if (own) return own;
+  for (const previous of previousSecrets) {
+    const old = await verifyDynamicClientWith(clientId, previous);
+    if (old) return old;
+  }
+  return null;
+}
+async function verifyDynamicClientWith(clientId: unknown, secret: string): Promise<RegisteredClient | null> {
   try {
     if (typeof clientId !== 'string' || !clientId.startsWith(PREFIX) || clientId.length > 256) return null;
     const parts = clientId.slice(PREFIX.length).split('.');
@@ -83,8 +95,9 @@ export async function verifyDynamicClient(clientId: unknown, secret: string): Pr
 /** Static clients plus the (verified) dynamic client named in this request, if any. */
 export async function clientsFor(
   staticClients: readonly RegisteredClient[], clientId: string | null | undefined, secret: string, dcrEnabled: boolean,
+  previousSecrets: readonly string[] = [],
 ): Promise<RegisteredClient[]> {
   if (!dcrEnabled || !clientId) return [...staticClients];
-  const dyn = await verifyDynamicClient(clientId, secret);
+  const dyn = await verifyDynamicClient(clientId, secret, previousSecrets);
   return dyn ? [...staticClients, dyn] : [...staticClients];
 }

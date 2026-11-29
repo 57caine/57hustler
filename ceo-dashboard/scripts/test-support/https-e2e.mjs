@@ -68,6 +68,9 @@ ok(q2.request.id === q.request.id, 'idempotent retry returns the same row');
 ok((await pool.query('select count(*)::int c from public.ai_consensus_requests where owner_id=$1', [owner])).rows[0].c === 1, 'exactly one row stored');
 const rev1 = await text(await call(access, 5, 'submit_review', { requestId: q.request.id, agent: 'claude', content: 'answer' }));
 ok(rev1.contribution.provenance === 'user_supplied', 'review stored as unverified user_supplied');
+const rev1b = await text(await call(access, 51, 'submit_review', { requestId: q.request.id, agent: 'claude', content: 'answer' }));
+ok(rev1b.contribution.id === rev1.contribution.id && rev1b.contribution.deduplicated === true, 'retrying the identical review returns the original contribution (idempotent)');
+ok((await pool.query('select count(*)::int c from public.ai_consensus_contributions where request_id=$1', [q.request.id])).rows[0].c === 1, 'exactly one stored copy after the retry');
 const gOther = await codeGrant(other);
 const peek = await (await call(gOther.body.access_token, 6, 'get_result', { requestId: q.request.id })).json();
 ok(peek.error && !JSON.stringify(peek).includes('HTTPS e2e question'), 'another user cannot read this owner\'s request');
@@ -157,6 +160,34 @@ const dref = await tokenReq({ grant_type: 'refresh_token', refresh_token: dbody.
 ok(dref.status === 200, 'its refresh token rotates');
 const forged = dyn.replace(/\.[^.]+$/, '.' + 'A'.repeat(43));
 ok((await tokenReq({ grant_type: 'refresh_token', refresh_token: (await dref.json()).refresh_token, client_id: forged })).status === 400, 'forged client_id cannot use someone else\'s refresh token');
+const admin = async sql => { const c = await pool.connect(); try { await c.query('reset role'); await c.query(sql); } finally { c.release(); } };
+console.log('9c. storage outage must be 503 (retry), never 401 (re-login) and never access');
+const outageGrant = await codeGrant(owner);
+const ping = t => mcp(t, { jsonrpc: '2.0', id: 1, method: 'ping' });
+ok((await ping(outageGrant.body.access_token)).status === 200, 'grant-bound token works while storage is healthy');
+await admin('revoke execute on function public.ai_consensus_oauth_grant_is_dead(uuid) from service_role');
+try {
+  const during = await ping(outageGrant.body.access_token);
+  ok(during.status === 503 && during.headers.get('retry-after') === '5', 'grant lookup outage -> 503 + Retry-After (not 401, not 200)', String(during.status));
+  ok(!JSON.stringify(await during.json()).match(/permission|function|grant_is_dead|service_role/i), 'the 503 body leaks no internal detail');
+  const forgedDuring = await ping(outageGrant.body.access_token.slice(0, -3) + 'AAA');
+  ok(forgedDuring.status === 401, 'a forged token is still 401 during the outage (the backend is never consulted for it)', String(forgedDuring.status));
+  ok((await ping(null)).status === 401, 'no token is still 401 during the outage');
+} finally {
+  await admin('grant execute on function public.ai_consensus_oauth_grant_is_dead(uuid) to service_role');
+}
+ok((await ping(outageGrant.body.access_token)).status === 200, 'the SAME access token works again once storage is back (no re-authorization was forced)');
+await admin('revoke execute on function public.consume_ai_consensus_rate_limit(text,integer,integer) from service_role');
+try {
+  const limiterDown = await ping(outageGrant.body.access_token);
+  ok(limiterDown.status === 429, 'shared rate limiter outage on a sensitive endpoint fails CLOSED (denied)', String(limiterDown.status));
+  const tokenLimiterDown = await tokenReq({ grant_type: 'password', client_id: 'claude' });
+  ok(tokenLimiterDown.status === 429, 'token endpoint also fails closed while the shared limiter is down', String(tokenLimiterDown.status));
+} finally {
+  await admin('grant execute on function public.consume_ai_consensus_rate_limit(text,integer,integer) to service_role');
+}
+ok((await ping(outageGrant.body.access_token)).status === 200, 'service resumes once the shared limiter is back');
+
 console.log('10. rate limit');
 let limited = 0;
 for (let i = 0; i < 160 && !limited; i++) {

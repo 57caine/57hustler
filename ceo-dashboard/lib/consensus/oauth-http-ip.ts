@@ -4,10 +4,14 @@
  * entry), x-real-ip, then the LAST x-forwarded-for entry (appended by the nearest proxy).
  * Anything that is not a plausible IP literal becomes 'unknown' (all such callers share one bucket).
  */
-export function clientIp(headers: Headers): string {
+export function clientIp(headers: Headers, env: Record<string, string | undefined> = process.env): string {
+  // x-vercel-forwarded-for and x-real-ip are only trustworthy when Vercel itself terminated the request
+  // (VERCEL=1 is set by the platform at runtime). Anywhere else any caller can send them, so only the
+  // last x-forwarded-for entry (appended by the nearest proxy) is used.
+  const onPlatform = env.VERCEL === '1';
   const candidates = [
-    headers.get('x-vercel-forwarded-for')?.split(',')[0],
-    headers.get('x-real-ip'),
+    onPlatform ? headers.get('x-vercel-forwarded-for')?.split(',')[0] : undefined,
+    onPlatform ? headers.get('x-real-ip') : undefined,
     headers.get('x-forwarded-for')?.split(',').pop(),
   ];
   for (const c of candidates) {
