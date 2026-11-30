@@ -12,7 +12,7 @@ const plan=planSlot(date,cron,posts);
 if(!plan)process.exit(0);
 const mins=s=>Number(s.slice(0,2))*60+Number(s.slice(3));
 const delay=mins(time)-mins(plan.time);
-if(delay<0||delay>90){console.warn('::warning::Outside same-day slot window; no replay');process.exit(0);}
-if(plan.status!=='ready'){console.warn('::warning::Missing approved draft '+plan.brand+' '+plan.day);process.exit(0);}
+if(delay<0||delay>90){throw new Error('Missed scheduled slot window '+plan.brand+' '+plan.day+'; no cross-day replay');}
+if(plan.status!=='ready'){throw new Error('Missing approved draft '+plan.brand+' '+plan.day);}
 console.log(JSON.stringify({date,...plan,actualJst:time}));
 appendFileSync(process.env.GITHUB_OUTPUT,'brand='+plan.brand+'\nday='+plan.day+'\nslot='+plan.slot+'\npublish=true\n');
