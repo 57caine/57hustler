@@ -1,15 +1,15 @@
 {
   "month": "2026-11",
-  "generatedAt": "2026-11-29T03:58:15.562Z",
+  "generatedAt": "2026-11-30T04:32:18.095Z",
   "metrics": {
     "period": "2026-11",
     "夜中のおじさん": {
-      "posts": 28,
+      "posts": 29,
       "duplicateCount": 0,
       "duplicateRate": "0%"
     },
     "コラムbot": {
-      "posts": 28
+      "posts": 29
     },
     "価格監視bot": {
       "total": 0,
@@ -22,21 +22,21 @@
       "failure": 0
     },
     "GitHubActions全体": {
-      "workflowCount": 20,
+      "workflowCount": 23,
       "totalRuns": 100,
-      "successRuns": 72
+      "successRuns": 73
     }
   },
-  "evaluation": "# 57hustler AI社員 月次評価（2026年11月）\n\n## 🌙 夜中のおじさん\n**よくできた点**\n- 月28投稿を安定供給、重複0%で品質維持\n\n**改善点**\n- 投稿数は適切だが、エンゲージメント向上を検討\n\n**来月への期待**\n- 引き続き品質を保ちながら、フォロワー反応率の向上を期待\n\n---\n\n## 📝 コラムbot\n**よくできた点**\n- 予定通り月28件のコラム配信を達成\n\n**改善点**\n- テーマの多様性やSEO最適化の強化を要検討\n\n**来月への期待**\n- 読者ターゲットに響く内容企画の工夫を期待\n\n---\n\n## 💰 価格監視bot / 🌟 九星気学bot\n**よくできた点**\n- システムは稼働状態を維持\n\n**改善点**\n- 両者とも実績0件。機能稼働・トリガー条件を緊急確認必要\n\n**来月への期待**\n- 原因究明と改善による正常稼働の復帰を必須\n\n---\n\n## ⚙️ GitHubActions全体\n**よくできた点**\n- 100回実行で72%の成功率達成\n\n**改善点**\n- 失敗28件の原因分析と対策が急務\n\n**来月への期待**\n- 成功率80%以上への向上を期待",
+  "evaluation": "# 57hustler AI社員 2026年11月 月次評価\n\n## 夜中のおじさん\n**よくできた点**\n- 29投稿を安定配信、重複0件で品質維持\n\n**改善点**\n- 投稿内容の多様性強化を検討\n\n**来月への期待**\n- 継続的な安定配信と読者エンゲージメント向上\n\n## コラムbot\n**よくできた点**\n- 予定通り29投稿を完遂、安定稼働\n\n**改善点**\n- 閲覧数・シェア数の可視化が必要\n\n**来月への期待**\n- 質の向上と読者フィードバック活用\n\n## 価格監視bot・九星気学bot\n**よくできた点**\n- 体制整備期間として機能\n\n**改善点**\n- 早急な稼働開始が必要\n\n**来月への期待**\n- 本格運用開始と実績創出\n\n## GitHubActions全体\n**よくできた点**\n- 100回実行、73%の成功率達成\n\n**改善点**\n- 失敗27件の原因分析と改善\n\n**来月への期待**\n- 成功率80%超を目指し安定性向上",
   "workflowBreakdown": {
-    "AI社員 月次人事評価": {
-      "total": 1,
-      "success": 0,
-      "failure": 0
-    },
     "Growth autonomous triage": {
       "total": 4,
       "success": 4,
+      "failure": 0
+    },
+    "AI社員 月次人事評価": {
+      "total": 2,
+      "success": 1,
       "failure": 0
     },
     "MITAMA Threads 投稿（認証確認後のみ公開）": {
@@ -45,23 +45,33 @@
       "failure": 4
     },
     "Affiliate evidence report": {
-      "total": 4,
-      "success": 4,
+      "total": 3,
+      "success": 3,
       "failure": 0
     },
     "Growth funnel daily diagnostics": {
-      "total": 4,
-      "success": 4,
+      "total": 3,
+      "success": 3,
       "failure": 0
     },
     "Lens-navi revenue path healthcheck": {
-      "total": 4,
+      "total": 3,
       "success": 0,
-      "failure": 4
+      "failure": 3
+    },
+    "note記事 週次自動生成": {
+      "total": 1,
+      "success": 1,
+      "failure": 0
     },
     "Morning Brief": {
-      "total": 4,
-      "success": 4,
+      "total": 3,
+      "success": 3,
+      "failure": 0
+    },
+    "Weekly Report": {
+      "total": 1,
+      "success": 1,
       "failure": 0
     },
     "Instagram 自動投稿": {
@@ -107,6 +117,11 @@
     "Threads 占い 日次自動投稿": {
       "total": 3,
       "success": 3,
+      "failure": 0
+    },
+    "JARVIS tri-AI preflight checks": {
+      "total": 1,
+      "success": 1,
       "failure": 0
     },
     "Growth automation safety checks": {
