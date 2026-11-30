@@ -33,7 +33,7 @@ test('all drafts dry-run without credentials',()=>{
   assert.equal(r.status,0,r.stderr);
   const out=JSON.parse(r.stdout);
   assert.equal(out.mode,'dry-run');
-  if(p.url){assert.equal(out.message,p.day>=18?p.text+'\n\n【広告】\n'+p.url:'【PR】\n'+p.text+'\n\n'+p.url);assert.ok(out.message.includes(p.text));assert.ok(out.message.endsWith(p.url));assert.ok(out.message.length<=500);}else{assert.equal(out.message,p.text);}
+  if(p.url){assert.equal(out.message,p.text+'\n\n【広告】\n'+p.url);assert.ok(out.message.includes(p.text));assert.ok(out.message.endsWith(p.url));assert.ok(out.message.length<=500);}else{assert.equal(out.message,p.text);}
  }
 });
 test('publish is disabled without explicit switch',()=>{
@@ -65,7 +65,7 @@ test('Lens article links retain disclosure and attribution',()=>{
  assert.deepEqual(linked.map(p=>p.brand+':'+p.day),['lens:7','lens:8','lens:9','lens:10','lens:11','lens:17','lens:18','lens:20','lens:21','lens:24','lens:26','lens:28','lens:30','lens:32','lens:34','lens:35','lens:37','lens:39','lens:41','lens:43','lens:45']);
  for(const p of linked){
   const message=buildOrganicMessage(p,p.brand);
-  assert.equal(message,p.day>=18?p.text+'\n\n【広告】\n'+p.url:'【PR】\n'+p.text+'\n\n'+p.url);
+  assert.equal(message,p.text+'\n\n【広告】\n'+p.url);
   const url=new URL(p.url);
   assert.equal(url.origin,p.day===17?'https://jarvis-affiliate.vercel.app':'https://www.lens-navi.jp');
   assert.equal(url.searchParams.get('utm_content'),'lens_day_'+p.day);
@@ -95,7 +95,7 @@ test('changed copy and earlier unlinked copy cannot republish the same Lens camp
 test('Ito pilot is disclosed, scoped, attributed and deduplicates the earlier draft',()=>{
  const p=posts.find(p=>p.brand==='rakutabi'&&p.day===9);
  const message=buildOrganicMessage(p,'rakutabi');
- assert.ok(message.startsWith('【PR】\n'));
+ assert.equal(message,p.text+'\n\n【広告】\n'+p.url);
  assert.ok(message.endsWith(p.url));
  assert.ok(message.length<=500);
  assert.equal(new URL(p.url).pathname,'/area/ito');
@@ -146,7 +146,7 @@ test('same-day fallback respects start hours, expiry and manual opt-in', t=>{
 test('24lens direct launch is restricted to exact day 17 article and attribution', () => {
  const p=posts.find(x=>x.brand==='lens'&&x.day===17);
  const msg=buildOrganicMessage(p,'lens');
- assert.match(msg,/^【PR】\n/);
+ assert.equal(msg,p.text+'\n\n【広告】\n'+p.url);
  assert.match(msg,/jarvis-affiliate\.vercel\.app\/lp\/24lens-order-check\//);
  assert.ok(msg.length<=500);
  for(const url of [
