@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T01:57:24.076Z",
+  "generatedAt": "2026-11-30T02:35:10.931Z",
   "dataDateRange": {
     "start": "28daysAgo",
     "end": "today"
@@ -13,16 +13,16 @@
       "slug": "multifocal-contact-rogansetsu",
       "title": "multifocal-contact-rogansetsu",
       "metrics": {
-        "sessions": 28,
-        "bounceRate": 0.17857142857142858,
-        "avgSessionDuration": 295.623365,
+        "sessions": 27,
+        "bounceRate": 0.18518518518518517,
+        "avgSessionDuration": 304.69095181481487,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション28件・affiliate_clickゼロ"
+        "セッション27件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 4,
@@ -81,16 +81,16 @@
       "slug": "kanso-shinikui-contact",
       "title": "kanso-shinikui-contact",
       "metrics": {
-        "sessions": 16,
-        "bounceRate": 0.5625,
-        "avgSessionDuration": 216.16536225000002,
+        "sessions": 17,
+        "bounceRate": 0.5294117647058824,
+        "avgSessionDuration": 257.75559394117647,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション16件・affiliate_clickゼロ"
+        "セッション17件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 4,
@@ -213,13 +213,13 @@
       "source": "auto-ga4"
     },
     {
-      "path": "/column/contact-dosu-shohosen-mikata-kanzen-2026",
-      "slug": "contact-dosu-shohosen-mikata-kanzen-2026",
-      "title": "contact-dosu-shohosen-mikata-kanzen-2026",
+      "path": "/column/contact-net-kounyu-guide",
+      "slug": "contact-net-kounyu-guide",
+      "title": "コンタクトレンズはネットで買える？処方箋なしでも大丈夫？完全ガイド",
       "metrics": {
         "sessions": 11,
-        "bounceRate": 0.7272727272727273,
-        "avgSessionDuration": 73.15158409090908,
+        "bounceRate": 0.45454545454545453,
+        "avgSessionDuration": 41.25194009090909,
         "affiliateClicks": 0
       },
       "flags": [
@@ -227,6 +227,40 @@
       ],
       "flagLabels": [
         "セッション11件・affiliate_clickゼロ"
+      ],
+      "analysis": {
+        "h2Count": 4,
+        "h3Count": 2,
+        "hasAffiliateLinks": false,
+        "ctaCount": 0,
+        "contentChars": 77797
+      },
+      "causes": [
+        "アフィリエイトリンク（楽天・A8）が記事に存在しない"
+      ],
+      "suggestions": [
+        "関連する楽天またはA8アフィリエイトリンクを記事内に追加する"
+      ],
+      "status": "未対応",
+      "business": "lens-navi",
+      "priority": "low",
+      "source": "auto-ga4"
+    },
+    {
+      "path": "/column/contact-dosu-shohosen-mikata-kanzen-2026",
+      "slug": "contact-dosu-shohosen-mikata-kanzen-2026",
+      "title": "contact-dosu-shohosen-mikata-kanzen-2026",
+      "metrics": {
+        "sessions": 10,
+        "bounceRate": 0.8,
+        "avgSessionDuration": 77.2188681,
+        "affiliateClicks": 0
+      },
+      "flags": [
+        "no_affiliate_clicks"
+      ],
+      "flagLabels": [
+        "セッション10件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 5,
@@ -289,40 +323,6 @@
       "source": "auto-ga4"
     },
     {
-      "path": "/column/contact-net-kounyu-guide",
-      "slug": "contact-net-kounyu-guide",
-      "title": "コンタクトレンズはネットで買える？処方箋なしでも大丈夫？完全ガイド",
-      "metrics": {
-        "sessions": 10,
-        "bounceRate": 0.5,
-        "avgSessionDuration": 36.665664,
-        "affiliateClicks": 0
-      },
-      "flags": [
-        "no_affiliate_clicks"
-      ],
-      "flagLabels": [
-        "セッション10件・affiliate_clickゼロ"
-      ],
-      "analysis": {
-        "h2Count": 4,
-        "h3Count": 2,
-        "hasAffiliateLinks": false,
-        "ctaCount": 0,
-        "contentChars": 77797
-      },
-      "causes": [
-        "アフィリエイトリンク（楽天・A8）が記事に存在しない"
-      ],
-      "suggestions": [
-        "関連する楽天またはA8アフィリエイトリンクを記事内に追加する"
-      ],
-      "status": "未対応",
-      "business": "lens-navi",
-      "priority": "low",
-      "source": "auto-ga4"
-    },
-    {
       "path": "/column/enkintsuyo-contact-guide",
       "slug": "enkintsuyo-contact-guide",
       "title": "遠近両用コンタクトレンズとは？老眼が始まった人向け完全ガイド2026",
@@ -363,7 +363,7 @@
       "metrics": {
         "sessions": 9,
         "bounceRate": 0.5555555555555556,
-        "avgSessionDuration": 27.341584555555553,
+        "avgSessionDuration": 27.341584555555556,
         "affiliateClicks": 0
       },
       "flags": [
@@ -395,16 +395,18 @@
       "slug": "acuvue-zenkindai-hikaku",
       "title": "acuvue-zenkindai-hikaku",
       "metrics": {
-        "sessions": 7,
-        "bounceRate": 0.5714285714285714,
-        "avgSessionDuration": 30.476420571428573,
+        "sessions": 6,
+        "bounceRate": 0.6666666666666666,
+        "avgSessionDuration": 8.980607666666666,
         "affiliateClicks": 0
       },
       "flags": [
+        "avg_session_under_10s",
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション7件・affiliate_clickゼロ"
+        "平均滞在9.0秒（閾値10秒）",
+        "セッション6件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 3,
