@@ -55,12 +55,14 @@ const id=String(me.id);
 let after,complete=false;
 const seen=new Set();
 for(let page=0;page<10;page++){
- const q=new URLSearchParams({fields:'id,text',limit:'100',access_token:token});
+ const q=new URLSearchParams({fields:'id,text,permalink',limit:'100',access_token:token});
  if(after) q.set('after',after);
  const history=await call(API+'/'+encodeURIComponent(id)+'/threads?'+q);
  if(!Array.isArray(history.data)) throw new Error('Cannot verify history');
- if(history.data.some(item=>isOrganicDuplicate(item,post,message))){
-   console.log(JSON.stringify({status:'skipped-already-published',brand,day}));process.exit(0);
+ const duplicate=history.data.find(item=>isOrganicDuplicate(item,post,message));
+ if(duplicate){
+   if(!/^[0-9]+$/.test(String(duplicate.id??''))) throw new Error('Duplicate found without valid post ID');
+   console.log(JSON.stringify({status:'skipped-already-published',brand,day,postId:duplicate.id,permalink:duplicate.permalink??null}));process.exit(0);
  }
  if(!history.paging?.next){complete=true;break;}
  after=history.paging?.cursors?.after;
@@ -80,3 +82,7 @@ await new Promise(resolve => setTimeout(resolve, 5000));
 const result=await call(API+'/'+encodeURIComponent(id)+'/threads_publish',{method:'POST',body:new URLSearchParams({creation_id:container.id,access_token:token})},'publish');
 if(!result.id) throw new Error('No published ID returned');
 console.log(JSON.stringify({status:'published',brand,day,postId:result.id}));
+// Read-only evidence lookup; never repeat publish if evidence retrieval fails.
+const evidence=await call(API+'/'+encodeURIComponent(result.id)+'?'+new URLSearchParams({fields:'id,permalink',access_token:token}),{},'permalink');
+if(String(evidence.id)!==String(result.id)||typeof evidence.permalink!=='string'||!/^https:\/\/(?:www\.)?threads\.(?:net|com)\//.test(evidence.permalink)) throw new Error('Published ID confirmed; permalink unavailable');
+console.log(JSON.stringify({status:'verified-publication',brand,day,postId:result.id,permalink:evidence.permalink}));
