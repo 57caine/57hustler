@@ -1,6 +1,17 @@
 {
   "reports": [
     {
+      "weekOf": "2026-11-23",
+      "generatedAt": "2026-11-30T03:03:49.100Z",
+      "stats": {
+        "threadsPostsThisWeek": 7,
+        "lensNaviColumnsThisWeek": 0,
+        "henkutsuApprovedThisWeek": 0,
+        "noteArticles": 7,
+        "githubActionsSuccessRate": 100
+      }
+    },
+    {
       "weekOf": "2026-11-16",
       "generatedAt": "2026-11-23T02:07:26.511Z",
       "stats": {
@@ -113,17 +124,6 @@
     {
       "weekOf": "2026-09-06",
       "generatedAt": "2026-09-13T23:50:50.154Z",
-      "stats": {
-        "threadsPostsThisWeek": 1,
-        "lensNaviColumnsThisWeek": 0,
-        "henkutsuApprovedThisWeek": 0,
-        "noteArticles": 7,
-        "githubActionsSuccessRate": 100
-      }
-    },
-    {
-      "weekOf": "2026-08-30",
-      "generatedAt": "2026-09-06T23:23:57.792Z",
       "stats": {
         "threadsPostsThisWeek": 1,
         "lensNaviColumnsThisWeek": 0,
