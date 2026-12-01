@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T02:35:10.931Z",
+  "generatedAt": "2026-12-01T09:49:33.863Z",
   "dataDateRange": {
     "start": "28daysAgo",
     "end": "today"
@@ -13,16 +13,16 @@
       "slug": "multifocal-contact-rogansetsu",
       "title": "multifocal-contact-rogansetsu",
       "metrics": {
-        "sessions": 27,
-        "bounceRate": 0.18518518518518517,
-        "avgSessionDuration": 304.69095181481487,
+        "sessions": 25,
+        "bounceRate": 0.2,
+        "avgSessionDuration": 244.38119752000003,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション27件・affiliate_clickゼロ"
+        "セッション25件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 4,
@@ -47,16 +47,18 @@
       "slug": "1day-vs-2week-dotchiga-otoku",
       "title": "1day-vs-2week-dotchiga-otoku",
       "metrics": {
-        "sessions": 25,
-        "bounceRate": 0.88,
-        "avgSessionDuration": 25.012508639999997,
+        "sessions": 24,
+        "bounceRate": 0.9166666666666666,
+        "avgSessionDuration": 24.165502,
         "affiliateClicks": 0
       },
       "flags": [
+        "bounce_rate_over_90pct",
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション25件・affiliate_clickゼロ"
+        "直帰率92%（閾値90%）",
+        "セッション24件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 4,
@@ -66,9 +68,11 @@
         "contentChars": 78626
       },
       "causes": [
+        "検索意図とコンテンツのミスマッチ（期待した情報が冒頭にない）",
         "アフィリエイトリンク（楽天・A8）が記事に存在しない"
       ],
       "suggestions": [
+        "冒頭3〜4行で結論・要点を先出しし、読者の疑問に即答する構成にする",
         "関連する楽天またはA8アフィリエイトリンクを記事内に追加する"
       ],
       "status": "未対応",
@@ -111,13 +115,47 @@
       "source": "auto-ga4"
     },
     {
+      "path": "/column/vr-game-osusume-2026",
+      "slug": "vr-game-osusume-2026",
+      "title": "VRゲーム・アプリおすすめ2026【Meta Quest 3対応・ジャンル別ランキング】",
+      "metrics": {
+        "sessions": 17,
+        "bounceRate": 0.47058823529411764,
+        "avgSessionDuration": 111.74855358823528,
+        "affiliateClicks": 0
+      },
+      "flags": [
+        "no_affiliate_clicks"
+      ],
+      "flagLabels": [
+        "セッション17件・affiliate_clickゼロ"
+      ],
+      "analysis": {
+        "h2Count": 3,
+        "h3Count": 2,
+        "hasAffiliateLinks": true,
+        "ctaCount": 6,
+        "contentChars": 80831
+      },
+      "causes": [
+        "affiliate_clickイベントが未計測。GA4計測が最近実装されたためデータ蓄積中の可能性がある"
+      ],
+      "suggestions": [
+        "GA4リアルタイムレポートでリンクを1件クリックし、affiliate_clickイベントが記録されるか確認する"
+      ],
+      "status": "様子見",
+      "business": "lens-navi",
+      "priority": "low",
+      "source": "auto-ga4"
+    },
+    {
       "path": "/column/smile-surgery-guide-2026",
       "slug": "smile-surgery-guide-2026",
       "title": "スマイル手術（SMILE）完全ガイド2026【レーシックとの違い・費用・体験談】",
       "metrics": {
         "sessions": 15,
         "bounceRate": 0.4,
-        "avgSessionDuration": 189.55233719999998,
+        "avgSessionDuration": 229.5417798,
         "affiliateClicks": 0
       },
       "flags": [
@@ -145,54 +183,20 @@
       "source": "auto-ga4"
     },
     {
-      "path": "/column/vr-game-osusume-2026",
-      "slug": "vr-game-osusume-2026",
-      "title": "VRゲーム・アプリおすすめ2026【Meta Quest 3対応・ジャンル別ランキング】",
-      "metrics": {
-        "sessions": 15,
-        "bounceRate": 0.5333333333333333,
-        "avgSessionDuration": 75.63571759999999,
-        "affiliateClicks": 0
-      },
-      "flags": [
-        "no_affiliate_clicks"
-      ],
-      "flagLabels": [
-        "セッション15件・affiliate_clickゼロ"
-      ],
-      "analysis": {
-        "h2Count": 3,
-        "h3Count": 2,
-        "hasAffiliateLinks": true,
-        "ctaCount": 6,
-        "contentChars": 80831
-      },
-      "causes": [
-        "affiliate_clickイベントが未計測。GA4計測が最近実装されたためデータ蓄積中の可能性がある"
-      ],
-      "suggestions": [
-        "GA4リアルタイムレポートでリンクを1件クリックし、affiliate_clickイベントが記録されるか確認する"
-      ],
-      "status": "様子見",
-      "business": "lens-navi",
-      "priority": "low",
-      "source": "auto-ga4"
-    },
-    {
       "path": "/column/contact-tsuuhan-shohosen-nashi-kanzen-guide",
       "slug": "contact-tsuuhan-shohosen-nashi-kanzen-guide",
       "title": "contact-tsuuhan-shohosen-nashi-kanzen-guide",
       "metrics": {
-        "sessions": 13,
-        "bounceRate": 0.3076923076923077,
-        "avgSessionDuration": 205.76002715384615,
+        "sessions": 12,
+        "bounceRate": 0.3333333333333333,
+        "avgSessionDuration": 217.77369083333335,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション13件・affiliate_clickゼロ"
+        "セッション12件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 4,
@@ -219,7 +223,7 @@
       "metrics": {
         "sessions": 11,
         "bounceRate": 0.45454545454545453,
-        "avgSessionDuration": 41.25194009090909,
+        "avgSessionDuration": 41.251940090909095,
         "affiliateClicks": 0
       },
       "flags": [
@@ -242,40 +246,6 @@
         "関連する楽天またはA8アフィリエイトリンクを記事内に追加する"
       ],
       "status": "未対応",
-      "business": "lens-navi",
-      "priority": "low",
-      "source": "auto-ga4"
-    },
-    {
-      "path": "/column/contact-dosu-shohosen-mikata-kanzen-2026",
-      "slug": "contact-dosu-shohosen-mikata-kanzen-2026",
-      "title": "contact-dosu-shohosen-mikata-kanzen-2026",
-      "metrics": {
-        "sessions": 10,
-        "bounceRate": 0.8,
-        "avgSessionDuration": 77.2188681,
-        "affiliateClicks": 0
-      },
-      "flags": [
-        "no_affiliate_clicks"
-      ],
-      "flagLabels": [
-        "セッション10件・affiliate_clickゼロ"
-      ],
-      "analysis": {
-        "h2Count": 5,
-        "h3Count": 8,
-        "hasAffiliateLinks": true,
-        "ctaCount": 3,
-        "contentChars": 76868
-      },
-      "causes": [
-        "affiliate_clickイベントが未計測。GA4計測が最近実装されたためデータ蓄積中の可能性がある"
-      ],
-      "suggestions": [
-        "GA4リアルタイムレポートでリンクを1件クリックし、affiliate_clickイベントが記録されるか確認する"
-      ],
-      "status": "様子見",
       "business": "lens-navi",
       "priority": "low",
       "source": "auto-ga4"
@@ -357,6 +327,40 @@
       "source": "auto-ga4"
     },
     {
+      "path": "/column/contact-dosu-shohosen-mikata-kanzen-2026",
+      "slug": "contact-dosu-shohosen-mikata-kanzen-2026",
+      "title": "contact-dosu-shohosen-mikata-kanzen-2026",
+      "metrics": {
+        "sessions": 9,
+        "bounceRate": 0.8888888888888888,
+        "avgSessionDuration": 74.33063222222222,
+        "affiliateClicks": 0
+      },
+      "flags": [
+        "no_affiliate_clicks"
+      ],
+      "flagLabels": [
+        "セッション9件・affiliate_clickゼロ"
+      ],
+      "analysis": {
+        "h2Count": 5,
+        "h3Count": 8,
+        "hasAffiliateLinks": true,
+        "ctaCount": 3,
+        "contentChars": 76868
+      },
+      "causes": [
+        "affiliate_clickイベントが未計測。GA4計測が最近実装されたためデータ蓄積中の可能性がある"
+      ],
+      "suggestions": [
+        "GA4リアルタイムレポートでリンクを1件クリックし、affiliate_clickイベントが記録されるか確認する"
+      ],
+      "status": "様子見",
+      "business": "lens-navi",
+      "priority": "low",
+      "source": "auto-ga4"
+    },
+    {
       "path": "/column/dailies-total1-vs-oasys",
       "slug": "dailies-total1-vs-oasys",
       "title": "dailies-total1-vs-oasys",
@@ -395,18 +399,16 @@
       "slug": "acuvue-zenkindai-hikaku",
       "title": "acuvue-zenkindai-hikaku",
       "metrics": {
-        "sessions": 6,
-        "bounceRate": 0.6666666666666666,
-        "avgSessionDuration": 8.980607666666666,
+        "sessions": 7,
+        "bounceRate": 0.5714285714285714,
+        "avgSessionDuration": 67.45443428571429,
         "affiliateClicks": 0
       },
       "flags": [
-        "avg_session_under_10s",
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "平均滞在9.0秒（閾値10秒）",
-        "セッション6件・affiliate_clickゼロ"
+        "セッション7件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 3,
