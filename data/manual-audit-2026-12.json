@@ -1,0 +1,655 @@
+{
+  "month": "2026-12",
+  "generatedAt": "2026-12-01T17:02:15.800Z",
+  "summary": {
+    "total": 91,
+    "high": 37,
+    "medium": 34,
+    "low": 20
+  },
+  "issues": {
+    "high": [
+      {
+        "severity": "high",
+        "type": "存在しないファイルへの参照",
+        "detail": "ワークフロー内で実行される 'scripts/audit-a8-link-prefixes.mjs' は提供されたファイル一覧に存在します。ただし、ファイルの内容が確認できないため、スクリプトが実際に存在し実行可能であるかの完全な検証ができません。",
+        "suggestion": "スクリプト実行前に、scripts/audit-a8-link-prefixes.mjs が実際に存在し、実行可能な状態であることを確認してください。ワークフローにおいて 'node --version' や 'ls scripts/' でデバッグ出力を追加することを検討してください。",
+        "file": ".github/workflows/a8-link-identifier-audit.yml"
+      },
+      {
+        "severity": "high",
+        "type": "存在しないファイルへの参照",
+        "detail": "テストステップで 'tests/affiliate-evidence-report.test.mjs' を実行しているが、ファイル一覧に存在しない。存在するのは 'scripts/tests' ディレクトリのみ",
+        "suggestion": "正しいテストファイルパスを確認し、存在しない場合はテストステップを削除するか、テストファイルを作成する",
+        "file": ".github/workflows/affiliate-evidence-report.yml"
+      },
+      {
+        "severity": "high",
+        "type": "存在しないスクリプトへの参照",
+        "detail": "ワークフローで実行されるスクリプト `scripts/post-organic-threads.mjs` がファイル一覧に存在しません。存在するのは `scripts/post-brand-threads.mjs` と `scripts/post-rakutabi-hotel-threads.mjs` のみです。",
+        "suggestion": "スクリプトファイル一覧を確認し、実際に存在するスクリプト名に修正するか、欠落しているスクリプトを作成してください。もし `post-organic-threads.mjs` が実装予定なら、スクリプトを追加してください。",
+        "file": ".github/workflows/brand-threads-organic.yml"
+      },
+      {
+        "severity": "high",
+        "type": "存在しないファイルへの参照",
+        "detail": "ワークフローが実行するスクリプト 'scripts/post-brand-threads.mjs' がファイル一覧に存在しません",
+        "suggestion": "ファイル一覧を確認し、スクリプトが実際に存在するか確認してください。存在しない場合は、スクリプトを作成するか、正しいファイル名に修正してください",
+        "file": ".github/workflows/brand-threads-post.yml"
+      },
+      {
+        "severity": "high",
+        "type": "認証情報の潜在的な問題",
+        "detail": "ENABLE_BRAND_THREADS_PUBLISH環境変数を設定していますが、scripts/post-brand-threads.mjs がこの変数を正しく参照して--publishフラグと連動しているか不明確です",
+        "suggestion": "スクリプト内で環境変数とコマンドラインフラグの二重管理がないか、またはどちらが優先されるかを確認してください",
+        "file": ".github/workflows/brand-threads-post.yml"
+      },
+      {
+        "severity": "high",
+        "type": "存在しないファイルへの参照",
+        "detail": "ワークフロー定義で監視対象パスとして 'tests/brand-threads.test.mjs' が指定されていますが、存在するファイル一覧に該当ファイルが見当たりません。ファイルが存在しない場合、このワークフロー自体が正常に動作しません。",
+        "suggestion": "1) 実際にテストファイルが存在するかを確認してください。2) ファイルが存在する場合は一覧更新時の漏れです。3) ファイルが存在しない場合は、テストファイルを作成するか、ワークフロー定義から削除してください。",
+        "file": ".github/workflows/brand-threads-test.yml"
+      },
+      {
+        "severity": "high",
+        "type": "存在しないファイルへの参照",
+        "detail": "ワークフロー内で参照されている 'tests/ceo-home-assets-e2e.mjs' ファイルが存在ファイル一覧に見当たりません。提供されたファイル一覧には tests/ ディレクトリまたはそのファイルが記載されていません。",
+        "suggestion": "1) ファイルが実際に存在するか確認、2) パスが正しいか確認 (例: scripts/tests/ceo-home-assets-e2e.mjs など)、3) ファイルが削除された場合はワークフロー自体の削除を検討",
+        "file": ".github/workflows/ceo-home-assets-e2e.yml"
+      },
+      {
+        "severity": "high",
+        "type": "存在しないディレクトリへの参照",
+        "detail": "ワークフローが 'ceo-dashboard' ディレクトリを参照していますが、提供されたファイル一覧に存在確認できません。scriptsディレクトリやdataディレクトリは存在しますが、ceo-dashboardディレクトリは確認できません。",
+        "suggestion": "1) ceo-dashboardディレクトリが実際に存在するか確認してください。2) もし削除された場合は、このワークフローを削除するか、正しいパスに更新してください。3) 存在する場合は、ファイル一覧が不完全な可能性があります。",
+        "file": ".github/workflows/deploy-ceo-dashboard.yml"
+      },
+      {
+        "severity": "high",
+        "type": "古いブランチへの参照",
+        "detail": "ワークフローが 'claude/bold-brahmagupta-uc9Mu' というブランチを参照しています。これはClaude AIの自動生成ブランチ名に見える一時的なブランチで、既に統合・削除されている可能性が高いです。",
+        "suggestion": "このブランチ参照を削除するか、アクティブなブランチ名に更新してください。mainブランチのみへの監視に限定することを推奨します。",
+        "file": ".github/workflows/deploy-ceo-dashboard.yml"
+      },
+      {
+        "severity": "high",
+        "type": "存在しないファイルへの参照",
+        "detail": "ワークフローが参照する 'scripts/tests/ga4-review-fallback.test.cjs' が存在しないファイル一覧に含まれていません。存在するのは 'scripts/tests' ディレクトリのみで、該当テストファイルが見当たりません。",
+        "suggestion": "1. テストファイルが実際に存在するか確認する、または 2. 実在するテストファイルへのパスに修正する、または 3. テストファイルを作成する",
+        "file": ".github/workflows/ga4-review-validation.yml"
+      },
+      {
+        "severity": "high",
+        "type": "存在しないファイルへの参照",
+        "detail": "ワークフローが監視対象パスに指定している 'scripts/fetch-ga4-analytics.ts' は存在するファイル一覧に含まれていますが、テスト実行時に参照される 'scripts/tests/ga4-review-fallback.test.cjs' が存在しません。テスト対象ファイルが存在しない状態でテストが実行されるため、ワークフローは失敗する可能性があります。",
+        "suggestion": "scripts/tests/ ディレクトリ配下に ga4-review-fallback.test.cjs ファイルを作成する、または存在するテストファイル名に修正する",
+        "file": ".github/workflows/ga4-review-validation.yml"
+      },
+      {
+        "severity": "high",
+        "type": "構文エラー",
+        "detail": "ファイルの末尾が不完全。74行目の'done'の後が閉じられていない。Manual generateステップのシェルスクリプトが途中で切れている",
+        "suggestion": "以下のように修正してください：\n\n            for i in $(seq 1 $COUNT); do\n              npx tsx scripts/generate-lens-navi-column.ts --section $SECTION || true\n            done\n          fi\n",
+        "file": ".github/workflows/generate-lens-navi-column.yml"
+      },
+      {
+        "severity": "high",
+        "type": "存在しないファイル参照",
+        "detail": "scripts/generate-lens-navi-column.ts が存在するファイル一覧に含まれているため問題ありませんが、ファイルの完全性が確認できません",
+        "suggestion": "ファイルが正常に存在することを確認してください",
+        "file": ".github/workflows/generate-lens-navi-column.yml"
+      },
+      {
+        "severity": "high",
+        "type": "存在しないファイルへの参照",
+        "detail": "ワークフロー内で実行される 'scripts/test-growth-automation.mjs' は存在確認できますが、監視対象パスに 'scripts/growth-*.mjs' が指定されているにもかかわらず、実際の growth-* ファイルは 'scripts/growth-evidence-pr.mjs', 'scripts/growth-funnel-diagnostics.mjs', 'scripts/growth-triage.mjs' のみです。パス指定とテスト対象の整合性を確認してください。",
+        "suggestion": "scripts/test-growth-automation.mjs の内容を確認し、実際にテスト対象となっているファイルがワークフロー監視対象パスと一致しているか検証してください。",
+        "file": ".github/workflows/growth-automation-safety.yml"
+      },
+      {
+        "severity": "high",
+        "type": "存在しないファイルへの参照",
+        "detail": "ワークフロー内で実行される `scripts/growth-funnel-diagnostics.mjs` と `scripts/growth-triage.mjs` は存在確認できていますが、出力ファイル `growth-reports/triage-issue.md` の生成元が明確でありません。これらのスクリプトが実際にこのファイルを生成することを確認する必要があります。",
+        "suggestion": "スクリプト内容を確認し、`growth-reports/triage-issue.md` が確実に生成されることを検証してください。生成されない場合、ワークフロー内で初期化処理を追加するか、スクリプトを修正してください。",
+        "file": ".github/workflows/growth-autonomous-triage.yml"
+      },
+      {
+        "severity": "high",
+        "type": "存在しないファイル参照",
+        "detail": "ワークフロー内で 'lib/jarvis/tri-ai.contract.ts' と 'lib/jarvis/answer-intent.contract.ts' をコンパイルしようとしていますが、提供されたファイル一覧に `ceo-dashboard/lib/jarvis/` ディレクトリが存在しません。",
+        "suggestion": "1) 該当ファイルが実際に存在することを確認するか、2) ファイルが削除されている場合はワークフローステップを削除するか、3) パスが間違っている場合は正しいパスに修正してください。",
+        "file": ".github/workflows/jarvis-tri-ai-preflight.yml"
+      },
+      {
+        "severity": "high",
+        "type": "存在しないディレクトリ参照",
+        "detail": "ワークフロー内で `working-directory: ceo-dashboard` を指定していますが、提供されたファイル一覧に `ceo-dashboard/` ディレクトリが見当たりません。ルートレベルにスクリプトやデータディレクトリは存在しますが、`ceo-dashboard/` プロジェクトディレクトリが存在することが確認できません。",
+        "suggestion": "1) `ceo-dashboard/` ディレクトリが実際に存在することを確認するか、2) ワークフロー自体が不要な場合は削除してください。",
+        "file": ".github/workflows/jarvis-tri-ai-preflight.yml"
+      },
+      {
+        "severity": "high",
+        "type": "存在しないファイルへの参照",
+        "detail": "paths内に 'scripts/check-search-growth.mjs' が指定されていますが、このファイルは存在確認できます。しかし、ワークフロー実行時のステップで 'npm run build -- --webpack' の後に実行されるスクリプト群において、'scripts/check-search-growth.mjs' はpaths監視対象に含まれているのに、実際のstepsでは最後に実行されています。これは意図的かもしれませんが、paths指定との一貫性を確認してください。",
+        "suggestion": "pathsの順序とstepsの実行順序を明確にするか、コメントで実行順序の意図を説明してください",
+        "file": ".github/workflows/lens-1day-navigation-ci.yml"
+      },
+      {
+        "severity": "high",
+        "type": "存在しないファイルへの参照",
+        "detail": "ワークフロー設定で監視対象パスに指定されている 'scripts/lib/fetch-single-box-comparisons.mjs' が存在ファイル一覧に見当たりません。scripts/lib は存在しますがファイルの詳細は不明です。",
+        "suggestion": "存在しないファイルを参照から削除するか、実際に該当ファイルが存在することを確認してください。",
+        "file": ".github/workflows/lens-comparison-report-ci.yml"
+      },
+      {
+        "severity": "high",
+        "type": "存在しないファイル・パスへの参照",
+        "detail": "ワークフローの監視対象に指定されている 'app/ranking/page.tsx'、'app/column/[slug]/page.tsx'、'components/ProductCard.tsx' がファイル一覧に存在しない。これらのファイルが実際に存在するかどうか不明。",
+        "suggestion": "実際のプロジェクト構造を確認し、ファイルパスが正確か検証してください。存在しない場合はワークフロートリガーから削除するか、ファイルを作成してください。",
+        "file": ".github/workflows/lens-ranking-build.yml"
+      },
+      {
+        "severity": "high",
+        "type": "存在しないファイルへの参照",
+        "detail": "pull_request paths に指定されている 'tests/brand-threads.test.mjs' が存在しないファイル一覧に含まれていない",
+        "suggestion": "tests/brand-threads.test.mjs が実際に存在するか確認するか、存在しない場合は paths から削除してください",
+        "file": ".github/workflows/organic-threads-tests.yml"
+      },
+      {
+        "severity": "high",
+        "type": "実行するテストと監視ファイルの不整合",
+        "detail": "jobs.test で 'tests/brand-threads.test.mjs' を実行しているが、pull_request paths に含まれているにもかかわらず存在確認できない",
+        "suggestion": "テストファイルの存在確認と、workflow内の一貫性を確保してください",
+        "file": ".github/workflows/organic-threads-tests.yml"
+      },
+      {
+        "severity": "high",
+        "type": "存在しないファイルへの参照",
+        "detail": "ワークフローで `scripts/post-threads-column.ts` を実行していますが、ファイル一覧に存在します。ただし、コミット対象に `data/yonaka-post-history.json` が指定されていますが、このファイルは「昼間コラム」とは関連性が不明確です。",
+        "suggestion": "コミット対象を確認してください。昼間コラムの投稿履歴であれば `data/column-history.json` のみで十分の可能性があります。`data/yonaka-post-history.json` は夜間コンテンツ用と推測されます。",
+        "file": ".github/workflows/post-threads-column-noon.yml"
+      },
+      {
+        "severity": "high",
+        "type": "存在しないファイル参照",
+        "detail": "ワークフローで実行されるスクリプト `scripts/post-threads-ekikyo.ts` はファイル一覧に存在します（確認済み）。ただし、同様のパターンの他の投稿スクリプト（post-threads-fortune.ts、post-threads-houi.ts等）と比較して、このスクリプトのみ定期実行が無効化されており、コメントに「14日間の1日2投稿テスト中」と記載されています。",
+        "suggestion": "テストが終了した場合は、schedule トリガーを復活させるか、コメントを削除して意図を明確にしてください。テストが継続中の場合は、期限をコメントに記載してください。",
+        "file": ".github/workflows/post-threads-ekikyo.yml"
+      },
+      {
+        "severity": "high",
+        "type": "ファイル存在確認エラー",
+        "detail": "ワークフローで実行する scripts/post-threads-honmeisei-toikake.ts は存在するファイル一覧に記載されています。ただし、同じ目的の他の post-threads-*.ts ファイル（post-threads-fortune.ts, post-threads-ekikyo.ts など）が複数存在し、「あなたの本命星は？」というテーマの重複管理の可能性があります。",
+        "suggestion": "post-threads-honmeisei-toikake.ts と post-threads-fortune.ts の役割分担を確認し、内容が重複していないか検証してください。必要に応じてファイル整理またはドキュメント化してください。",
+        "file": ".github/workflows/post-threads-honmeisei-toikake.yml"
+      },
+      {
+        "severity": "high",
+        "type": "存在しないファイルへの参照",
+        "detail": "ワークフローで実行するスクリプト 'scripts/post-threads-houi.ts' がファイル一覧に存在しません。",
+        "suggestion": "ファイル一覧を確認し、スクリプトが実際に存在するか検証してください。存在しない場合は、ファイルを作成するか、ワークフローで参照するスクリプト名を修正してください。",
+        "file": ".github/workflows/post-threads-houi.yml"
+      },
+      {
+        "severity": "high",
+        "type": "存在しないファイルへの参照",
+        "detail": "ワークフロー内で実行されるスクリプト `scripts/post-threads-weekly-theme.ts` が存在しますが、ファイル一覧に `scripts/post-threads-weekly-theme.ts` が確認できます。ただしこのスクリプトの実装が正常に機能するか不明です。",
+        "suggestion": "スクリプトが実際に存在し、必要な依存関係（AnthropicAPI、Threads API）を正しく実装していることを確認してください。",
+        "file": ".github/workflows/post-threads-weekly-theme.yml"
+      },
+      {
+        "severity": "high",
+        "type": "存在しないファイルへの参照",
+        "detail": "ワークフローで実行する `scripts/post-threads-fortune.ts` と `scripts/post-threads-column.ts` は存在確認できますが、実行時に `--dry-run` フラグをサポートしているか検証が必要です。スクリプト内容の確認ができないため、フラグの実装状況が不明です。",
+        "suggestion": "スクリプト内で `--dry-run` フラグの実装を確認し、ドライラン機能が正しく実装されていることを検証してください。",
+        "file": ".github/workflows/preview-post.yml"
+      },
+      {
+        "severity": "high",
+        "type": "存在しないファイル・パスへの参照",
+        "detail": "ワークフローで監視対象に指定されている 'rakutabi/components/ClickTracker.tsx' が存在しないファイル一覧に見当たりません。rakutabiディレクトリ自体がプロジェクト構造に含まれていないようです。",
+        "suggestion": "1) 実際のClickTracker.tsxの位置を確認し、正しいパスに修正する、2) rakutabiプロジェクトが削除・移動された場合はこのワークフロー自体の削除を検討する",
+        "file": ".github/workflows/rakutabi-click-pr-check.yml"
+      },
+      {
+        "severity": "high",
+        "type": "存在しないディレクトリへの参照",
+        "detail": "ワークフロー内で 'working-directory: rakutabi' と 'cache-dependency-path: rakutabi/package-lock.json' が指定されていますが、存在するファイル一覧にrakutabiディレクトリが確認できません。",
+        "suggestion": "rakutabiプロジェクトの実際の場所を確認し、パスを修正するか、プロジェクトが廃止されている場合はワークフローを削除する",
+        "file": ".github/workflows/rakutabi-click-pr-check.yml"
+      },
+      {
+        "severity": "high",
+        "type": "存在しないパスへの参照",
+        "detail": "ワークフローで `cache-dependency-path: rakutabi/package-lock.json` を指定していますが、提供されたファイル一覧に `rakutabi/package-lock.json` が存在しません。また、`working-directory: rakutabi` と設定されているため、実際のパスは相対的に `package-lock.json` になるはずです。",
+        "suggestion": "パスを修正してください：\n- オプション1: `cache-dependency-path: rakutabi/package-lock.json` を `cache-dependency-path: '**/package-lock.json'` に変更\n- オプション2: `cache-dependency-path` を削除（NPMが自動検出）\n- 事前に `rakutabi/package-lock.json` の存在を確認してください",
+        "file": ".github/workflows/rakutabi-stats-pr-check.yml"
+      },
+      {
+        "severity": "high",
+        "type": "存在しないファイルパスへの参照",
+        "detail": "ワークフロー内で実行しているスクリプト `ceo-dashboard/scripts/rls-test.sh` が存在ファイル一覧に見当たりません。存在するscriptsディレクトリ配下には `.sh` ファイルは `vercel-ignore-lens-navi.sh` のみです。",
+        "suggestion": "1) スクリプトが実際に存在するか確認する、2) 存在しない場合は正しいパスに修正するか、スクリプトを作成する必要があります。現在のパス `ceo-dashboard/scripts/rls-test.sh` は相対パスの基準も不明確です。",
+        "file": ".github/workflows/rls-test.yml"
+      },
+      {
+        "severity": "high",
+        "type": "ディレクトリ構造の不一致",
+        "detail": "ワークフロー内で `ceo-dashboard/scripts/rls-test.sh` と指定していますが、提供されたファイル一覧では `scripts/` 直下にあり、`ceo-dashboard/` というディレクトリが見当たりません。",
+        "suggestion": "パスを `scripts/rls-test.sh` に修正するか、実際のディレクトリ構造を確認してください。",
+        "file": ".github/workflows/rls-test.yml"
+      },
+      {
+        "severity": "high",
+        "type": "ファイル不完全",
+        "detail": "Commit and pushステップが途中で切れており、`git c`コマンドが不完全。ワークフロー実行時にエラーが発生します。",
+        "suggestion": "最後の行を`git commit -m \"chore: update weekly report\"`に修正してください。",
+        "file": ".github/workflows/weekly-report.yml"
+      },
+      {
+        "severity": "high",
+        "type": "存在しないファイル参照",
+        "detail": "スクリプト内で`${ROOT}/data/yonaka-post-history.json`を読み込んでいますが、存在するファイル一覧では`data/yonaka-post-history.json`が確認できます。しかし、参照名が正確か確認が必要。また同じく参照している`data/lens-navi-content-log.json`、`data/henkutsu-candidates.json`、`data/note-stats.json`はすべて存在確認できます。",
+        "suggestion": "特に問題なし。",
+        "file": ".github/workflows/weekly-report.yml"
+      },
+      {
+        "severity": "high",
+        "type": "存在しないファイルへの参照",
+        "detail": "ワークフローで実行されるスクリプト `scripts/yonaka-generate-post.ts` がファイル一覧に存在しません。",
+        "suggestion": "スクリプトファイルが実際に存在することを確認するか、存在する場合はファイル一覧が最新でないことを確認してください。",
+        "file": ".github/workflows/yonaka-threads-post.yml"
+      },
+      {
+        "severity": "high",
+        "type": "存在しないデータファイルへの参照",
+        "detail": "ワークフローがコミット対象とする `data/yonaka-post-history.json` はファイル一覧に存在します（問題なし）が、スクリプトが参照する他のデータファイルとの整合性を確認が必要です。",
+        "suggestion": "スクリプト内で参照されるデータファイルがすべてファイル一覧に含まれていることを確認してください。",
+        "file": ".github/workflows/yonaka-threads-post.yml"
+      }
+    ],
+    "medium": [
+      {
+        "severity": "medium",
+        "type": "権限設定の確認",
+        "detail": "permissions セクションで 'contents: read' のみ設定されています。スクリプトが外部APIへのアクセスや認証トークンを必要とする場合、この最小限の権限では不足する可能性があります。",
+        "suggestion": "scripts/audit-a8-link-prefixes.mjs の内容を確認し、必要な権限（pull-requests、checks など）があれば permissions セクションに追加してください。",
+        "file": ".github/workflows/a8-link-identifier-audit.yml"
+      },
+      {
+        "severity": "medium",
+        "type": "ファイルパスの矛盾",
+        "detail": "workflow_dispatchとスケジュール実行時に 'data/ga4-analytics.json' を読み込んでいるが、PR時のみテストが実行される構造。本番実行時にこのファイルが存在することが保証されていない",
+        "suggestion": "GA4_REPORT_PATH環境変数がPR以外で設定されるメカニズムを明確にするか、ドキュメントを追加する",
+        "file": ".github/workflows/affiliate-evidence-report.yml"
+      },
+      {
+        "severity": "medium",
+        "type": "エラーハンドリングの不足",
+        "detail": "PR時の 'if GA4_REPORT_PATH=/tmp/ga4-bad.json node scripts/report-affiliate-evidence.mjs;' で、スクリプト実行失敗を期待しているが、スクリプトが存在しない可能性がある（ただしファイル一覧には存在）。失敗時の明確なエラーメッセージがない",
+        "suggestion": "スクリプトの存在確認とエラーメッセージの改善を検討",
+        "file": ".github/workflows/affiliate-evidence-report.yml"
+      },
+      {
+        "severity": "medium",
+        "type": "権限設定の不完全性",
+        "detail": "permissions で `contents: read` のみ指定していますが、Threads API投稿時に必要な権限（環境変数へのアクセスなど）が明示されていません。実投稿時に追加の権限が必要な場合、設定漏れの可能性があります。",
+        "suggestion": "実投稿に必要な権限設定を明確にし、必要に応じて `permissions` セクションを拡張してください。",
+        "file": ".github/workflows/brand-threads-organic.yml"
+      },
+      {
+        "severity": "medium",
+        "type": "権限設定の不完全性",
+        "detail": "permissions で 'contents: read' のみ設定されていますが、実投稿時にThreads APIにアクセスする権限が定義されていません",
+        "suggestion": "必要に応じて他の権限設定（例：id-token など）を追加するか、ドキュメントで権限要件を明記してください",
+        "file": ".github/workflows/brand-threads-post.yml"
+      },
+      {
+        "severity": "medium",
+        "type": "テスト実行の可能性がある問題",
+        "detail": "監視対象に 'data/social-launch-posts-20261011.json' が含まれており、スクリプト 'scripts/post-brand-threads.mjs' が実行されますが、スクリプトがこのデータファイルを実際に使用しているか、またテストが実装されているかが確認できません。",
+        "suggestion": "スクリプト内で該当データファイルが正しく読み込まれているか、テストコードが存在し適切に実装されているか確認してください。",
+        "file": ".github/workflows/brand-threads-test.yml"
+      },
+      {
+        "severity": "medium",
+        "type": "手順の安全性問題",
+        "detail": "ワークフローが secrets.SUPABASE_URL などの機密情報を環境変数として渡していますが、テストスクリプト実行時の出力やエラーロギングで誤って漏洩する可能性があります。",
+        "suggestion": "スクリプト内で機密情報のログ出力を明示的に防ぐ処理を追加するか、テストログが機密情報を含まないことを確認してください",
+        "file": ".github/workflows/ceo-home-assets-e2e.yml"
+      },
+      {
+        "severity": "medium",
+        "type": "キャッシュパスの検証不足",
+        "detail": "cache-dependency-path に 'ceo-dashboard/package-lock.json' を指定していますが、ceo-dashboardディレクトリの存在が不確実なため、キャッシュが正常に機能しない可能性があります。",
+        "suggestion": "ceo-dashboardディレクトリの存在を確認した上で、パスが正確であることを検証してください。",
+        "file": ".github/workflows/deploy-ceo-dashboard.yml"
+      },
+      {
+        "severity": "medium",
+        "type": "タイムゾーン表記の不正確性",
+        "detail": "コメントで 'UTC = 09:00 JST' と記載されていますが、実際には UTC 00:00 は JST 09:00 ではなく JST 09:00 です。これは正しいですが、混乱の余地があります。",
+        "suggestion": "コメントを明確に「毎月1日 00:00 UTC（日本時間 09:00）」と統一するか、より正確に表記してください。",
+        "file": ".github/workflows/distill-feedback.yml"
+      },
+      {
+        "severity": "medium",
+        "type": "エラーハンドリングの不一貫性",
+        "detail": "Morning/Noon/Evening batchではエラーハンドリングがない（|| true がない）が、Manual generateではエラーを無視している（|| true がある）。API失敗時の動作が異なる",
+        "suggestion": "スケジュール実行でもAPI失敗を許容する場合は、以下のように修正：\n\nnpx tsx scripts/generate-lens-navi-column.ts --section contact || true\n",
+        "file": ".github/workflows/generate-lens-navi-column.yml"
+      },
+      {
+        "severity": "medium",
+        "type": "潜在的な過度な監視範囲",
+        "detail": "'.github/workflows/growth-*.yml' パターンで複数のワークフローファイルを監視していますが、実ファイル一覧に growth-* という名前のワークフローファイルが見当たりません。このパターンマッチが何も引き出さない可能性があります。",
+        "suggestion": ".github/workflows/ ディレクトリの実際のワークフローファイル一覧を確認し、監視対象パスを正確に指定してください。",
+        "file": ".github/workflows/growth-automation-safety.yml"
+      },
+      {
+        "severity": "medium",
+        "type": "エラーハンドリングの不一貫性",
+        "detail": "`growth-funnel-diagnostics.mjs` は `|| true` で実行結果を無視する設定になっていますが、`growth-triage.mjs` はエラーで停止します。同じステップ内で動作が異なるため、意図が不明確です。",
+        "suggestion": "両スクリプトの重要度に応じて、一貫したエラーハンドリングを適用してください。重要でないスクリプトであれば `|| true` を追加し、重要であれば `|| true` を削除してください。",
+        "file": ".github/workflows/growth-autonomous-triage.yml"
+      },
+      {
+        "severity": "medium",
+        "type": "ワークフロー実行の実行可能性が不明",
+        "detail": "`npm ci` コマンドが成功するために必要な `ceo-dashboard/package-lock.json` ファイルの存在が確認できません。",
+        "suggestion": "`ceo-dashboard/package-lock.json` ファイルがリポジトリに存在することを確認してください。",
+        "file": ".github/workflows/jarvis-tri-ai-preflight.yml"
+      },
+      {
+        "severity": "medium",
+        "type": "潜在的な構成の矛盾",
+        "detail": "監視対象パスに 'app/column/**' が含まれていますが、このワークフロー名は『Lens 1day purchase navigation』であり、columnコンテンツチェックとの関連性が明確ではありません。同様に 'lib/eye-columns.tsx' も監視対象に含まれています。",
+        "suggestion": "このワークフローの責務範囲を明確にし、無関係なパスを削除するか、ワークフロー名を更新してください。または別の専用ワークフローに分離することを検討してください",
+        "file": ".github/workflows/lens-1day-navigation-ci.yml"
+      },
+      {
+        "severity": "medium",
+        "type": "テストファイルの不完全な記載",
+        "detail": "ワークフロー設定で監視対象に 'tests/single-box-comparison-report.test.mjs' と 'tests/affiliate-evidence-report.test.mjs' が指定されていますが、存在ファイル一覧には tests ディレクトリが記載されていません（scripts/tests のみ）。これらのテストファイルの存在が確認できません。",
+        "suggestion": "存在ファイル一覧にテストファイルが含まれているか確認し、存在しない場合は CI 設定から削除してください。",
+        "file": ".github/workflows/lens-comparison-report-ci.yml"
+      },
+      {
+        "severity": "medium",
+        "type": "手順の冗長性",
+        "detail": "ワークフロー設定で複数のテストファイルを明示的に指定していますが、実際のテスト実行コマンドで両方が指定されているため意図は明確です。ただし、今後テストが増えた場合の保守性が低い。",
+        "suggestion": "tests ディレクトリ配下の全テストを実行するコマンド（例：`node --test tests/**/*.test.mjs`）への変更を検討してください。",
+        "file": ".github/workflows/lens-comparison-report-ci.yml"
+      },
+      {
+        "severity": "medium",
+        "type": "手順の抜け",
+        "detail": "ワークフロー内に 'npm run build' のみが実行され、ビルド成功時の具体的な検証ステップ（Lintチェック、型チェック、テスト実行など）がない。ワークフロー名が『Lens ranking build validation』であり『validation』を謳っているにもかかわらず、実質的なバリデーション処理が不足している。",
+        "suggestion": "以下を追加検討してください：\n- 'npm run lint' または 'npm run type-check'\n- 'npm run test' （該当するテストが存在する場合）\n- ビルド出力の成功確認",
+        "file": ".github/workflows/lens-ranking-build.yml"
+      },
+      {
+        "severity": "medium",
+        "type": "古い/特定ブランチへの依存",
+        "detail": "push.branches で 'content/organic-threads-drafts-20261013' という特定の日付付きブランチを指定しており、過去のブランチの可能性がある",
+        "suggestion": "このブランチがまだアクティブな開発ブランチか確認し、必要に応じてメインブランチ（例：main/master）に統合するか、ドラフトブランチ戦略を見直してください",
+        "file": ".github/workflows/organic-threads-tests.yml"
+      },
+      {
+        "severity": "medium",
+        "type": "identity ジョブの条件が厳しすぎる",
+        "detail": "identity ジョブが 'feat/brand-threads-next-pilot-20261028' という特定ブランチ限定で実行される設定になっており、保守性が低い",
+        "suggestion": "より汎用的な条件に変更するか、ブランチ戦略を明確にしてください（例：main ブランチへのPR時に実行）",
+        "file": ".github/workflows/organic-threads-tests.yml"
+      },
+      {
+        "severity": "medium",
+        "type": "ワークフロー設定の矛盾",
+        "detail": "コメントで「14-day trial: replace daytime column with daily fortune; evening column remains scheduled.」とありますが、`on` セクションには `workflow_dispatch` のみで、スケジュール実行（`schedule` トリガー）が設定されていません。これは試験中であることを示唆していますが、本運用時に対応が必要です。",
+        "suggestion": "試験期間終了後、適切な `schedule` トリガーを追加するか、ドキュメントにて試験内容を明記してください。例：`- cron: '0 12 * * *'` (毎日正午)",
+        "file": ".github/workflows/post-threads-column-noon.yml"
+      },
+      {
+        "severity": "medium",
+        "type": "保守性の問題",
+        "detail": "ワークフローがコメントで `workflow_dispatch` のみに限定されていることが記載されていますが、CI/CDプロセスとしての通常運用ルールが不明確です。他の自動投稿スクリプト（post-brand-threads.mjs等）との運用方針の違いが明確でありません。",
+        "suggestion": "このワークフローが恒久的に手動実行のみを想定しているのか、テスト終了後に定期スケジュール実行へ移行するのかを、スクリプトのREADMEか別のドキュメントに明記してください。",
+        "file": ".github/workflows/post-threads-ekikyo.yml"
+      },
+      {
+        "severity": "medium",
+        "type": "ワークフロー設定",
+        "detail": "コメント「14日間の1日2投稿テスト中は定期実行を停止。手動実行のみ許可。」が記載されていますが、テスト期間が明記されていません。現在も本当にテスト中なのか、またはテスト期間が終了しているのか不明確です。",
+        "suggestion": "テスト期間の終了予定日を記載するか、テスト期間が終了している場合は定期実行スケジュール（schedule トリガー）を追加して、コメントを更新してください。",
+        "file": ".github/workflows/post-threads-honmeisei-toikake.yml"
+      },
+      {
+        "severity": "medium",
+        "type": "ワークフロー設定の一貫性",
+        "detail": "コメントで『14日間の1日2投稿テスト中は定期実行を停止』と記載されていますが、テスト期間が明確でなく、いつ定期実行を再開するかが不明確です。",
+        "suggestion": "コメントにテスト期間の終了日を明記するか、テスト終了後に `schedule` トリガーを追加する際のリマインダーを設定してください。例：`# TODO: 2025-01-XX に定期実行を再開する`",
+        "file": ".github/workflows/post-threads-houi.yml"
+      },
+      {
+        "severity": "medium",
+        "type": "コメントの陳腐化",
+        "detail": "ワークフローのコメント「14日間の1日2投稿テスト中は定期実行を停止。手動実行のみ許可。」が古い情報である可能性が高い。現在の日付から見て、このテスト期間は終了していると考えられます。",
+        "suggestion": "コメントを削除するか、現在の実行スケジュール状況に基づき更新してください。定期実行を再開する場合は、`schedule`トリガーを追加してください。",
+        "file": ".github/workflows/post-threads-monthly-caution.yml"
+      },
+      {
+        "severity": "medium",
+        "type": "コメント内の情報が古い可能性",
+        "detail": "ワークフロー内のコメント『14日間の1日2投稿テスト中は定期実行を停止。手動実行のみ許可。』が現在も有効な条件なのか不明確です。テスト期間が明記されていないため、現在の日付基準では情報が陳腐化している可能性があります。",
+        "suggestion": "このコメントを削除するか、テスト期間の終了予定日を明記し、定期実行スケジュール（例：schedule トリガー）の復活予定時期を記録してください。",
+        "file": ".github/workflows/post-threads-weekly-theme.yml"
+      },
+      {
+        "severity": "medium",
+        "type": "環境変数の設定不完全",
+        "detail": "両ステップで `ANTHROPIC_API_KEY` のみを環境変数として設定していますが、`post-threads-fortune.ts` と `post-threads-column.ts` が実行時に他のAPIキーや認証情報（Threads APIキーなど）を必要とする可能性があります。",
+        "suggestion": "スクリプトが必要とする全ての環境変数を明示的に設定してください。特にThreadsへの投稿機能がある場合は、認証トークンの設定を確認してください。",
+        "file": ".github/workflows/preview-post.yml"
+      },
+      {
+        "severity": "medium",
+        "type": "手順の抜け",
+        "detail": "ワークフロー内で 'npm run lint' と 'npm run build' を実行していますが、rakutabi/package.jsonにこれらのスクリプトが定義されているか確認できません。",
+        "suggestion": "対象のpackage.jsonを確認し、必要なスクリプトが定義されていることを確認する、または存在しないコマンドを削除する",
+        "file": ".github/workflows/rakutabi-click-pr-check.yml"
+      },
+      {
+        "severity": "medium",
+        "type": "不完全な設定情報",
+        "detail": "ファイル内容が3000字で切断されており、ワークフロー全体が確認できません。`verify` ジョブの完全性が検証できていません。",
+        "suggestion": "ファイル全体の内容を提供して再度点検してください",
+        "file": ".github/workflows/rakutabi-stats-pr-check.yml"
+      },
+      {
+        "severity": "medium",
+        "type": "テスト環境の確認不足",
+        "detail": "RLS（Row Level Security）テスト用の2つのテストユーザー認証情報（USER1、USER2）をシークレットとして使用していますが、これらのテストユーザーがSupabase上に実際に存在するか、パスワードが最新かの確認手段がワークフローに組み込まれていません。",
+        "suggestion": "テスト前にテストユーザーの存在確認を追加するか、エラーハンドリングを強化することを検討してください。",
+        "file": ".github/workflows/rls-test.yml"
+      },
+      {
+        "severity": "medium",
+        "type": "エラーハンドリングの不足",
+        "detail": "git pullコマンドでリベース競合が発生した場合、スクリプトが失敗して停止しますが、エラーハンドリングが実装されていません。自動実行のワークフローとしてはこれはリスクです。",
+        "suggestion": "git pull前に確認を追加し、競合時の対応を明記してください。例：`git pull --rebase origin $(git rev-parse --abbrev-ref HEAD) || git rebase --abort` など",
+        "file": ".github/workflows/update-index.yml"
+      },
+      {
+        "severity": "medium",
+        "type": "二重管理の可能性",
+        "detail": "`scripts/weekly-report.ts`が存在するのに、ワークフロー内で`.mjs`スクリプトをインラインで実行しています。同じ機能が重複している可能性があります。",
+        "suggestion": "`scripts/weekly-report.ts`を活用するか、既存のスクリプトに統一してください。",
+        "file": ".github/workflows/weekly-report.yml"
+      },
+      {
+        "severity": "medium",
+        "type": "権限設定の不備",
+        "detail": "ワークフローが `git push` を実行しますが、`permissions` で `contents: write` のみ設定されており、`pull-requests` や `actions` などの権限が明示されていません。",
+        "suggestion": "必要に応じて権限設定を明確にしてください。通常の push のみの場合は現在の設定で問題ありませんが、ドキュメント化が推奨されます。",
+        "file": ".github/workflows/yonaka-threads-post.yml"
+      },
+      {
+        "severity": "medium",
+        "type": "エラーハンドリングの欠落",
+        "detail": "スクリプト実行時にエラーが発生した場合、後続の git コミット・プッシュが実行されないことが保証されていません。",
+        "suggestion": "`- run:` ステップに `continue-on-error: false` を明示するか、エラー時の対応を明確にしてください。",
+        "file": ".github/workflows/yonaka-threads-post.yml"
+      },
+      {
+        "severity": "medium",
+        "type": "ファイル内容の不完全性",
+        "detail": "ファイルの末尾が途中で切れている。コンテナID出力後の処理が不完全で、`publishThread()`呼び出しやエラーハンドリングが見えていない。",
+        "suggestion": "ファイル全体を確認して、main()関数の完全性を検証してください。最後に`publishThread(creationId)`と成功ログが必要と思われます。",
+        "file": "scripts/post-threads-honmeisei-toikake.ts"
+      }
+    ],
+    "low": [
+      {
+        "severity": "low",
+        "type": "タイムアウト設定の確認",
+        "detail": "timeout-minutes が 5分に設定されています。読み取り専用の監査スクリプトには適切ですが、A8リンクの数が多い場合はタイムアウトのリスクがあります。",
+        "suggestion": "scripts/audit-a8-link-prefixes.mjs の実行時間を測定し、必要に応じて timeout-minutes を調整してください。",
+        "file": ".github/workflows/a8-link-identifier-audit.yml"
+      },
+      {
+        "severity": "low",
+        "type": "ドライラン時の環境変数未設定",
+        "detail": "ドライラン（`!inputs.publish`）時は認証トークン環境変数が設定されていません。これが意図的であればOKですが、スクリプトがこの状態で正常に動作するか不明です。",
+        "suggestion": "ドライラン時のスクリプト動作を確認し、必要に応じてダミー値やフラグ処理を追加してください。",
+        "file": ".github/workflows/brand-threads-organic.yml"
+      },
+      {
+        "severity": "low",
+        "type": "コメント・説明の曖昧性",
+        "detail": "inputs.day の説明が '初期投稿番号' ですが、実際の用途が不明確（投稿番号なのか、スケジュール番号なのか、シリーズ番号なのか）",
+        "suggestion": "説明文をより具体的に修正してください。例：'投稿シリーズの開始番号（1-3）'",
+        "file": ".github/workflows/brand-threads-post.yml"
+      },
+      {
+        "severity": "low",
+        "type": "エラーハンドリングの欠落",
+        "detail": "git pull --rebase でリベース失敗した場合の処理が定義されていません。競合が発生するとワークフローが失敗します。",
+        "suggestion": "以下を追加してください：\n\ngit pull --rebase origin $(git rev-parse --abbrev-ref HEAD) || git rebase --abort\n\nまたは、事前にローカル変更をスタッシュするなどの競合回避策を検討してください。",
+        "file": ".github/workflows/distill-feedback.yml"
+      },
+      {
+        "severity": "low",
+        "type": "コミット日付フォーマットの非効率性",
+        "detail": "コミットメッセージで `date '+%Y-%m-%d' --utc` を使用していますが、Actions内では既に UTC が標準なため `--utc` フラグは冗長です。",
+        "suggestion": "`$(date -u '+%Y-%m-%d')` または `$(date '+%Y-%m-%d' -u)` に統一してください。",
+        "file": ".github/workflows/distill-feedback.yml"
+      },
+      {
+        "severity": "low",
+        "type": "ドキュメント完全性",
+        "detail": "workflow_dispatchの'section'入力説明に'all'オプションがありますが、descriptionには記載されていない",
+        "suggestion": "descriptionを更新：\n\ndescription: 'Section: contact / eye-care / lasik / megane / vr / karakon / eye-goods / all'\n",
+        "file": ".github/workflows/generate-lens-navi-column.yml"
+      },
+      {
+        "severity": "low",
+        "type": "スケジュール実行の有効性確認",
+        "detail": "日次スケジュール（毎日 10:00 JST）で安全性チェックを実行していますが、実際にテストが機能しているかの検証メカニズムが不明です。",
+        "suggestion": "テスト失敗時の通知メカニズム（例：通知、ログ確認）が整備されていることを確認してください。",
+        "file": ".github/workflows/growth-automation-safety.yml"
+      },
+      {
+        "severity": "low",
+        "type": "ログ・デバッグ情報の不足",
+        "detail": "スクリプト実行時に標準出力・標準エラー出力がワークフロー内に記録されていません。トラブルシューティングが困難です。",
+        "suggestion": "デバッグが必要な場合は、スクリプト実行後に結果ファイルの存在確認やログ出力を追加してください。例: `ls -la growth-reports/`",
+        "file": ".github/workflows/growth-autonomous-triage.yml"
+      },
+      {
+        "severity": "low",
+        "type": "冗長な監視対象",
+        "detail": "'.github/workflows/lens-1day-navigation-ci.yml' がpaths監視対象に含まれており、自己参照になっています。ワークフローファイルの変更が検出されると、無限ループの可能性があります（pull_requestトリガーのため実際には発生しませんが、推奨されない慣例です）",
+        "suggestion": "自己参照を削除するか、workflow_dispatchのみに変更してください",
+        "file": ".github/workflows/lens-1day-navigation-ci.yml"
+      },
+      {
+        "severity": "low",
+        "type": "情報の明確性",
+        "detail": "ワークフロー名『Lens ranking build validation』は『Lens Ranking』という特定機能に限定されているが、監視対象に 'app/column/[slug]/page.tsx' が含まれており、スコープが曖昧。",
+        "suggestion": "ワークフロー名をより正確に表現するか（例：『Lens ranking and column build validation』）、または監視対象を明確に文書化してください。",
+        "file": ".github/workflows/lens-ranking-build.yml"
+      },
+      {
+        "severity": "low",
+        "type": "二重管理の可能性",
+        "detail": "同様のスクリプト `post-threads-fortune.ts` が存在しており、このワークフローの説明（「daily fortune」に置き換える）と関連する可能性があります。二つのスクリプトの役割分担が不明確です。",
+        "suggestion": "このワークフローと `post-threads-fortune.ts` の実行スケジュール・役割を整理してください。",
+        "file": ".github/workflows/post-threads-column-noon.yml"
+      },
+      {
+        "severity": "low",
+        "type": "スケジュール設定の不完全性",
+        "detail": "現在`workflow_dispatch`のみの設定となっており、自動投稿ワークフローとしては定期実行がされていません。ファイル名やジョブ名から見て、月次の自動投稿を想定していると思われます。",
+        "suggestion": "定期実行が必要な場合は、`schedule`トリガーを追加してください。例：`- cron: '0 9 1 * *'`（毎月1日午前9時）。不要であれば、ファイル名やコメントを修正してください。",
+        "file": ".github/workflows/post-threads-monthly-caution.yml"
+      },
+      {
+        "severity": "low",
+        "type": "類似ワークフローの一貫性確認",
+        "detail": "同様の Threads 投稿ワークフロー（post-brand-threads.mjs、post-organic-threads.mjs など）が複数存在していますが、このファイルのみ TypeScript で実装され、設定パターンが異なっています。",
+        "suggestion": "他の Threads 投稿スクリプトとの実装の一貫性を確認し、必要に応じて統一してください。",
+        "file": ".github/workflows/post-threads-weekly-theme.yml"
+      },
+      {
+        "severity": "low",
+        "type": "ワークフロー名の日本語表記",
+        "detail": "ワークフロー名が日本語のため、GitHub UIで表示される際に文字化けや表示の問題が生じる可能性があります。",
+        "suggestion": "ワークフロー名を英語に変更することを検討してください。例: `name: Preview Post (Draft Confirmation)`",
+        "file": ".github/workflows/preview-post.yml"
+      },
+      {
+        "severity": "low",
+        "type": "権限設定の確認",
+        "detail": "ワークフローで `permissions: contents: read` のみ設定されていますが、プルリクエストにコメントやステータスを追加する場合は追加権限が必要な可能性があります。",
+        "suggestion": "PR チェック結果を出力する場合は、必要に応じて以下を追加：\nyaml\npermissions:\n  contents: read\n  pull-requests: write\n",
+        "file": ".github/workflows/rakutabi-stats-pr-check.yml"
+      },
+      {
+        "severity": "low",
+        "type": "コメント内容の正確性",
+        "detail": "コメントで『2026-09-22 一時停止』と記載されていますが、現在の日付がこれより前の場合、このコメントは将来の日付を参照しており、実際の一時停止実施時期を明確にしていません。",
+        "suggestion": "コメントを『YYYY-MM-DD に一時停止』から『2026-09-22 に一時停止済み』に変更するか、実装日を明記してください。また『再開する場合は...』という条件付き言及ではなく、再開の判断基準も記載するとより有用です。",
+        "file": ".github/workflows/update-index.yml"
+      },
+      {
+        "severity": "low",
+        "type": "権限設定の確認",
+        "detail": "permissionsで`contents: write`を指定していますが、`workflow_dispatch`のみのトリガーでは手動実行時のアクセス権限設定が十分かどうか確認が必要です。",
+        "suggestion": "GitHub Actionsの実行ユーザー権限が期待通り機能するか、実際の実行ログで検証してください。必要に応じて`pull-requests: write`も追加検討してください。",
+        "file": ".github/workflows/update-index.yml"
+      },
+      {
+        "severity": "low",
+        "type": "データ保持ポリシーの確認",
+        "detail": "コメント「最新12週分のみ保持」とありますが、実際のビジネス要件として12週が妥当か明確でありません。",
+        "suggestion": "保持期間をドキュメントまたはコメントで正当性を説明するか、設定可能にしてください。",
+        "file": ".github/workflows/weekly-report.yml"
+      },
+      {
+        "severity": "low",
+        "type": "環境依存性",
+        "detail": "THREADS_USER_IDとTHREADS_ACCESS_TOKENが必須ですが、`.env`ファイルの存在確認やサンプル設定ドキュメントが見当たりません。",
+        "suggestion": "`.env.example`または設定ドキュメントを作成し、必要な環境変数の一覧を明記してください。",
+        "file": "scripts/post-threads-honmeisei-toikake.ts"
+      },
+      {
+        "severity": "low",
+        "type": "スケジューリング確認",
+        "detail": "コメント内で「日曜 22:30 JST のみ」と記載されていますが、実装では曜日チェック（dow !== 0）のみで、時間チェックがありません。",
+        "suggestion": "意図が日曜全日であればコメント修正、22:30厳密実行なら時間チェック`getJstHours() === 22 && getJstMinutes() >= 30`を追加してください。",
+        "file": "scripts/post-threads-honmeisei-toikake.ts"
+      }
+    ]
+  }
+}
