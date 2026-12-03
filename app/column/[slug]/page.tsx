@@ -190,8 +190,9 @@ export default async function ColumnPage({ params }: Props) {
           // Route readers to the matching wearing-period comparison, not a generic ranking.
           const is2Week = /2week|2ウィーク|2週間|ツーウィーク/i.test(column.title);
           const is1Day = /1day|1デイ|ワンデー|1日使い捨て/i.test(column.title);
-          const comparisonHref = is2Week ? '/category/2week' : '/category/1day';
-          const comparisonLabel = is2Week ? '2ウィークの価格を比較する →' : 'ワンデーの価格を比較する →';
+          const isComparisonArticle = slug === '1day-vs-2week-dotchiga-otoku';
+          const comparisonHref = is2Week && !isComparisonArticle ? '/category/2week' : '/category/1day';
+          const comparisonLabel = is2Week && !isComparisonArticle ? '2ウィークの価格を比較する →' : 'ワンデーの価格を比較する →';
           return (
             <div className="bg-sky-50 border border-sky-200 rounded-xl p-4 mb-8 flex flex-wrap items-center gap-3">
               <div className="flex-1 min-w-0">
@@ -202,7 +203,7 @@ export default async function ColumnPage({ params }: Props) {
                 <Link href={comparisonHref} className="shrink-0 bg-sky-600 text-white text-sm font-bold px-4 py-2 rounded-lg hover:bg-sky-500 transition-colors whitespace-nowrap">
                   {comparisonLabel}
                 </Link>
-                {!is2Week && !is1Day && (
+                {(isComparisonArticle || (!is2Week && !is1Day)) && (
                   <Link href="/category/2week" className="shrink-0 border border-sky-600 text-sky-700 text-sm font-bold px-4 py-2 rounded-lg hover:bg-sky-100 transition-colors whitespace-nowrap">
                     2ウィークの価格も比較する →
                   </Link>
