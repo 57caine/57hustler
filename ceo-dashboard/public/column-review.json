@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T16:41:03.131Z",
+  "generatedAt": "2026-12-03T20:58:10.904Z",
   "dataDateRange": {
     "start": "28daysAgo",
     "end": "today"
@@ -13,23 +13,23 @@
       "slug": "1day-vs-2week-dotchiga-otoku",
       "title": "1day-vs-2week-dotchiga-otoku",
       "metrics": {
-        "sessions": 25,
-        "bounceRate": 0.88,
-        "avgSessionDuration": 26.29370296,
+        "sessions": 29,
+        "bounceRate": 0.896551724137931,
+        "avgSessionDuration": 23.104690241379306,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション25件・affiliate_clickゼロ"
+        "セッション29件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 4,
         "h3Count": 5,
         "hasAffiliateLinks": false,
         "ctaCount": 0,
-        "contentChars": 78626
+        "contentChars": 78850
       },
       "causes": [
         "アフィリエイトリンク（楽天・A8）が記事に存在しない"
@@ -47,16 +47,16 @@
       "slug": "multifocal-contact-rogansetsu",
       "title": "multifocal-contact-rogansetsu",
       "metrics": {
-        "sessions": 23,
-        "bounceRate": 0.17391304347826086,
-        "avgSessionDuration": 241.68326069565217,
+        "sessions": 21,
+        "bounceRate": 0.19047619047619047,
+        "avgSessionDuration": 129.77274833333334,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション23件・affiliate_clickゼロ"
+        "セッション21件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 4,
@@ -115,16 +115,16 @@
       "slug": "smile-surgery-guide-2026",
       "title": "スマイル手術（SMILE）完全ガイド2026【レーシックとの違い・費用・体験談】",
       "metrics": {
-        "sessions": 17,
-        "bounceRate": 0.4117647058823529,
-        "avgSessionDuration": 208.78690088235294,
+        "sessions": 16,
+        "bounceRate": 0.4375,
+        "avgSessionDuration": 197.1023989375,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション17件・affiliate_clickゼロ"
+        "セッション16件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 4,
@@ -185,7 +185,7 @@
       "metrics": {
         "sessions": 11,
         "bounceRate": 0.45454545454545453,
-        "avgSessionDuration": 41.251940090909095,
+        "avgSessionDuration": 39.442449,
         "affiliateClicks": 0
       },
       "flags": [
@@ -213,13 +213,13 @@
       "source": "auto-ga4"
     },
     {
-      "path": "/column/contact-tsuuhan-shohosen-nashi-kanzen-guide",
-      "slug": "contact-tsuuhan-shohosen-nashi-kanzen-guide",
-      "title": "contact-tsuuhan-shohosen-nashi-kanzen-guide",
+      "path": "/column/dailies-total1-vs-oasys",
+      "slug": "dailies-total1-vs-oasys",
+      "title": "dailies-total1-vs-oasys",
       "metrics": {
         "sessions": 11,
-        "bounceRate": 0.36363636363636365,
-        "avgSessionDuration": 170.860039,
+        "bounceRate": 0.5454545454545454,
+        "avgSessionDuration": 29.54045972727273,
         "affiliateClicks": 0
       },
       "flags": [
@@ -230,50 +230,16 @@
       ],
       "analysis": {
         "h2Count": 4,
-        "h3Count": 4,
-        "hasAffiliateLinks": false,
-        "ctaCount": 0,
-        "contentChars": 68241
-      },
-      "causes": [
-        "アフィリエイトリンク（楽天・A8）が記事に存在しない"
-      ],
-      "suggestions": [
-        "関連する楽天またはA8アフィリエイトリンクを記事内に追加する"
-      ],
-      "status": "未対応",
-      "business": "lens-navi",
-      "priority": "medium",
-      "source": "auto-ga4"
-    },
-    {
-      "path": "/column/contact-dosu-shohosen-mikata-kanzen-2026",
-      "slug": "contact-dosu-shohosen-mikata-kanzen-2026",
-      "title": "contact-dosu-shohosen-mikata-kanzen-2026",
-      "metrics": {
-        "sessions": 10,
-        "bounceRate": 0.8,
-        "avgSessionDuration": 86.93291239999999,
-        "affiliateClicks": 0
-      },
-      "flags": [
-        "no_affiliate_clicks"
-      ],
-      "flagLabels": [
-        "セッション10件・affiliate_clickゼロ"
-      ],
-      "analysis": {
-        "h2Count": 5,
-        "h3Count": 8,
+        "h3Count": 2,
         "hasAffiliateLinks": true,
-        "ctaCount": 3,
-        "contentChars": 76868
+        "ctaCount": 1,
+        "contentChars": 81397
       },
       "causes": [
-        "affiliate_clickイベントが未計測。GA4計測が最近実装されたためデータ蓄積中の可能性がある"
+        "CTAが1箇所（末尾）のみで、早期離脱ユーザーに訴求できていない"
       ],
       "suggestions": [
-        "GA4リアルタイムレポートでリンクを1件クリックし、affiliate_clickイベントが記録されるか確認する"
+        "記事序盤のH2直後にもCTAボタンを1つ追加する"
       ],
       "status": "様子見",
       "business": "lens-navi",
@@ -323,13 +289,13 @@
       "source": "auto-ga4"
     },
     {
-      "path": "/column/dailies-total1-vs-oasys",
-      "slug": "dailies-total1-vs-oasys",
-      "title": "dailies-total1-vs-oasys",
+      "path": "/column/contact-tsuuhan-shohosen-nashi-kanzen-guide",
+      "slug": "contact-tsuuhan-shohosen-nashi-kanzen-guide",
+      "title": "contact-tsuuhan-shohosen-nashi-kanzen-guide",
       "metrics": {
         "sessions": 10,
-        "bounceRate": 0.5,
-        "avgSessionDuration": 32.494505700000005,
+        "bounceRate": 0.4,
+        "avgSessionDuration": 174.24529030000002,
         "affiliateClicks": 0
       },
       "flags": [
@@ -340,54 +306,20 @@
       ],
       "analysis": {
         "h2Count": 4,
-        "h3Count": 2,
-        "hasAffiliateLinks": true,
-        "ctaCount": 1,
-        "contentChars": 81397
+        "h3Count": 4,
+        "hasAffiliateLinks": false,
+        "ctaCount": 0,
+        "contentChars": 68241
       },
       "causes": [
-        "CTAが1箇所（末尾）のみで、早期離脱ユーザーに訴求できていない"
+        "アフィリエイトリンク（楽天・A8）が記事に存在しない"
       ],
       "suggestions": [
-        "記事序盤のH2直後にもCTAボタンを1つ追加する"
+        "関連する楽天またはA8アフィリエイトリンクを記事内に追加する"
       ],
-      "status": "様子見",
+      "status": "未対応",
       "business": "lens-navi",
-      "priority": "low",
-      "source": "auto-ga4"
-    },
-    {
-      "path": "/column/enkintsuyo-contact-guide",
-      "slug": "enkintsuyo-contact-guide",
-      "title": "遠近両用コンタクトレンズとは？老眼が始まった人向け完全ガイド2026",
-      "metrics": {
-        "sessions": 9,
-        "bounceRate": 0,
-        "avgSessionDuration": 230.6337698888889,
-        "affiliateClicks": 0
-      },
-      "flags": [
-        "no_affiliate_clicks"
-      ],
-      "flagLabels": [
-        "セッション9件・affiliate_clickゼロ"
-      ],
-      "analysis": {
-        "h2Count": 4,
-        "h3Count": 2,
-        "hasAffiliateLinks": true,
-        "ctaCount": 1,
-        "contentChars": 73461
-      },
-      "causes": [
-        "CTAが1箇所（末尾）のみで、早期離脱ユーザーに訴求できていない"
-      ],
-      "suggestions": [
-        "記事序盤のH2直後にもCTAボタンを1つ追加する"
-      ],
-      "status": "様子見",
-      "business": "lens-navi",
-      "priority": "low",
+      "priority": "medium",
       "source": "auto-ga4"
     },
     {
@@ -395,16 +327,16 @@
       "slug": "acuvue-zenkindai-hikaku",
       "title": "acuvue-zenkindai-hikaku",
       "metrics": {
-        "sessions": 7,
-        "bounceRate": 0.5714285714285714,
-        "avgSessionDuration": 67.45443428571429,
+        "sessions": 8,
+        "bounceRate": 0.5,
+        "avgSessionDuration": 68.665299375,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション7件・affiliate_clickゼロ"
+        "セッション8件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 3,
@@ -420,6 +352,74 @@
         "関連する楽天またはA8アフィリエイトリンクを記事内に追加する"
       ],
       "status": "未対応",
+      "business": "lens-navi",
+      "priority": "low",
+      "source": "auto-ga4"
+    },
+    {
+      "path": "/column/contact-dosu-shohosen-mikata-kanzen-2026",
+      "slug": "contact-dosu-shohosen-mikata-kanzen-2026",
+      "title": "contact-dosu-shohosen-mikata-kanzen-2026",
+      "metrics": {
+        "sessions": 8,
+        "bounceRate": 0.75,
+        "avgSessionDuration": 108.6661405,
+        "affiliateClicks": 0
+      },
+      "flags": [
+        "no_affiliate_clicks"
+      ],
+      "flagLabels": [
+        "セッション8件・affiliate_clickゼロ"
+      ],
+      "analysis": {
+        "h2Count": 5,
+        "h3Count": 8,
+        "hasAffiliateLinks": true,
+        "ctaCount": 3,
+        "contentChars": 76868
+      },
+      "causes": [
+        "affiliate_clickイベントが未計測。GA4計測が最近実装されたためデータ蓄積中の可能性がある"
+      ],
+      "suggestions": [
+        "GA4リアルタイムレポートでリンクを1件クリックし、affiliate_clickイベントが記録されるか確認する"
+      ],
+      "status": "様子見",
+      "business": "lens-navi",
+      "priority": "low",
+      "source": "auto-ga4"
+    },
+    {
+      "path": "/column/enkintsuyo-contact-guide",
+      "slug": "enkintsuyo-contact-guide",
+      "title": "遠近両用コンタクトレンズとは？老眼が始まった人向け完全ガイド2026",
+      "metrics": {
+        "sessions": 7,
+        "bounceRate": 0,
+        "avgSessionDuration": 271.9998217142857,
+        "affiliateClicks": 0
+      },
+      "flags": [
+        "no_affiliate_clicks"
+      ],
+      "flagLabels": [
+        "セッション7件・affiliate_clickゼロ"
+      ],
+      "analysis": {
+        "h2Count": 4,
+        "h3Count": 2,
+        "hasAffiliateLinks": true,
+        "ctaCount": 1,
+        "contentChars": 73461
+      },
+      "causes": [
+        "CTAが1箇所（末尾）のみで、早期離脱ユーザーに訴求できていない"
+      ],
+      "suggestions": [
+        "記事序盤のH2直後にもCTAボタンを1つ追加する"
+      ],
+      "status": "様子見",
       "business": "lens-navi",
       "priority": "low",
       "source": "auto-ga4"
