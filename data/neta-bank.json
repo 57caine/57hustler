@@ -88,7 +88,7 @@
       "id": "fermentation",
       "category": "科学・化学のふしぎ",
       "hook": "味噌・醤油・日本酒。発酵の不思議な化学反応",
-      "used": false
+      "used": true
     },
     {
       "id": "water-memory",
