@@ -1,24 +1,24 @@
 {
-  "generatedAt": "2026-12-03T20:58:10.896Z",
+  "generatedAt": "2026-12-04T10:36:55.571Z",
   "sites": [
     {
       "propertyId": "520238223",
       "siteName": "lens-navi",
       "label": "lens-navi.jp",
-      "fetchedAt": "2026-12-03T20:58:08.413Z",
+      "fetchedAt": "2026-12-04T10:36:53.971Z",
       "dateRange": {
         "start": "28daysAgo",
         "end": "today"
       },
-      "totalSessions": 469,
-      "totalPageviews": 546,
+      "totalSessions": 476,
+      "totalPageviews": 554,
       "topPages": [
         {
           "path": "/",
-          "sessions": 73,
-          "pageviews": 77,
-          "avgSessionDuration": 9.276749260273972,
-          "bounceRate": 0.5342465753424658
+          "sessions": 76,
+          "pageviews": 80,
+          "avgSessionDuration": 9.328349618421052,
+          "bounceRate": 0.5263157894736842
         },
         {
           "path": "/column/1day-vs-2week-dotchiga-otoku",
@@ -29,10 +29,10 @@
         },
         {
           "path": "/column/multifocal-contact-rogansetsu",
-          "sessions": 21,
-          "pageviews": 21,
-          "avgSessionDuration": 129.77274833333334,
-          "bounceRate": 0.19047619047619047
+          "sessions": 22,
+          "pageviews": 22,
+          "avgSessionDuration": 123.87398704545454,
+          "bounceRate": 0.22727272727272727
         },
         {
           "path": "/bc/8.4",
@@ -49,18 +49,18 @@
           "bounceRate": 0.5263157894736842
         },
         {
+          "path": "/column/kanso-shinikui-contact",
+          "sessions": 19,
+          "pageviews": 21,
+          "avgSessionDuration": 234.54523121052634,
+          "bounceRate": 0.47368421052631576
+        },
+        {
           "path": "/column/megane-kaomikata",
           "sessions": 19,
           "pageviews": 21,
           "avgSessionDuration": 156.54832510526316,
           "bounceRate": 0.15789473684210525
-        },
-        {
-          "path": "/column/kanso-shinikui-contact",
-          "sessions": 18,
-          "pageviews": 20,
-          "avgSessionDuration": 245.99594022222223,
-          "bounceRate": 0.5
         },
         {
           "path": "/column/smile-surgery-guide-2026",
@@ -78,10 +78,10 @@
         },
         {
           "path": "/column/meta-quest-3-review-2026",
-          "sessions": 12,
-          "pageviews": 12,
-          "avgSessionDuration": 114.62414766666667,
-          "bounceRate": 0.25
+          "sessions": 13,
+          "pageviews": 13,
+          "avgSessionDuration": 105.80690553846155,
+          "bounceRate": 0.3076923076923077
         },
         {
           "path": "/column/contact-net-kounyu-guide",
@@ -269,7 +269,7 @@
         },
         {
           "date": "2026-12-04",
-          "sessions": 1
+          "sessions": 9
         }
       ],
       "affiliateClicksByPage": {
@@ -312,7 +312,7 @@
       "propertyId": "539527147",
       "siteName": "school-navi",
       "label": "school.lens-navi.jp",
-      "fetchedAt": "2026-12-03T20:58:10.896Z",
+      "fetchedAt": "2026-12-04T10:36:55.571Z",
       "dateRange": {
         "start": "28daysAgo",
         "end": "today"
