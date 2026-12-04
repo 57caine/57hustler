@@ -1,0 +1,8 @@
+[
+  { "medium": "tabelog", "url": "https://tabelog.com/tokyo/A1320/A132001/13005765/", "field": "name", "value": "ル・ボン・ヴィボン", "observedAt": "2026-11-29", "note": null },
+  { "medium": "tabelog", "url": "https://tabelog.com/tokyo/A1320/A132001/13005765/", "field": "address", "value": "東京都武蔵野市吉祥寺本町2-14-5 鈴木ビル1F", "observedAt": "2026-11-29", "note": null },
+  { "medium": "tabelog", "url": "https://tabelog.com/tokyo/A1320/A132001/13005765/", "field": "phone", "value": "0422-21-2936", "observedAt": "2026-11-29", "note": null },
+  { "medium": "musashino-shouren", "url": "https://www.musashino-shouren.com/shoplist/?Area=kichijoji&PG=92", "field": "address", "value": "1-31-3", "observedAt": "2026-11-29", "note": "Issue記載は番地部分のみ。住所全文は未取得" },
+  { "medium": "kaiten-portal", "url": "https://kaiten-portal.jp/spots/467312", "field": "hours", "value": null, "observedAt": "2026-11-29", "note": "営業時間が wasshoi-kichijoji と不一致（値は未取得）" },
+  { "medium": "wasshoi-kichijoji", "url": "https://wasshoi-kichijoji.com/gourmet/842", "field": "hours", "value": null, "observedAt": "2026-11-29", "note": "営業時間が kaiten-portal と不一致（値は未取得）" }
+]
