@@ -1,0 +1,7 @@
+{
+  "source": "FIXTURE: hand-written universe for tests (not a real listing record)",
+  "symbols": [
+    { "symbol": "FIXJP", "listedAt": "2000-01-01", "delistedAt": null },
+    { "symbol": "FIXDEAD", "listedAt": "2000-01-01", "delistedAt": "2024-06-28" }
+  ]
+}

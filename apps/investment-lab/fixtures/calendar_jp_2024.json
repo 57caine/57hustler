@@ -1,0 +1,17 @@
+{
+  "market": "JP_EQUITY",
+  "tz": "Asia/Tokyo",
+  "open": "09:00",
+  "close": "15:00",
+  "closeSchedule": [{ "from": "2024-11-05", "close": "15:30" }],
+  "holidays": [
+    "2024-01-01", "2024-01-02", "2024-01-03", "2024-01-08", "2024-02-12", "2024-02-23",
+    "2024-03-20", "2024-04-29", "2024-05-03", "2024-05-06", "2024-07-15", "2024-08-12",
+    "2024-09-16", "2024-09-23", "2024-10-14", "2024-11-04", "2024-12-31"
+  ],
+  "earlyCloses": {},
+  "coverage": { "from": "2024-01-01", "to": "2024-12-31" },
+  "source": "FIXTURE: hand-entered for tests; NOT an authoritative exchange calendar. Verify against the exchange's published calendar before using real data.",
+  "license": "none (hand-written test data)",
+  "isFixture": true
+}
