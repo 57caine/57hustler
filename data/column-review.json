@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T10:36:55.580Z",
+  "generatedAt": "2026-12-05T02:51:06.735Z",
   "dataDateRange": {
     "start": "28daysAgo",
     "end": "today"
@@ -47,16 +47,16 @@
       "slug": "multifocal-contact-rogansetsu",
       "title": "multifocal-contact-rogansetsu",
       "metrics": {
-        "sessions": 22,
-        "bounceRate": 0.22727272727272727,
-        "avgSessionDuration": 123.87398704545454,
+        "sessions": 20,
+        "bounceRate": 0.25,
+        "avgSessionDuration": 47.13416945,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション22件・affiliate_clickゼロ"
+        "セッション20件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 4,
@@ -83,7 +83,7 @@
       "metrics": {
         "sessions": 19,
         "bounceRate": 0.47368421052631576,
-        "avgSessionDuration": 234.54523121052634,
+        "avgSessionDuration": 234.5452312105263,
         "affiliateClicks": 0
       },
       "flags": [
@@ -149,16 +149,16 @@
       "slug": "vr-game-osusume-2026",
       "title": "VRゲーム・アプリおすすめ2026【Meta Quest 3対応・ジャンル別ランキング】",
       "metrics": {
-        "sessions": 15,
-        "bounceRate": 0.5333333333333333,
-        "avgSessionDuration": 70.25944453333334,
+        "sessions": 13,
+        "bounceRate": 0.46153846153846156,
+        "avgSessionDuration": 80.57907961538461,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション15件・affiliate_clickゼロ"
+        "セッション13件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 3,
@@ -327,16 +327,16 @@
       "slug": "acuvue-zenkindai-hikaku",
       "title": "acuvue-zenkindai-hikaku",
       "metrics": {
-        "sessions": 8,
-        "bounceRate": 0.5,
-        "avgSessionDuration": 68.665299375,
+        "sessions": 9,
+        "bounceRate": 0.4444444444444444,
+        "avgSessionDuration": 119.82118633333334,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション8件・affiliate_clickゼロ"
+        "セッション9件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 3,

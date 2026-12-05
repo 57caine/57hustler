@@ -1,24 +1,24 @@
 {
-  "generatedAt": "2026-12-04T10:36:55.571Z",
+  "generatedAt": "2026-12-05T02:51:06.728Z",
   "sites": [
     {
       "propertyId": "520238223",
       "siteName": "lens-navi",
       "label": "lens-navi.jp",
-      "fetchedAt": "2026-12-04T10:36:53.971Z",
+      "fetchedAt": "2026-12-05T02:51:05.253Z",
       "dateRange": {
         "start": "28daysAgo",
         "end": "today"
       },
-      "totalSessions": 476,
-      "totalPageviews": 554,
+      "totalSessions": 477,
+      "totalPageviews": 557,
       "topPages": [
         {
           "path": "/",
-          "sessions": 76,
-          "pageviews": 80,
-          "avgSessionDuration": 9.328349618421052,
-          "bounceRate": 0.5263157894736842
+          "sessions": 79,
+          "pageviews": 83,
+          "avgSessionDuration": 9.228069101265824,
+          "bounceRate": 0.5443037974683544
         },
         {
           "path": "/column/1day-vs-2week-dotchiga-otoku",
@@ -28,18 +28,25 @@
           "bounceRate": 0.896551724137931
         },
         {
-          "path": "/column/multifocal-contact-rogansetsu",
-          "sessions": 22,
-          "pageviews": 22,
-          "avgSessionDuration": 123.87398704545454,
-          "bounceRate": 0.22727272727272727
-        },
-        {
           "path": "/bc/8.4",
           "sessions": 20,
           "pageviews": 33,
           "avgSessionDuration": 110.76511439999999,
           "bounceRate": 0.4
+        },
+        {
+          "path": "/column/megane-kaomikata",
+          "sessions": 20,
+          "pageviews": 22,
+          "avgSessionDuration": 148.96752229999998,
+          "bounceRate": 0.2
+        },
+        {
+          "path": "/column/multifocal-contact-rogansetsu",
+          "sessions": 20,
+          "pageviews": 20,
+          "avgSessionDuration": 47.13416945,
+          "bounceRate": 0.25
         },
         {
           "path": "/category/1day",
@@ -52,15 +59,8 @@
           "path": "/column/kanso-shinikui-contact",
           "sessions": 19,
           "pageviews": 21,
-          "avgSessionDuration": 234.54523121052634,
+          "avgSessionDuration": 234.5452312105263,
           "bounceRate": 0.47368421052631576
-        },
-        {
-          "path": "/column/megane-kaomikata",
-          "sessions": 19,
-          "pageviews": 21,
-          "avgSessionDuration": 156.54832510526316,
-          "bounceRate": 0.15789473684210525
         },
         {
           "path": "/column/smile-surgery-guide-2026",
@@ -70,18 +70,18 @@
           "bounceRate": 0.4375
         },
         {
-          "path": "/column/vr-game-osusume-2026",
-          "sessions": 15,
-          "pageviews": 15,
-          "avgSessionDuration": 70.25944453333334,
-          "bounceRate": 0.5333333333333333
-        },
-        {
           "path": "/column/meta-quest-3-review-2026",
           "sessions": 13,
           "pageviews": 13,
           "avgSessionDuration": 105.80690553846155,
           "bounceRate": 0.3076923076923077
+        },
+        {
+          "path": "/column/vr-game-osusume-2026",
+          "sessions": 13,
+          "pageviews": 13,
+          "avgSessionDuration": 80.57907961538461,
+          "bounceRate": 0.46153846153846156
         },
         {
           "path": "/column/contact-net-kounyu-guide",
@@ -112,18 +112,18 @@
           "bounceRate": 0.4
         },
         {
+          "path": "/column/acuvue-zenkindai-hikaku",
+          "sessions": 9,
+          "pageviews": 10,
+          "avgSessionDuration": 119.82118633333334,
+          "bounceRate": 0.4444444444444444
+        },
+        {
           "path": "/lp/24lens-order-check/",
           "sessions": 9,
           "pageviews": 9,
           "avgSessionDuration": 2.2971832222222224,
           "bounceRate": 0.8888888888888888
-        },
-        {
-          "path": "/column/acuvue-zenkindai-hikaku",
-          "sessions": 8,
-          "pageviews": 9,
-          "avgSessionDuration": 68.665299375,
-          "bounceRate": 0.5
         },
         {
           "path": "/column/contact-dosu-shohosen-mikata-kanzen-2026",
@@ -140,25 +140,21 @@
           "bounceRate": 0.25
         },
         {
+          "path": "/bc/8.6",
+          "sessions": 7,
+          "pageviews": 13,
+          "avgSessionDuration": 124.17614357142858,
+          "bounceRate": 0
+        },
+        {
           "path": "/column/enkintsuyo-contact-guide",
           "sessions": 7,
           "pageviews": 7,
           "avgSessionDuration": 271.9998217142857,
           "bounceRate": 0
-        },
-        {
-          "path": "/column/megane-facial-shape-frame-2026",
-          "sessions": 7,
-          "pageviews": 7,
-          "avgSessionDuration": 37.38033357142857,
-          "bounceRate": 0
         }
       ],
       "weeklyTrend": [
-        {
-          "date": "2026-11-06",
-          "sessions": 10
-        },
         {
           "date": "2026-11-07",
           "sessions": 9
@@ -269,7 +265,11 @@
         },
         {
           "date": "2026-12-04",
-          "sessions": 9
+          "sessions": 17
+        },
+        {
+          "date": "2026-12-05",
+          "sessions": 2
         }
       ],
       "affiliateClicksByPage": {
@@ -282,7 +282,6 @@
         "/product/biofinity-multifocal": 3,
         "/product/biotrue-oneday-astig": 3,
         "/product/clariti-1day-astig": 3,
-        "/column/contact-megusuri-erabikata": 2,
         "/product/ultra-contact": 2,
         "/column/megane-facial-shape-frame-2026": 1,
         "/column/megane-kaomikata": 1,
@@ -296,10 +295,10 @@
         "/product/bausch-ultra-astig": 1,
         "/product/dailies-aqua-comfort-plus": 1
       },
-      "affiliateClicksTotal": 49,
+      "affiliateClicksTotal": 47,
       "affiliateClicksByPlatform": {
         "a8": 27,
-        "rakuten": 22
+        "rakuten": 20
       },
       "affiliateClicksPlatformStatus": "ok",
       "affiliateClicksStatus": "ok",
@@ -312,7 +311,7 @@
       "propertyId": "539527147",
       "siteName": "school-navi",
       "label": "school.lens-navi.jp",
-      "fetchedAt": "2026-12-04T10:36:55.571Z",
+      "fetchedAt": "2026-12-05T02:51:06.728Z",
       "dateRange": {
         "start": "28daysAgo",
         "end": "today"
