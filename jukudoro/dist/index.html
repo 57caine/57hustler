@@ -224,7 +224,7 @@ body.has-sticky{padding-bottom:72px}
 #siteContent[hidden],#ageNotice[hidden]{display:none!important}
 #ageNotice{max-width:36rem;margin:12vh auto 2rem;padding:24px;border:1px solid #888;border-radius:12px;line-height:1.7}
 #ageNotice button,#privacyNotice button{margin:6px;padding:10px 16px}
-</style></head><body><section id="ageNotice" aria-labelledby="ageHeading"><h1 id="ageHeading">年齢確認</h1><p>このサイトは18歳以上の方を対象としています。18歳未満の方は閲覧できません。</p><p>年齢を自己申告してから進んでください。</p><button type="button" id="ageAccept">18歳以上です</button><button type="button" id="ageReject">閲覧しない</button><p id="ageMessage" role="status"></p><noscript>閲覧にはJavaScriptが必要です。</noscript><p>閲覧の選択はこのページ内でのみ保持します。</p></section><div id="siteContent" hidden><div class="test">PRIVATE PREVIEW ・ 安全性検証版</div>
+</style></head><body><section id="ageNotice" aria-labelledby="ageHeading"><h1 id="ageHeading">年齢確認</h1><p>このサイトは18歳以上の方を対象としています。18歳未満の方は閲覧できません。</p><p>年齢を自己申告してから進んでください。</p><button type="button" id="ageAccept">18歳以上です</button><button type="button" id="ageReject">閲覧しない</button><p id="ageMessage" role="status"></p><noscript>閲覧にはJavaScriptが必要です。</noscript><p>年齢確認の自己申告は、最長1時間のCookieに保存します。身分証明による年齢確認ではありません。</p></section><div id="siteContent" hidden><div class="test">PRIVATE PREVIEW ・ 安全性検証版</div>
 <header><div class="head"><a class="logo" href="#">熟女泥棒<small>熟ドロ / JUKUDORO</small></a>
 <nav aria-label="メインメニュー"><button class="active" data-nav="list">作品を探す</button><button data-nav="ranking">ランキング</button><button data-nav="saved">保存した作品 <span id="saveCount">0</span></button></nav></div></header>
 <main class="wrap"><p class="ad-note">当サイトはアフィリエイト広告を利用しています</p>
@@ -250,7 +250,7 @@ body.has-sticky{padding-bottom:72px}
 <div id="actressView" hidden></div>
 <div id="confirmView" hidden></div>
 <div id="logView" hidden></div>
-<footer>熟女泥棒 / 熟ドロ<br><span id="dataNote"></span><br>本番ではアフィリエイト広告（PR）を含みます。<br>Powered by <a href="https://affiliate.dmm.com/api/">FANZA Webサービス</a><br>© JUKUDORO — PRIVATE TEST<br><details id="privacyNotice"><summary>プライバシーについて（検証版）</summary><p>この検証版では、保存した作品のIDをブラウザのローカルストレージに、検索条件や画面状態をセッションストレージに保存します。操作ログはページ内のメモリにのみ記録するよう変更しています。外部サービスの画像・動画や外部リンクを利用した場合、接続先のサービスにIPアドレス等が送信されることがあります。ホスティング事業者によるアクセス情報の処理には当該事業者の方針が適用されます。</p><p>このブラウザに保存した本サイトの情報は下のボタンで削除できます。正式な運営者情報・問い合わせ窓口は公開前に確定します。</p><button type="button" id="clearPrivacy">保存情報を削除</button></details></footer>
+<footer>熟女泥棒 / 熟ドロ<br><span id="dataNote"></span><br>本番ではアフィリエイト広告（PR）を含みます。<br>Powered by <a href="https://affiliate.dmm.com/api/">FANZA Webサービス</a><br>© JUKUDORO — PRIVATE TEST<br><details id="privacyNotice"><summary>プライバシーについて（検証版）</summary><p>この検証版では、保存した作品のIDをブラウザのローカルストレージに、検索条件や画面状態をセッションストレージに保存します。操作ログはページ内のメモリにのみ記録するよう変更しています。外部サービスの画像・動画や外部リンクを利用した場合、接続先のサービスにIPアドレス等が送信されることがあります。ホスティング事業者によるアクセス情報の処理には当該事業者の方針が適用されます。</p><p>このブラウザに保存した本サイトの情報は下のボタンで削除できます。年齢確認には最長1時間のCookieを使用します。正式な運営者情報・問い合わせ窓口は公開前に確定します。</p><button type="button" id="clearPrivacy">保存情報を削除</button></details></footer>
 </main>
 <div class="sticky-cta" id="stickyCta" hidden></div>
 </div><script>
@@ -539,16 +539,24 @@ addEventListener('resize',()=>goSlide(S.slide,false));
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 async function startAfterAgeCheck(){
   if(ageAccepted)return;
+  $("#ageAccept").disabled=true;
+  $("#ageReject").disabled=true;
+  let result;
+  try{result=await fetch('/api/age',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({adult:true}),credentials:'same-origin',cache:'no-store'})}catch{}
+  if(result?.status!==204){
+    $("#ageMessage").textContent="年齢確認を完了できません。閲覧を開始しません。";
+    $("#ageAccept").disabled=false;$("#ageReject").disabled=false;return;
+  }
   ageAccepted=true;
   document.getElementById('ageNotice').hidden=true;
   document.getElementById('siteContent').hidden=false;
-  let meta=null;try{const r=await fetch('data/fanza.json',{cache:'no-store'});if(r.ok)meta=await r.json()}catch{}
+  let meta=null;try{const r=await fetch('/data/fanza.json',{cache:'no-store',credentials:'same-origin'});if(r.ok)meta=await r.json()}catch{}
   buildWorks(meta);
   saved=new Set(store.get('jd-saved-works',[]).filter(id=>W.some(w=>w.id===id)));
   $('#dataNote').textContent=DATA.real?'取得元：DMMアフィリエイトAPI。掲載情報は取得時点のものです。':'データを取得できませんでした。作品は表示しません。';
   renderCarousel();route();
 }
 $("#ageAccept").addEventListener("click",()=>{startAfterAgeCheck().catch(()=>{$("#dataNote").textContent="データを読み込めませんでした。";});});
-$("#ageReject").addEventListener("click",()=>{$("#ageMessage").textContent="閲覧を中止しました。このページを閉じてください。";$("#ageAccept").disabled=true;$("#ageReject").disabled=true;});
+$("#ageReject").addEventListener("click",()=>{$("#ageMessage").textContent="閲覧を中止しました。このページを閉じてください。";$("#ageAccept").disabled=true;$("#ageReject").disabled=true;fetch("/api/age",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({adult:false}),credentials:"same-origin",cache:"no-store"}).catch(()=>{});});
 $("#clearPrivacy").addEventListener("click",()=>{for(const key of ["jd-list","jd-entry","jd-events","jd-saved-works"]){try{localStorage.removeItem(key);sessionStorage.removeItem(key)}catch{}}location.reload();});
 </script></body></html>
