@@ -1,31 +1,38 @@
 {
-  "generatedAt": "2026-12-05T02:51:06.728Z",
+  "generatedAt": "2026-12-06T02:12:57.498Z",
   "sites": [
     {
       "propertyId": "520238223",
       "siteName": "lens-navi",
       "label": "lens-navi.jp",
-      "fetchedAt": "2026-12-05T02:51:05.253Z",
+      "fetchedAt": "2026-12-06T02:12:55.530Z",
       "dateRange": {
         "start": "28daysAgo",
         "end": "today"
       },
-      "totalSessions": 477,
+      "totalSessions": 478,
       "totalPageviews": 557,
       "topPages": [
         {
           "path": "/",
-          "sessions": 79,
-          "pageviews": 83,
-          "avgSessionDuration": 9.228069101265824,
-          "bounceRate": 0.5443037974683544
+          "sessions": 81,
+          "pageviews": 85,
+          "avgSessionDuration": 9.216976358024692,
+          "bounceRate": 0.5432098765432098
         },
         {
           "path": "/column/1day-vs-2week-dotchiga-otoku",
-          "sessions": 29,
-          "pageviews": 29,
-          "avgSessionDuration": 23.104690241379306,
-          "bounceRate": 0.896551724137931
+          "sessions": 28,
+          "pageviews": 28,
+          "avgSessionDuration": 17.504692714285714,
+          "bounceRate": 0.9285714285714286
+        },
+        {
+          "path": "/column/megane-kaomikata",
+          "sessions": 21,
+          "pageviews": 23,
+          "avgSessionDuration": 143.24916628571427,
+          "bounceRate": 0.19047619047619047
         },
         {
           "path": "/bc/8.4",
@@ -33,20 +40,6 @@
           "pageviews": 33,
           "avgSessionDuration": 110.76511439999999,
           "bounceRate": 0.4
-        },
-        {
-          "path": "/column/megane-kaomikata",
-          "sessions": 20,
-          "pageviews": 22,
-          "avgSessionDuration": 148.96752229999998,
-          "bounceRate": 0.2
-        },
-        {
-          "path": "/column/multifocal-contact-rogansetsu",
-          "sessions": 20,
-          "pageviews": 20,
-          "avgSessionDuration": 47.13416945,
-          "bounceRate": 0.25
         },
         {
           "path": "/category/1day",
@@ -63,39 +56,46 @@
           "bounceRate": 0.47368421052631576
         },
         {
+          "path": "/column/multifocal-contact-rogansetsu",
+          "sessions": 19,
+          "pageviews": 19,
+          "avgSessionDuration": 48.82399957894737,
+          "bounceRate": 0.2631578947368421
+        },
+        {
           "path": "/column/smile-surgery-guide-2026",
-          "sessions": 16,
-          "pageviews": 15,
-          "avgSessionDuration": 197.1023989375,
-          "bounceRate": 0.4375
+          "sessions": 15,
+          "pageviews": 14,
+          "avgSessionDuration": 207.9232673333333,
+          "bounceRate": 0.4666666666666667
         },
         {
           "path": "/column/meta-quest-3-review-2026",
-          "sessions": 13,
-          "pageviews": 13,
-          "avgSessionDuration": 105.80690553846155,
-          "bounceRate": 0.3076923076923077
-        },
-        {
-          "path": "/column/vr-game-osusume-2026",
-          "sessions": 13,
-          "pageviews": 13,
-          "avgSessionDuration": 80.57907961538461,
-          "bounceRate": 0.46153846153846156
+          "sessions": 14,
+          "pageviews": 14,
+          "avgSessionDuration": 111.10959714285715,
+          "bounceRate": 0.2857142857142857
         },
         {
           "path": "/column/contact-net-kounyu-guide",
-          "sessions": 11,
-          "pageviews": 11,
-          "avgSessionDuration": 39.442449,
-          "bounceRate": 0.45454545454545453
+          "sessions": 12,
+          "pageviews": 12,
+          "avgSessionDuration": 38.69030033333333,
+          "bounceRate": 0.4166666666666667
         },
         {
           "path": "/column/dailies-total1-vs-oasys",
-          "sessions": 11,
-          "pageviews": 10,
-          "avgSessionDuration": 29.54045972727273,
-          "bounceRate": 0.5454545454545454
+          "sessions": 12,
+          "pageviews": 11,
+          "avgSessionDuration": 30.526161333333334,
+          "bounceRate": 0.5
+        },
+        {
+          "path": "/column/vr-game-osusume-2026",
+          "sessions": 12,
+          "pageviews": 12,
+          "avgSessionDuration": 85.49591608333333,
+          "bounceRate": 0.5
         },
         {
           "path": "/column/contact-nenkan-cost",
@@ -103,13 +103,6 @@
           "pageviews": 10,
           "avgSessionDuration": 2.5362616000000004,
           "bounceRate": 0.9
-        },
-        {
-          "path": "/column/contact-tsuuhan-shohosen-nashi-kanzen-guide",
-          "sessions": 10,
-          "pageviews": 11,
-          "avgSessionDuration": 174.24529030000002,
-          "bounceRate": 0.4
         },
         {
           "path": "/column/acuvue-zenkindai-hikaku",
@@ -126,11 +119,18 @@
           "bounceRate": 0.8888888888888888
         },
         {
-          "path": "/column/contact-dosu-shohosen-mikata-kanzen-2026",
+          "path": "/bc/8.6",
+          "sessions": 8,
+          "pageviews": 14,
+          "avgSessionDuration": 108.654125625,
+          "bounceRate": 0.125
+        },
+        {
+          "path": "/column/contact-tsuuhan-shohosen-nashi-kanzen-guide",
           "sessions": 8,
           "pageviews": 9,
-          "avgSessionDuration": 108.6661405,
-          "bounceRate": 0.75
+          "avgSessionDuration": 192.174887375,
+          "bounceRate": 0.5
         },
         {
           "path": "/column/sunglass-polarized-guide",
@@ -140,11 +140,11 @@
           "bounceRate": 0.25
         },
         {
-          "path": "/bc/8.6",
+          "path": "/column/contact-dosu-shohosen-mikata-kanzen-2026",
           "sessions": 7,
-          "pageviews": 13,
-          "avgSessionDuration": 124.17614357142858,
-          "bounceRate": 0
+          "pageviews": 8,
+          "avgSessionDuration": 124.18987485714285,
+          "bounceRate": 0.7142857142857143
         },
         {
           "path": "/column/enkintsuyo-contact-guide",
@@ -155,10 +155,6 @@
         }
       ],
       "weeklyTrend": [
-        {
-          "date": "2026-11-07",
-          "sessions": 9
-        },
         {
           "date": "2026-11-08",
           "sessions": 13
@@ -269,7 +265,11 @@
         },
         {
           "date": "2026-12-05",
-          "sessions": 2
+          "sessions": 9
+        },
+        {
+          "date": "2026-12-06",
+          "sessions": 3
         }
       ],
       "affiliateClicksByPage": {
@@ -311,7 +311,7 @@
       "propertyId": "539527147",
       "siteName": "school-navi",
       "label": "school.lens-navi.jp",
-      "fetchedAt": "2026-12-05T02:51:06.728Z",
+      "fetchedAt": "2026-12-06T02:12:57.498Z",
       "dateRange": {
         "start": "28daysAgo",
         "end": "today"
