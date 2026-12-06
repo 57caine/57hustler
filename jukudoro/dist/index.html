@@ -221,7 +221,10 @@ nav{gap:16px;font-size:11px}
 body.has-sticky{padding-bottom:72px}
 }
 @media(min-width:621px){.sticky-cta{display:none!important}}
-</style></head><body><div class="test">PRIVATE PREVIEW ・ テスト版<span class="pc-only">（Fantiaは架空データ・外部へは確認画面を経由）</span></div>
+#siteContent[hidden],#ageNotice[hidden]{display:none!important}
+#ageNotice{max-width:36rem;margin:12vh auto 2rem;padding:24px;border:1px solid #888;border-radius:12px;line-height:1.7}
+#ageNotice button,#privacyNotice button{margin:6px;padding:10px 16px}
+</style></head><body><section id="ageNotice" aria-labelledby="ageHeading"><h1 id="ageHeading">年齢確認</h1><p>このサイトは18歳以上の方を対象としています。18歳未満の方は閲覧できません。</p><p>年齢を自己申告してから進んでください。</p><button type="button" id="ageAccept">18歳以上です</button><button type="button" id="ageReject">閲覧しない</button><p id="ageMessage" role="status"></p><noscript>閲覧にはJavaScriptが必要です。</noscript><p>閲覧の選択はこのページ内でのみ保持します。</p></section><div id="siteContent" hidden><div class="test">PRIVATE PREVIEW ・ 安全性検証版</div>
 <header><div class="head"><a class="logo" href="#">熟女泥棒<small>熟ドロ / JUKUDORO</small></a>
 <nav aria-label="メインメニュー"><button class="active" data-nav="list">作品を探す</button><button data-nav="ranking">ランキング</button><button data-nav="saved">保存した作品 <span id="saveCount">0</span></button></nav></div></header>
 <main class="wrap"><p class="ad-note">当サイトはアフィリエイト広告を利用しています</p>
@@ -241,40 +244,19 @@ body.has-sticky{padding-bottom:72px}
 <section id="listing"><div class="section-top"><div><h2 id="listTitle">作品一覧</h2><p id="result" aria-live="polite"></p></div><select id="sort" aria-label="表示順"><option value="pop">人気順</option><option value="new">新着順</option><option value="title">作品名順</option><option value="discount">割引率が高い順</option><option value="ending">セール終了が近い順</option></select></div><div class="m-banner" id="savedBanner" hidden></div><div class="grid" id="grid"></div><button class="more-list" id="moreList" data-more hidden></button></section>
 <section id="tagsSec"><div class="section-top"><div><h2>タグから探す</h2><p>気になるタグから、似た作品へ</p></div></div><div class="tags" id="tagCloud"></div></section>
 <section id="actSec"><div class="section-top"><div><h2>出演者から探す</h2><p>作品数の多い出演者</p></div></div><div class="tags" id="actCloud"></div></section>
-<section class="ranking" id="ranking"><div class="section-top"><div><h2>人気ランキング</h2><p>保存数の多い順・デモ数値</p></div></div><div class="grid" id="rankGrid"></div></section>
+<section class="ranking" id="ranking"><div class="section-top"><div><h2>人気ランキング</h2><p>取得データの並び順（参考）</p></div></div><div class="grid" id="rankGrid"></div></section>
 </div>
 <div id="detailView" hidden></div>
 <div id="actressView" hidden></div>
 <div id="confirmView" hidden></div>
 <div id="logView" hidden></div>
-<footer>熟女泥棒 / 熟ドロ<br><span id="dataNote"></span><br>本番ではアフィリエイト広告（PR）を含みます。<br>Powered by <a href="https://affiliate.dmm.com/api/">FANZA Webサービス</a><br>© JUKUDORO — PRIVATE TEST</footer>
+<footer>熟女泥棒 / 熟ドロ<br><span id="dataNote"></span><br>本番ではアフィリエイト広告（PR）を含みます。<br>Powered by <a href="https://affiliate.dmm.com/api/">FANZA Webサービス</a><br>© JUKUDORO — PRIVATE TEST<br><details id="privacyNotice"><summary>プライバシーについて（検証版）</summary><p>この検証版では、保存した作品のIDをブラウザのローカルストレージに、検索条件や画面状態をセッションストレージに保存します。操作ログはページ内のメモリにのみ記録するよう変更しています。外部サービスの画像・動画や外部リンクを利用した場合、接続先のサービスにIPアドレス等が送信されることがあります。ホスティング事業者によるアクセス情報の処理には当該事業者の方針が適用されます。</p><p>このブラウザに保存した本サイトの情報は下のボタンで削除できます。正式な運営者情報・問い合わせ窓口は公開前に確定します。</p><button type="button" id="clearPrivacy">保存情報を削除</button></details></footer>
 </main>
 <div class="sticky-cta" id="stickyCta" hidden></div>
-<script>
+</div><script>
 /* ===== 架空データ（20作品：FANZA 14・Fantia 6 = 7:3） ===== */
 /* 架空データ。FANZA分は実データ（data/fanza.json）が読めないときだけ使う。Fantia分は取得方法が未定のため常に架空 */
-const DEMO=[
-['jd001','午後三時の約束','FANZA','NTR','彩花','Ayaka','落ち着いた雰囲気','平日の午後だけ顔を合わせる二人の、静かな心の揺れを描くドラマ。','#816765',1,940,['ドラマ','年の差','30代']],
-['jd002','湯けむりの宿で','FANZA','熟女','美月','Mizuki','上品','山あいの温泉宿を舞台にした、一泊二日の物語。','#73667f',0,880,['ドラマ','温泉・旅行','50代']],
-['jd003','となりの奥さまの休日','FANZA','人妻','遥','Haruka','日常','いつもの団地で過ごす、少しだけ特別な日曜日。','#8b7056',1,860,['ドラマ','ご近所','30代']],
-['jd004','素顔のままで','FANZA','熟女','沙織','Saori','ナチュラル','撮影前のインタビューから始まる、飾らない記録。','#5d736b',0,720,['ドキュメント','素人','40代']],
-['jd005','はじめての撮影日記','FANZA','人妻','佳奈','Kana','ナチュラル','初めての撮影に臨む一日を、密着カメラで追う。','#737866',1,690,['ドキュメント','素人','30代']],
-['jd006','夏の終わりのワンピース','FANZA','人妻','由衣','Yui','日常','海辺の街で撮り下ろした、夏の名残のグラビア。','#986f62',0,650,['グラビア','温泉・旅行','30代']],
-['jd007','雨音のアトリエ','FANZA','熟女','千尋','Chihiro','落ち着いた雰囲気','雨の日のアトリエで過ごす、ゆったりとしたイメージ作品。','#647583',0,610,['イメージ','40代']],
-['jd008','再会は終電のあとで','FANZA','NTR','凛','Rin','落ち着いた雰囲気','偶然の再会から始まる、ひと晩の会話劇。','#694c60',1,830,['ドラマ','同窓会','40代']],
-['jd009','着物の似合うひと','FANZA','熟女','美月','Mizuki','上品','季節の着物で巡る、古都の撮り下ろし。','#73667f',0,560,['グラビア','着物','50代']],
-['jd010','週末だけの約束','FANZA','NTR','彩花','Ayaka','上品','週末だけ会う二人の、距離の縮まり方を描く。','#816765',0,540,['ドラマ','年の差','30代']],
-['jd011','海辺の小さなホテル','FANZA','人妻','遥','Haruka','ナチュラル','海の見える小さなホテルで過ごす、休日のイメージ作品。','#8b7056',0,470,['イメージ','温泉・旅行','30代']],
-['jd012','ありのままの四十代','FANZA','熟女','千尋','Chihiro','日常','四十代の今を語るロングインタビュー。','#647583',0,430,['ドキュメント','素人','40代']],
-['jd013','書斎の秘めごと','FANZA','NTR','凛','Rin','落ち着いた雰囲気','古い書斎で見つけた一通の手紙から始まる物語。','#694c60',0,500,['ドラマ','年の差','40代']],
-['jd014','ほろ酔いの帰り道','FANZA','NTR','由衣','Yui','日常','飲み会帰りの夜道で交わす、他愛ない会話。','#986f62',1,580,['ドラマ','同窓会','30代']],
-['jd015','彩花の撮影ノート vol.3','Fantia','人妻','彩花','Ayaka','落ち着いた雰囲気','月に一度更新する、撮影の裏側をまとめた写真集。','#c2a392',1,800,['写真集','30代']],
-['jd016','日曜の台所から','Fantia','人妻','沙織','Saori','日常','日曜の台所で料理をしながら話す、のんびり配信。','#9ca698',0,520,['動画配信','ご近所','40代']],
-['jd017','美月の月替わりアルバム','Fantia','熟女','美月','Mizuki','上品','毎月テーマを変えて届ける、季節のアルバム。','#bbb0bb',0,760,['写真集','着物','50代']],
-['jd018','佳奈のゆるっと日記','Fantia','人妻','佳奈','Kana','ナチュラル','日々の出来事をゆるく話す、短い動画日記。','#b2b3a2',1,410,['動画配信','素人','30代']],
-['jd019','千尋の旅先スナップ','Fantia','熟女','千尋','Chihiro','落ち着いた雰囲気','旅先で撮りためたスナップを、旅程つきで公開。','#acb5bd',0,450,['写真集','温泉・旅行','40代']],
-['jd020','遥の朝ごはん配信','Fantia','人妻','遥','Haruka','日常','朝ごはんを作りながら一日の予定を話す配信。','#c5ac83',0,390,['動画配信','30代']]
-].map((a,i)=>({id:a[0],title:a[1],prov:a[2],cat:a[3],cats:[a[3],...a[11].filter(t=>/^(30代|40代)$/.test(t))],who:a[4],roman:a[5],theme:a[6],summary:a[7],b:a[8],isNew:!!a[9],pop:a[10],tags:a[11],order:i,demo:true,url:null,image:null,sampleMovie:null,price:null}));
+
 const CATS=['すべて','熟女','人妻','NTR','30代','40代']; // 2026-11-22 オーナー指示: 熟女→人妻を先頭に、30代・40代を追加
 /* タグ一覧（件数の多い順）。カード・詳細・トップの「タグから探す」で使う */
 let W=[],TAGS=[],ACTRESSES=[],ACT_BY_NAME={},DATA={real:false,fetchedAt:null};
@@ -290,12 +272,9 @@ function fromApi(x,i,fetchedAt){
     url:x.url,monthly:x.monthly||null,actresses:x.actresses||[],genres:x.tags||[],image:x.image,sampleMovie:x.sampleMovie,price:x.price,listPrice:x.listPrice,campaign:x.campaign,maker:x.maker,date:x.date};
 }
 function buildWorks(meta){
-  const fantia=DEMO.filter(w=>w.prov==='Fantia');
-  let fanza=DEMO.filter(w=>w.prov==='FANZA');
-  const real=(meta?.works||[]).filter(x=>!(x.tags||[]).some(t=>/VR/.test(t)));
-  /* 取得した実データは全件表示する（Fantiaが架空6件のため 7:3 にはならない。Fantiaの扱いが決まるまでの暫定） */
-  if(real.length){fanza=real.map((x,i)=>fromApi(x,i,meta.fetchedAt));DATA={real:true,fetchedAt:meta.fetchedAt,total:real.length}}
-  W=[...fanza,...fantia].map((w,i)=>({...w,order:i}));
+  const real=Array.isArray(meta?.works)?meta.works.filter(x=>x&&Array.isArray(x.tags)&&!(x.tags||[]).some(t=>/VR/.test(t))):[];
+  W=real.map((x,i)=>fromApi(x,i,meta.fetchedAt));
+  DATA={real:W.length>0,fetchedAt:meta?.fetchedAt||null,total:W.length};
   /* 出演者ページ用（FANZAの出演者。作品数の多い順に p0, p1 … のIDを振る） */
   const am={};W.forEach(w=>(w.actresses||[]).forEach(a=>(am[a]=am[a]||[]).push(w.id)));
   ACTRESSES=Object.entries(am).sort((a,b)=>b[1].length-a[1].length).map(([name,ids],i)=>({id:'p'+i,name,ids}));
@@ -304,7 +283,7 @@ function buildWorks(meta){
 }
 const fmtPrice=p=>p==null?'':String(p).replace(/(\d+)/,(m)=>'¥'+Number(m).toLocaleString('ja-JP')).replace(/~$/,'〜');
 const SAMPLE_SEC=10; // テスト用の仮サンプル映像の長さ（秒）
-const PROVS=[['all','すべて'],['FANZA','FANZA'],['Fantia','Fantia']];
+const PROVS=[['all','すべて'],['FANZA','FANZA']];
 /* 特集3枠。内訳は特集の内容に合わせる（1:FANZAのみ、2:Fantiaのみ、3:テーマで両方） */
 /* 特集3枠（2026-11-22 オーナー指示: 熟女・人妻・フェラ）。内訳は各特集の条件に合う作品そのまま */
 const FEATURES=[
@@ -335,9 +314,10 @@ const saveState=()=>store.set('jd-list',S,true);
 const findW=id=>W.find(w=>w.id===id);
 
 /* ===== 送客イベント（テスト環境内に記録。本番ではGA4等へ送る想定） ===== */
+const eventLog=[];
 function track(name,params){
   const ev={event:name,...params,page:location.hash||'#',ts:new Date().toISOString()};
-  const log=store.get('jd-events',[]);log.push(ev);store.set('jd-events',log.slice(-300));
+  eventLog.push(ev);if(eventLog.length>300)eventLog.shift();
   (window.dataLayer=window.dataLayer||[]).push(ev);
   return ev;
 }
@@ -455,10 +435,10 @@ let lastEv=null,lastConfirmEv=null;
 
 /* ===== イベントログ（テスト用） ===== */
 function renderLog(){
-  const log=store.get('jd-events',[]),clicks=log.filter(e=>e.event==='outbound_click');
+  const log=eventLog,clicks=log.filter(e=>e.event==='outbound_click');
   const cnt=k=>Object.entries(clicks.reduce((m,e)=>(m[e[k]]=(m[e[k]]||0)+1,m),{})).map(([a,b])=>`<span>${a}: ${b}</span>`).join('');
   $('#logView').innerHTML=`<div class="panel" style="max-width:none"><a class="back" href="#" data-back>← 一覧に戻る</a><h1>送客イベントログ（テスト環境）</h1>
-<p>詳細表示（view_item）、サンプル再生（sample_play）、タグ選択（select_tag）、掲載先ボタンのクリック（outbound_click）を、このブラウザ内に記録しています。外部には送信していません。</p>
+<p>詳細表示（view_item）、サンプル再生（sample_play）、タグ選択（select_tag）、掲載先ボタンのクリック（outbound_click）を、ページ内のメモリに記録しています。外部には送信していません。</p>
 <div class="sum"><span>サンプル再生: ${log.filter(e=>e.event==='sample_play').length}</span><span>タグ選択: ${log.filter(e=>e.event==='select_tag').length}</span><span>クリック合計: ${clicks.length}</span>${cnt('provider')}${cnt('position')}${cnt('entry_source')}</div>
 <div class="logwrap"><table><thead><tr><th>時刻</th><th>イベント</th><th>作品ID</th><th>提供元</th><th>ボタン位置</th><th>経路</th><th>一覧の順位</th><th>絞り込み</th></tr></thead><tbody>
 ${log.slice().reverse().map(e=>`<tr><td>${e.ts.slice(11,19)}</td><td>${e.event}</td><td>${e.work_id||'—'}${e.tag?' #'+esc(e.tag):''}</td><td>${e.provider||'—'}</td><td>${e.position||'—'}</td><td>${e.entry_source||e.from_view||'—'}</td><td>${e.list_index||'—'}</td><td>${esc(e.filters||'—')}</td></tr>`).join('')||'<tr><td colspan="8">まだ記録がありません</td></tr>'}
@@ -482,7 +462,7 @@ function toggleFs(b){
 document.addEventListener('fullscreenchange',()=>{document.querySelectorAll('.sample-fs').forEach(x=>x.textContent=document.fullscreenElement?'✕ 全画面を閉じる':'⛶ 全画面')});
 function stopSample(){clearTimeout(sampleTimer);document.body.classList.remove('fs-lock');document.querySelectorAll('.sample').forEach(e=>e.remove())}
 function playSample(b){
-  stopSample();const w=findW(b.dataset.play),box=b.closest('.card')||b.closest('.art');
+  stopSample();const w=findW(b.dataset.play),box=b.closest('.card')||b.closest('.art');if(!ageAccepted||!w?.sampleMovie||!box)return;
   const el=document.createElement('div');el.className='sample';el.dataset.w=w.id;el.style.setProperty('--b',w.b);el.setAttribute('role','region');el.setAttribute('aria-label',w.title+'のサンプル動画（仮）');
   const more=`<button class="more-btn" data-go="${w.id}" data-pos="sample_overlay" data-src="${b.dataset.pos==='detail'?'':b.dataset.pos.replace('_card','')}" data-idx="${b.closest('.card')?.querySelector('[data-idx]')?.dataset.idx||''}">続きは本編で ▶ ${BUY_BTN[w.prov]}</button>`;
   el.innerHTML=w.sampleMovie
@@ -496,7 +476,9 @@ function playSample(b){
 
 /* ===== 画面の切り替え ===== */
 function show(v){stopSample();['listView','detailView','actressView','confirmView','logView'].forEach(id=>$('#'+id).hidden=id!==v+'View');if(v!=='detail'){$('#stickyCta').hidden=true;document.body.classList.remove('has-sticky')}}
+let ageAccepted=false;
 function route(){
+  if(!ageAccepted)return;
   const h=location.hash.slice(1),prev=current;let m;
   if(prev==='list')S.scroll=scrollY,saveState();
   if((m=h.match(/^w-([a-z0-9_]+)$/))&&findW(m[1])){
@@ -544,7 +526,7 @@ document.addEventListener('click',e=>{
   if(b.hasAttribute('data-more')){S.limit=(S.limit||PAGE)+PAGE;renderList();track('list_more',{shown:S.limit,filters:filterLabel()});return}
   if(b.dataset.car){goSlide(S.slide+(b.dataset.car==='next'?1:-1));return}
   if(b.dataset.dot){goSlide(+b.dataset.dot);return}
-  if(b.hasAttribute('data-clear-log')){store.set('jd-events',[]);renderLog();return}
+  if(b.hasAttribute('data-clear-log')){eventLog.length=0;renderLog();return}
   if(b.dataset.nav){toList();Object.assign(S,{view:b.dataset.nav==='saved'?'saved':'all',feature:null,tag:null,q:'',prov:'all',cat:'すべて',limit:PAGE});renderList();(b.dataset.nav==='ranking'?$('#ranking'):$('#listing')).scrollIntoView({behavior:'smooth'})}
 });
 let st;$('#track').addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const t=$('#track');setDot(Math.round(t.scrollLeft/(t.clientWidth+10)))},80)});
@@ -555,11 +537,18 @@ $('#sort').onchange=()=>{S.sort=$('#sort').value;S.limit=PAGE;renderList()};
 addEventListener('hashchange',route);
 addEventListener('resize',()=>goSlide(S.slide,false));
 if('scrollRestoration' in history)history.scrollRestoration='manual';
-(async()=>{
+async function startAfterAgeCheck(){
+  if(ageAccepted)return;
+  ageAccepted=true;
+  document.getElementById('ageNotice').hidden=true;
+  document.getElementById('siteContent').hidden=false;
   let meta=null;try{const r=await fetch('data/fanza.json',{cache:'no-store'});if(r.ok)meta=await r.json()}catch{}
   buildWorks(meta);
   saved=new Set(store.get('jd-saved-works',[]).filter(id=>W.some(w=>w.id===id)));
-  $('#dataNote').textContent=DATA.real?`FANZAの作品情報：DMMアフィリエイトAPIで取得（${new Date(DATA.fetchedAt).toLocaleString('ja-JP')}）。Fantiaは架空データです。`:'作品データを読み込めなかったため、架空データを表示しています。';
+  $('#dataNote').textContent=DATA.real?'取得元：DMMアフィリエイトAPI。掲載情報は取得時点のものです。':'データを取得できませんでした。作品は表示しません。';
   renderCarousel();route();
-})();
+}
+$("#ageAccept").addEventListener("click",()=>{startAfterAgeCheck().catch(()=>{$("#dataNote").textContent="データを読み込めませんでした。";});});
+$("#ageReject").addEventListener("click",()=>{$("#ageMessage").textContent="閲覧を中止しました。このページを閉じてください。";$("#ageAccept").disabled=true;$("#ageReject").disabled=true;});
+$("#clearPrivacy").addEventListener("click",()=>{for(const key of ["jd-list","jd-entry","jd-events","jd-saved-works"]){try{localStorage.removeItem(key);sessionStorage.removeItem(key)}catch{}}location.reload();});
 </script></body></html>
