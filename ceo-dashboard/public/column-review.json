@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T02:12:57.504Z",
+  "generatedAt": "2026-12-07T02:23:44.699Z",
   "dataDateRange": {
     "start": "28daysAgo",
     "end": "today"
@@ -47,6 +47,40 @@
       "source": "auto-ga4"
     },
     {
+      "path": "/column/multifocal-contact-rogansetsu",
+      "slug": "multifocal-contact-rogansetsu",
+      "title": "multifocal-contact-rogansetsu",
+      "metrics": {
+        "sessions": 22,
+        "bounceRate": 0.3181818181818182,
+        "avgSessionDuration": 43.99628904545455,
+        "affiliateClicks": 0
+      },
+      "flags": [
+        "no_affiliate_clicks"
+      ],
+      "flagLabels": [
+        "セッション22件・affiliate_clickゼロ"
+      ],
+      "analysis": {
+        "h2Count": 4,
+        "h3Count": 4,
+        "hasAffiliateLinks": true,
+        "ctaCount": 1,
+        "contentChars": 71386
+      },
+      "causes": [
+        "CTAが1箇所（末尾）のみで、早期離脱ユーザーに訴求できていない"
+      ],
+      "suggestions": [
+        "記事序盤のH2直後にもCTAボタンを1つ追加する"
+      ],
+      "status": "様子見",
+      "business": "lens-navi",
+      "priority": "low",
+      "source": "auto-ga4"
+    },
+    {
       "path": "/column/kanso-shinikui-contact",
       "slug": "kanso-shinikui-contact",
       "title": "kanso-shinikui-contact",
@@ -78,40 +112,6 @@
       "status": "未対応",
       "business": "lens-navi",
       "priority": "medium",
-      "source": "auto-ga4"
-    },
-    {
-      "path": "/column/multifocal-contact-rogansetsu",
-      "slug": "multifocal-contact-rogansetsu",
-      "title": "multifocal-contact-rogansetsu",
-      "metrics": {
-        "sessions": 19,
-        "bounceRate": 0.2631578947368421,
-        "avgSessionDuration": 48.82399957894737,
-        "affiliateClicks": 0
-      },
-      "flags": [
-        "no_affiliate_clicks"
-      ],
-      "flagLabels": [
-        "セッション19件・affiliate_clickゼロ"
-      ],
-      "analysis": {
-        "h2Count": 4,
-        "h3Count": 4,
-        "hasAffiliateLinks": true,
-        "ctaCount": 1,
-        "contentChars": 71386
-      },
-      "causes": [
-        "CTAが1箇所（末尾）のみで、早期離脱ユーザーに訴求できていない"
-      ],
-      "suggestions": [
-        "記事序盤のH2直後にもCTAボタンを1つ追加する"
-      ],
-      "status": "様子見",
-      "business": "lens-navi",
-      "priority": "low",
       "source": "auto-ga4"
     },
     {
@@ -188,8 +188,8 @@
       "title": "dailies-total1-vs-oasys",
       "metrics": {
         "sessions": 12,
-        "bounceRate": 0.5,
-        "avgSessionDuration": 30.526161333333334,
+        "bounceRate": 0.4166666666666667,
+        "avgSessionDuration": 34.627692583333335,
         "affiliateClicks": 0
       },
       "flags": [
@@ -221,16 +221,16 @@
       "slug": "vr-game-osusume-2026",
       "title": "VRゲーム・アプリおすすめ2026【Meta Quest 3対応・ジャンル別ランキング】",
       "metrics": {
-        "sessions": 12,
-        "bounceRate": 0.5,
-        "avgSessionDuration": 85.49591608333333,
+        "sessions": 11,
+        "bounceRate": 0.45454545454545453,
+        "avgSessionDuration": 79.32670236363636,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション12件・affiliate_clickゼロ"
+        "セッション11件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 3,
@@ -388,40 +388,6 @@
       ],
       "suggestions": [
         "GA4リアルタイムレポートでリンクを1件クリックし、affiliate_clickイベントが記録されるか確認する"
-      ],
-      "status": "様子見",
-      "business": "lens-navi",
-      "priority": "low",
-      "source": "auto-ga4"
-    },
-    {
-      "path": "/column/enkintsuyo-contact-guide",
-      "slug": "enkintsuyo-contact-guide",
-      "title": "遠近両用コンタクトレンズとは？老眼が始まった人向け完全ガイド2026",
-      "metrics": {
-        "sessions": 7,
-        "bounceRate": 0,
-        "avgSessionDuration": 271.9998217142857,
-        "affiliateClicks": 0
-      },
-      "flags": [
-        "no_affiliate_clicks"
-      ],
-      "flagLabels": [
-        "セッション7件・affiliate_clickゼロ"
-      ],
-      "analysis": {
-        "h2Count": 4,
-        "h3Count": 2,
-        "hasAffiliateLinks": true,
-        "ctaCount": 1,
-        "contentChars": 73461
-      },
-      "causes": [
-        "CTAが1箇所（末尾）のみで、早期離脱ユーザーに訴求できていない"
-      ],
-      "suggestions": [
-        "記事序盤のH2直後にもCTAボタンを1つ追加する"
       ],
       "status": "様子見",
       "business": "lens-navi",
