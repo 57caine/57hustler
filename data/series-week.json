@@ -1,12 +1,12 @@
 {
-  "current_month": "2026-11",
-  "theme": "量子力学と古代の観察法 ～目に見えない世界を理解する方法は昔も今も同じ～",
-  "category": "量子力学・宇宙論",
-  "series_week_start": "2026-11-02",
+  "current_month": "2026-12",
+  "theme": "古代の観測記録が生み出した科学：星・季節・人間行動から見つけたパターンの法則化",
+  "category": "気学・易経",
+  "series_week_start": "2026-12-07",
   "posts_completed": {
     "monday": true,
-    "wednesday": true,
-    "friday": true,
+    "wednesday": false,
+    "friday": false,
     "sunday": false
   }
 }
