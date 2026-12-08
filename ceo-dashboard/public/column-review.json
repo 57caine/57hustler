@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T02:23:44.699Z",
+  "generatedAt": "2026-12-08T07:02:25.353Z",
   "dataDateRange": {
     "start": "28daysAgo",
     "end": "today"
@@ -51,16 +51,16 @@
       "slug": "multifocal-contact-rogansetsu",
       "title": "multifocal-contact-rogansetsu",
       "metrics": {
-        "sessions": 22,
-        "bounceRate": 0.3181818181818182,
-        "avgSessionDuration": 43.99628904545455,
+        "sessions": 23,
+        "bounceRate": 0.30434782608695654,
+        "avgSessionDuration": 45.60597982608695,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション22件・affiliate_clickゼロ"
+        "セッション23件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 4,
@@ -85,16 +85,16 @@
       "slug": "kanso-shinikui-contact",
       "title": "kanso-shinikui-contact",
       "metrics": {
-        "sessions": 19,
-        "bounceRate": 0.47368421052631576,
-        "avgSessionDuration": 234.5452312105263,
+        "sessions": 20,
+        "bounceRate": 0.45,
+        "avgSessionDuration": 226.48067810000003,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション19件・affiliate_clickゼロ"
+        "セッション20件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 4,
@@ -153,9 +153,43 @@
       "slug": "contact-net-kounyu-guide",
       "title": "コンタクトレンズはネットで買える？処方箋なしでも大丈夫？完全ガイド",
       "metrics": {
+        "sessions": 13,
+        "bounceRate": 0.38461538461538464,
+        "avgSessionDuration": 42.98687523076923,
+        "affiliateClicks": 0
+      },
+      "flags": [
+        "no_affiliate_clicks"
+      ],
+      "flagLabels": [
+        "セッション13件・affiliate_clickゼロ"
+      ],
+      "analysis": {
+        "h2Count": 4,
+        "h3Count": 2,
+        "hasAffiliateLinks": false,
+        "ctaCount": 0,
+        "contentChars": 77797
+      },
+      "causes": [
+        "アフィリエイトリンク（楽天・A8）が記事に存在しない"
+      ],
+      "suggestions": [
+        "関連する楽天またはA8アフィリエイトリンクを記事内に追加する"
+      ],
+      "status": "未対応",
+      "business": "lens-navi",
+      "priority": "low",
+      "source": "auto-ga4"
+    },
+    {
+      "path": "/column/acuvue-zenkindai-hikaku",
+      "slug": "acuvue-zenkindai-hikaku",
+      "title": "acuvue-zenkindai-hikaku",
+      "metrics": {
         "sessions": 12,
-        "bounceRate": 0.4166666666666667,
-        "avgSessionDuration": 38.69030033333333,
+        "bounceRate": 0.3333333333333333,
+        "avgSessionDuration": 116.79213366666666,
         "affiliateClicks": 0
       },
       "flags": [
@@ -165,11 +199,11 @@
         "セッション12件・affiliate_clickゼロ"
       ],
       "analysis": {
-        "h2Count": 4,
-        "h3Count": 2,
+        "h2Count": 3,
+        "h3Count": 6,
         "hasAffiliateLinks": false,
         "ctaCount": 0,
-        "contentChars": 77797
+        "contentChars": 76173
       },
       "causes": [
         "アフィリエイトリンク（楽天・A8）が記事に存在しない"
@@ -210,40 +244,6 @@
       ],
       "suggestions": [
         "記事序盤のH2直後にもCTAボタンを1つ追加する"
-      ],
-      "status": "様子見",
-      "business": "lens-navi",
-      "priority": "low",
-      "source": "auto-ga4"
-    },
-    {
-      "path": "/column/vr-game-osusume-2026",
-      "slug": "vr-game-osusume-2026",
-      "title": "VRゲーム・アプリおすすめ2026【Meta Quest 3対応・ジャンル別ランキング】",
-      "metrics": {
-        "sessions": 11,
-        "bounceRate": 0.45454545454545453,
-        "avgSessionDuration": 79.32670236363636,
-        "affiliateClicks": 0
-      },
-      "flags": [
-        "no_affiliate_clicks"
-      ],
-      "flagLabels": [
-        "セッション11件・affiliate_clickゼロ"
-      ],
-      "analysis": {
-        "h2Count": 3,
-        "h3Count": 2,
-        "hasAffiliateLinks": true,
-        "ctaCount": 6,
-        "contentChars": 80831
-      },
-      "causes": [
-        "affiliate_clickイベントが未計測。GA4計測が最近実装されたためデータ蓄積中の可能性がある"
-      ],
-      "suggestions": [
-        "GA4リアルタイムレポートでリンクを1件クリックし、affiliate_clickイベントが記録されるか確認する"
       ],
       "status": "様子見",
       "business": "lens-navi",
@@ -293,35 +293,35 @@
       "source": "auto-ga4"
     },
     {
-      "path": "/column/acuvue-zenkindai-hikaku",
-      "slug": "acuvue-zenkindai-hikaku",
-      "title": "acuvue-zenkindai-hikaku",
+      "path": "/column/vr-game-osusume-2026",
+      "slug": "vr-game-osusume-2026",
+      "title": "VRゲーム・アプリおすすめ2026【Meta Quest 3対応・ジャンル別ランキング】",
       "metrics": {
-        "sessions": 9,
-        "bounceRate": 0.4444444444444444,
-        "avgSessionDuration": 119.82118633333334,
+        "sessions": 10,
+        "bounceRate": 0.3,
+        "avgSessionDuration": 89.3831287,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション9件・affiliate_clickゼロ"
+        "セッション10件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 3,
-        "h3Count": 6,
-        "hasAffiliateLinks": false,
-        "ctaCount": 0,
-        "contentChars": 76173
+        "h3Count": 2,
+        "hasAffiliateLinks": true,
+        "ctaCount": 6,
+        "contentChars": 80831
       },
       "causes": [
-        "アフィリエイトリンク（楽天・A8）が記事に存在しない"
+        "affiliate_clickイベントが未計測。GA4計測が最近実装されたためデータ蓄積中の可能性がある"
       ],
       "suggestions": [
-        "関連する楽天またはA8アフィリエイトリンクを記事内に追加する"
+        "GA4リアルタイムレポートでリンクを1件クリックし、affiliate_clickイベントが記録されるか確認する"
       ],
-      "status": "未対応",
+      "status": "様子見",
       "business": "lens-navi",
       "priority": "low",
       "source": "auto-ga4"
