@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T07:02:25.353Z",
+  "generatedAt": "2026-12-10T09:19:13.544Z",
   "dataDateRange": {
     "start": "28daysAgo",
     "end": "today"
@@ -13,9 +13,9 @@
       "slug": "1day-vs-2week-dotchiga-otoku",
       "title": "1day-vs-2week-dotchiga-otoku",
       "metrics": {
-        "sessions": 28,
-        "bounceRate": 0.9285714285714286,
-        "avgSessionDuration": 17.504692714285714,
+        "sessions": 33,
+        "bounceRate": 0.9393939393939394,
+        "avgSessionDuration": 14.852466545454545,
         "affiliateClicks": 0
       },
       "flags": [
@@ -23,8 +23,8 @@
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "直帰率93%（閾値90%）",
-        "セッション28件・affiliate_clickゼロ"
+        "直帰率94%（閾値90%）",
+        "セッション33件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 4,
@@ -47,20 +47,54 @@
       "source": "auto-ga4"
     },
     {
-      "path": "/column/multifocal-contact-rogansetsu",
-      "slug": "multifocal-contact-rogansetsu",
-      "title": "multifocal-contact-rogansetsu",
+      "path": "/column/kanso-shinikui-contact",
+      "slug": "kanso-shinikui-contact",
+      "title": "kanso-shinikui-contact",
       "metrics": {
-        "sessions": 23,
-        "bounceRate": 0.30434782608695654,
-        "avgSessionDuration": 45.60597982608695,
+        "sessions": 19,
+        "bounceRate": 0.47368421052631576,
+        "avgSessionDuration": 210.711635,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション23件・affiliate_clickゼロ"
+        "セッション19件・affiliate_clickゼロ"
+      ],
+      "analysis": {
+        "h2Count": 4,
+        "h3Count": 9,
+        "hasAffiliateLinks": false,
+        "ctaCount": 0,
+        "contentChars": 87390
+      },
+      "causes": [
+        "アフィリエイトリンク（楽天・A8）が記事に存在しない"
+      ],
+      "suggestions": [
+        "関連する楽天またはA8アフィリエイトリンクを記事内に追加する"
+      ],
+      "status": "未対応",
+      "business": "lens-navi",
+      "priority": "medium",
+      "source": "auto-ga4"
+    },
+    {
+      "path": "/column/multifocal-contact-rogansetsu",
+      "slug": "multifocal-contact-rogansetsu",
+      "title": "multifocal-contact-rogansetsu",
+      "metrics": {
+        "sessions": 19,
+        "bounceRate": 0.2631578947368421,
+        "avgSessionDuration": 40.806787842105265,
+        "affiliateClicks": 0
+      },
+      "flags": [
+        "no_affiliate_clicks"
+      ],
+      "flagLabels": [
+        "セッション19件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 4,
@@ -81,37 +115,45 @@
       "source": "auto-ga4"
     },
     {
-      "path": "/column/kanso-shinikui-contact",
-      "slug": "kanso-shinikui-contact",
-      "title": "kanso-shinikui-contact",
+      "path": "/column/contact-nenkan-cost",
+      "slug": "contact-nenkan-cost",
+      "title": "contact-nenkan-cost",
       "metrics": {
-        "sessions": 20,
-        "bounceRate": 0.45,
-        "avgSessionDuration": 226.48067810000003,
+        "sessions": 15,
+        "bounceRate": 0.9333333333333333,
+        "avgSessionDuration": 2.5840011333333335,
         "affiliateClicks": 0
       },
       "flags": [
+        "bounce_rate_over_90pct",
+        "avg_session_under_10s",
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション20件・affiliate_clickゼロ"
+        "直帰率93%（閾値90%）",
+        "平均滞在2.6秒（閾値10秒）",
+        "セッション15件・affiliate_clickゼロ"
       ],
       "analysis": {
-        "h2Count": 4,
-        "h3Count": 9,
+        "h2Count": 3,
+        "h3Count": 5,
         "hasAffiliateLinks": false,
         "ctaCount": 0,
-        "contentChars": 87390
+        "contentChars": 74541
       },
       "causes": [
+        "ページが正常にレンダリングされていない可能性（JSXエラー・白画面等）",
+        "検索意図とコンテンツのミスマッチ（期待した情報が冒頭にない）",
         "アフィリエイトリンク（楽天・A8）が記事に存在しない"
       ],
       "suggestions": [
+        "本番URLを実際に開いて表示確認をする。エラーがあればビルドログを確認する",
+        "冒頭3〜4行で結論・要点を先出しし、読者の疑問に即答する構成にする",
         "関連する楽天またはA8アフィリエイトリンクを記事内に追加する"
       ],
       "status": "未対応",
       "business": "lens-navi",
-      "priority": "medium",
+      "priority": "high",
       "source": "auto-ga4"
     },
     {
@@ -153,16 +195,16 @@
       "slug": "contact-net-kounyu-guide",
       "title": "コンタクトレンズはネットで買える？処方箋なしでも大丈夫？完全ガイド",
       "metrics": {
-        "sessions": 13,
-        "bounceRate": 0.38461538461538464,
-        "avgSessionDuration": 42.98687523076923,
+        "sessions": 14,
+        "bounceRate": 0.35714285714285715,
+        "avgSessionDuration": 41.965954857142854,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション13件・affiliate_clickゼロ"
+        "セッション14件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 4,
@@ -187,16 +229,16 @@
       "slug": "acuvue-zenkindai-hikaku",
       "title": "acuvue-zenkindai-hikaku",
       "metrics": {
-        "sessions": 12,
-        "bounceRate": 0.3333333333333333,
-        "avgSessionDuration": 116.79213366666666,
+        "sessions": 13,
+        "bounceRate": 0.3076923076923077,
+        "avgSessionDuration": 148.23223676923078,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション12件・affiliate_clickゼロ"
+        "セッション13件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 3,
@@ -221,16 +263,16 @@
       "slug": "dailies-total1-vs-oasys",
       "title": "dailies-total1-vs-oasys",
       "metrics": {
-        "sessions": 12,
-        "bounceRate": 0.4166666666666667,
-        "avgSessionDuration": 34.627692583333335,
+        "sessions": 11,
+        "bounceRate": 0.2727272727272727,
+        "avgSessionDuration": 43.40467663636363,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション12件・affiliate_clickゼロ"
+        "セッション11件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 4,
@@ -251,62 +293,20 @@
       "source": "auto-ga4"
     },
     {
-      "path": "/column/contact-nenkan-cost",
-      "slug": "contact-nenkan-cost",
-      "title": "contact-nenkan-cost",
-      "metrics": {
-        "sessions": 10,
-        "bounceRate": 0.9,
-        "avgSessionDuration": 2.5362616000000004,
-        "affiliateClicks": 0
-      },
-      "flags": [
-        "bounce_rate_over_90pct",
-        "avg_session_under_10s",
-        "no_affiliate_clicks"
-      ],
-      "flagLabels": [
-        "直帰率90%（閾値90%）",
-        "平均滞在2.5秒（閾値10秒）",
-        "セッション10件・affiliate_clickゼロ"
-      ],
-      "analysis": {
-        "h2Count": 3,
-        "h3Count": 5,
-        "hasAffiliateLinks": false,
-        "ctaCount": 0,
-        "contentChars": 74541
-      },
-      "causes": [
-        "ページが正常にレンダリングされていない可能性（JSXエラー・白画面等）",
-        "検索意図とコンテンツのミスマッチ（期待した情報が冒頭にない）",
-        "アフィリエイトリンク（楽天・A8）が記事に存在しない"
-      ],
-      "suggestions": [
-        "本番URLを実際に開いて表示確認をする。エラーがあればビルドログを確認する",
-        "冒頭3〜4行で結論・要点を先出しし、読者の疑問に即答する構成にする",
-        "関連する楽天またはA8アフィリエイトリンクを記事内に追加する"
-      ],
-      "status": "未対応",
-      "business": "lens-navi",
-      "priority": "high",
-      "source": "auto-ga4"
-    },
-    {
       "path": "/column/vr-game-osusume-2026",
       "slug": "vr-game-osusume-2026",
       "title": "VRゲーム・アプリおすすめ2026【Meta Quest 3対応・ジャンル別ランキング】",
       "metrics": {
-        "sessions": 10,
-        "bounceRate": 0.3,
-        "avgSessionDuration": 89.3831287,
+        "sessions": 8,
+        "bounceRate": 0.125,
+        "avgSessionDuration": 111.728910875,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション10件・affiliate_clickゼロ"
+        "セッション8件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 3,
@@ -331,16 +331,16 @@
       "slug": "contact-tsuuhan-shohosen-nashi-kanzen-guide",
       "title": "contact-tsuuhan-shohosen-nashi-kanzen-guide",
       "metrics": {
-        "sessions": 8,
-        "bounceRate": 0.5,
-        "avgSessionDuration": 192.174887375,
+        "sessions": 7,
+        "bounceRate": 0.5714285714285714,
+        "avgSessionDuration": 208.7192342857143,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション8件・affiliate_clickゼロ"
+        "セッション7件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 4,
@@ -361,13 +361,13 @@
       "source": "auto-ga4"
     },
     {
-      "path": "/column/contact-dosu-shohosen-mikata-kanzen-2026",
-      "slug": "contact-dosu-shohosen-mikata-kanzen-2026",
-      "title": "contact-dosu-shohosen-mikata-kanzen-2026",
+      "path": "/column/enkintsuyo-contact-guide",
+      "slug": "enkintsuyo-contact-guide",
+      "title": "遠近両用コンタクトレンズとは？老眼が始まった人向け完全ガイド2026",
       "metrics": {
         "sessions": 7,
-        "bounceRate": 0.7142857142857143,
-        "avgSessionDuration": 124.18987485714285,
+        "bounceRate": 0,
+        "avgSessionDuration": 271.9998217142857,
         "affiliateClicks": 0
       },
       "flags": [
@@ -377,17 +377,17 @@
         "セッション7件・affiliate_clickゼロ"
       ],
       "analysis": {
-        "h2Count": 5,
-        "h3Count": 8,
+        "h2Count": 4,
+        "h3Count": 2,
         "hasAffiliateLinks": true,
-        "ctaCount": 3,
-        "contentChars": 76868
+        "ctaCount": 1,
+        "contentChars": 73461
       },
       "causes": [
-        "affiliate_clickイベントが未計測。GA4計測が最近実装されたためデータ蓄積中の可能性がある"
+        "CTAが1箇所（末尾）のみで、早期離脱ユーザーに訴求できていない"
       ],
       "suggestions": [
-        "GA4リアルタイムレポートでリンクを1件クリックし、affiliate_clickイベントが記録されるか確認する"
+        "記事序盤のH2直後にもCTAボタンを1つ追加する"
       ],
       "status": "様子見",
       "business": "lens-navi",
