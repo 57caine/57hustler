@@ -1,10 +1,13 @@
 import {readFile,mkdir,writeFile,copyFile,readdir} from "node:fs/promises";
+import {readData} from "./data-store.mjs";
 import {fileURLToPath} from "node:url";
 import path from "node:path";
 const root=fileURLToPath(new URL("../",import.meta.url));
 const dist=path.join(root,"dist"),out=path.join(root,"pages-build");
-const raw=await readFile(path.join(dist,"data","fanza.json"),"utf8");
-if(!Array.isArray(JSON.parse(raw).works))throw new Error("Invalid source data");
+// 2026-12-12: 作品データは暗号化版（fanza.json.enc）から復号して埋め込む（DMM_API_ID が必要）
+const data=await readData();
+if(!Array.isArray(data?.works))throw new Error("Invalid source data");
+const raw=JSON.stringify(data);
 const template=await readFile(path.join(root,"scripts","pages-worker.mjs"),"utf8");
 const marker='"__JD_DATA_PLACEHOLDER__"';
 if(template.split(marker).length!==2)throw new Error("Worker template mismatch");

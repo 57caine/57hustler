@@ -1,0 +1,3 @@
+# 2026-12-12: 作品データの平文は公開リポジトリに置かない（暗号化版 fanza.json.enc のみコミット）
+dist/data/fanza.json
+pages-build/

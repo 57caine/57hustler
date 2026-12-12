@@ -9,13 +9,13 @@
 //   - 動画ファイルは保存しない。サンプルはFANZAが提供するプレイヤーURLだけを保存する
 //   - 価格・セールは取得した値をそのまま使う（推定・加工はしない）
 //   - 取得に失敗したら既存ファイルを残して終了コード1（壊れたデータで上書きしない）
-import { writeFile, readFile, mkdir } from 'node:fs/promises';
-import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { readFile } from 'node:fs/promises';
+import { ENC_PATH, writeData } from './data-store.mjs';
 
 const API_ID = process.env.DMM_API_ID;
 const AFFILIATE_ID = process.env.DMM_AFFILIATE_ID || 'nsplot-990';
-const OUT = resolve(dirname(fileURLToPath(import.meta.url)), '../dist/data/fanza.json');
+// 2026-12-12: 保存先は暗号化版 dist/data/fanza.json.enc（data-store.mjs）。平文はリポジトリに置かない
+const OUT = ENC_PATH;
 const ENDPOINT = 'https://api.dmm.com/affiliate/v3/ItemList';
 
 // カテゴリはNTRを先頭に、人妻・熟女がメイン（2026-11-20 オーナー指示）
@@ -149,16 +149,14 @@ try {
   }
   for (const w of works) if (monthlyMap.has(w.id)) w.monthly = monthlyMap.get(w.id);
   console.log('見放題で取得した作品数:', JSON.stringify(monthlyCount), '単品作品のうち見放題にも含まれる:', works.filter((w) => w.monthly).length);
-  await mkdir(dirname(OUT), { recursive: true });
   const out = { fetchedAt: new Date().toISOString(), source: 'DMM Affiliate API v3 ItemList (FANZA videoa)', totals, counts, works };
-  await writeFile(OUT, JSON.stringify(out) + '\n');
+  await writeData(out);
   console.log('FANZA上の総件数（キーワード一致）:', JSON.stringify(totals));
   const withMovie = works.filter((w) => w.sampleMovie).length;
   const withSale = works.filter((w) => w.campaign).length;
   const catCount = Object.fromEntries(CAT_ORDER.map((c) => [c, works.filter((w) => w.cats.includes(c)).length]));
   console.log('カテゴリ別（重複あり）:', JSON.stringify(catCount));
   console.log(`保存: ${works.length}作品（取得件数 ${JSON.stringify(counts)}）サンプル動画あり ${withMovie}・セール中 ${withSale}`);
-  console.log('例:', works.slice(0, 3).map((w) => `${w.id} ${w.title.slice(0, 30)} ${w.price ?? ''}`).join(' | '));
 } catch (e) {
   let kept = false;
   try { await readFile(OUT); kept = true; } catch {}
