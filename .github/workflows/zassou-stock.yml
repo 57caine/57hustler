@@ -1,34 +1,55 @@
-name: 雑草おじさん DMMストック自動生成
+name: 雑草おじさん 自動運用（対象外削除・X投稿・シート同期）
 
-# 2026-09-22: 自動化ワークフロー全停止指示によりスケジュール実行を無効化。
-# 再開する場合は下記 schedule ブロックのコメントアウトを解除すること。
-# schedule:
-#   # 1日3回: 9:00 / 15:00 / 21:00 JST (= 0:00 / 6:00 / 12:00 UTC)
-#   - cron: '0 0,6,12 * * *'
+# 2026-12-12: DMM正式回答（2026-12-08）を反映して再構成。
+# - ストック(JSON/CSV)は公開リポジトリにコミットしない。保管先は非公開スプレッドシート（StockDataタブ）
+# - 1回の実行で: 投稿済みチェックの逆方向同期 → DMM対象外の削除（投稿済みならX投稿も削除）→ X投稿1件 → シート保存
+# - 1日3回実行 = 1日3投稿から開始。X投稿は雑草おじさん専用の ZASSOU_X_* が登録されるまで自動でスキップされる
+# - ストック新規生成は Claude API（従量課金）を使うため、手動実行（generate=true）のときだけ
+# - 公開リポジトリのActionsログは誰でも読めるため、スクリプトは作品名・本文をログに出さない
+# ファイル名は互換のため zassou-stock.yml のまま。
 on:
+  schedule:
+    # 1日3回: 9:13 / 15:13 / 21:13 JST (= 0:13 / 6:13 / 12:13 UTC)
+    - cron: '13 0,6,12 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
-        description: 'DRY RUN（ファイル書き込みなし）'
+        description: '読み取りのみ（シート書き込み・X投稿・X削除なし。対象外件数の確認用）'
         required: false
         default: 'false'
-      repair_parents:
-        description: '親投稿を全件新プロンプトで再生成する'
+      skip_post:
+        description: 'X投稿をしない（削除と同期だけ行う）'
+        required: false
+        default: 'false'
+      generate:
+        description: 'ストックを新規生成する（Claude API従量課金が発生）'
         required: false
         default: 'false'
 
+concurrency:
+  group: zassou-ops
+  cancel-in-progress: false
+
 jobs:
-  generate-stock:
+  run:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
+    env:
+      GA4_SERVICE_ACCOUNT_KEY: ${{ secrets.GA4_SERVICE_ACCOUNT_KEY }}
+      ZASSOU_SHEET_ID: ${{ secrets.ZASSOU_SHEET_ID }}
+      DMM_API_ID: ${{ secrets.DMM_API_ID }}
+      DMM_AFFILIATE_ID: ${{ secrets.DMM_AFFILIATE_ID }}
+      ZASSOU_X_API_KEY: ${{ secrets.ZASSOU_X_API_KEY }}
+      ZASSOU_X_API_SECRET: ${{ secrets.ZASSOU_X_API_SECRET }}
+      ZASSOU_X_ACCESS_TOKEN: ${{ secrets.ZASSOU_X_ACCESS_TOKEN }}
+      ZASSOU_X_ACCESS_TOKEN_SECRET: ${{ secrets.ZASSOU_X_ACCESS_TOKEN_SECRET }}
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          fetch-depth: 0
+          fetch-depth: 0   # 初回移行用に、公開リポジトリから外す前のストックJSONを履歴から読むため
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -39,36 +60,41 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Generate DMM stock
+      - name: Prepare one-time migration source
+        # StockDataタブがまだ無いときだけスクリプトが使う。中身はログに出さない
+        run: |
+          echo "ZASSOU_DATA_DIR=$RUNNER_TEMP/zassou-data" >> "$GITHUB_ENV"
+          REV=$(git rev-list -n1 HEAD -- data/zassou-stock.json)
+          OUT="$RUNNER_TEMP/zassou-bootstrap.json"
+          if [ -n "$REV" ]; then
+            if git cat-file -e "$REV:data/zassou-stock.json" 2>/dev/null; then
+              git show "$REV:data/zassou-stock.json" > "$OUT"
+            else
+              git show "$REV^:data/zassou-stock.json" > "$OUT"
+            fi
+            echo "migration source prepared"
+          fi
+
+      - name: Run cycle (dry run)
+        if: ${{ github.event.inputs.dry_run == 'true' }}
+        run: npx tsx scripts/zassou-cycle.ts --dry-run --bootstrap-file="$RUNNER_TEMP/zassou-bootstrap.json"
+
+      - name: Generate new stock (manual only, Claude API)
+        if: ${{ github.event.inputs.dry_run != 'true' && github.event.inputs.generate == 'true' }}
         env:
-          DMM_API_ID:        ${{ secrets.DMM_API_ID }}
-          DMM_AFFILIATE_ID:  ${{ secrets.DMM_AFFILIATE_ID }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
-          ARGS=""
-          [ "${{ github.event.inputs.dry_run }}" = "true" ]      && ARGS="$ARGS --dry-run"
-          [ "${{ github.event.inputs.repair_parents }}" = "true" ] && ARGS="$ARGS --repair-parents"
-          npx ts-node scripts/zassou-stock-generator.ts $ARGS
+          npx tsx scripts/zassou-cycle.ts --pull-only --bootstrap-file="$RUNNER_TEMP/zassou-bootstrap.json"
+          npx tsx scripts/zassou-stock-generator.ts
+          echo "ZASSOU_FROM_LOCAL=--from-local" >> "$GITHUB_ENV"
 
-      - name: Commit and push
+      - name: Run cycle
+        if: ${{ github.event.inputs.dry_run != 'true' }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add \
-            data/zassou-stock.json \
-            data/zassou-stock.csv
-          if git diff --cached --quiet; then
-            echo "No new items to commit"
-            exit 0
-          fi
-          ITEM_COUNT=$(node -e "const d=require('./data/zassou-stock.json'); console.log(d.totalCount)")
-          git commit -m "auto: 雑草ストック更新 $(date +%Y-%m-%d) 合計${ITEM_COUNT}件"
-          git pull --rebase origin main
-          git push
+          ARGS="$ZASSOU_FROM_LOCAL --bootstrap-file=$RUNNER_TEMP/zassou-bootstrap.json"
+          [ "${{ github.event.inputs.skip_post }}" = "true" ] && ARGS="$ARGS --skip-post"
+          npx tsx scripts/zassou-cycle.ts $ARGS
 
-      - name: Sync to Google Sheets
-        if: ${{ always() && github.event.inputs.dry_run != 'true' }}
-        env:
-          GA4_SERVICE_ACCOUNT_KEY: ${{ secrets.GA4_SERVICE_ACCOUNT_KEY }}
-          ZASSOU_SHEET_ID:         ${{ secrets.ZASSOU_SHEET_ID }}
-        run: npx ts-node scripts/sync-zassou-to-sheets.ts
+      - name: Remove local stock files
+        if: ${{ always() }}
+        run: rm -rf "$RUNNER_TEMP/zassou-data" "$RUNNER_TEMP/zassou-bootstrap.json"

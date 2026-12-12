@@ -4,15 +4,19 @@
  * DMMアフィリエイトAPIから売れ筋商品を取得し、
  * 昭和スポーツ新聞風の2段投稿（親投稿＋リプライ）テキストを生成してストックする。
  *
- * 実行: npx ts-node scripts/zassou-stock-generator.ts [--dry-run]
- * 環境変数: DMM_API_ID, DMM_AFFILIATE_ID(=nsplot-003), ANTHROPIC_API_KEY
+ * 実行: npx tsx scripts/zassou-stock-generator.ts [--dry-run]
+ * 環境変数: DMM_API_ID, DMM_AFFILIATE_ID(=nsplot-003), ANTHROPIC_API_KEY, ZASSOU_DATA_DIR
+ *
+ * 2026-12-12: ストックは公開リポジトリに置かない方針に変更（DMM正式回答 2026-12-08）。
+ * 読み書きするJSON/CSVは ZASSOU_DATA_DIR（既定 data/zassou-private/、.gitignore済み）。
+ * 通常は zassou-cycle.ts --pull-only の後に実行し、--from-local でスプレッドシートへ保存する。
+ * 公開リポジトリのActionsログは誰でも読めるため、作品名・生成文はログに出さない。
+ * Claude API（従量課金）を使うため、定期実行はせず手動実行のみ。
  */
 
 import Anthropic from '@anthropic-ai/sdk';
 import fs from 'fs';
-import path from 'path';
-
-const ROOT = process.cwd();
+import { CSV_HEADER, CSV_PATH, STOCK_PATH, toCsvRow, writeLocalStock } from './lib/zassou-types';
 
 // ─── 環境変数 ────────────────────────────────────────────────
 const DMM_API_ID       = process.env.DMM_API_ID!;
@@ -91,16 +95,6 @@ interface StockFile {
   items: StockItem[];
   note: string;
 }
-
-interface PostedFile {
-  postedIds: string[];
-  note: string;
-}
-
-// ─── ファイルパス ─────────────────────────────────────────────
-const STOCK_PATH  = path.join(ROOT, 'data/zassou-stock.json');
-const POSTED_PATH = path.join(ROOT, 'data/zassou-posted.json');
-const CSV_PATH    = path.join(ROOT, 'data/zassou-stock.csv');
 
 // ─── DMM API 呼び出し ─────────────────────────────────────────
 async function fetchDMMItems(genre: typeof GENRES[number], hits: number): Promise<DMMItem[]> {
@@ -290,12 +284,11 @@ async function repairParentPosts(client: Anthropic, items: StockItem[]): Promise
   console.log(`\n▼ 全${items.length}件の親投稿を新プロンプトで再生成中...`);
   for (let i = 0; i < items.length; i++) {
     const item = items[i];
-    console.log(`  [${i + 1}/${items.length}] ${item.zId} ${item.actressName}`);
+    console.log(`  [${i + 1}/${items.length}] ${item.zId}`);
     try {
       item.parentPost = await generateParentPost(
         client, item.title, item.actressName, item.genre, item.sampleUrl
       );
-      console.log(`    → ${item.parentPost.split('\n')[0]}`);
     } catch (e) {
       console.error(`  エラー (${item.zId}):`, e);
       item.parentPost = fallbackParentPost(item.actressName, item.genre, item.sampleUrl);
@@ -313,7 +306,7 @@ async function repairRefusedItems(client: Anthropic, items: StockItem[]): Promis
     const needsComment = isRefusal(item.comment);
     if (!needsParent && !needsReply && !needsComment) continue;
 
-    console.log(`  修復中: ${item.zId} (${item.actressName}) parent=${needsParent} reply=${needsReply}`);
+    console.log(`  修復中: ${item.zId} parent=${needsParent} reply=${needsReply}`);
     try {
       const [newParent, newReply, newComment] = await Promise.all([
         needsParent
@@ -348,24 +341,6 @@ function nextZId(existingItems: StockItem[]): string {
     return isNaN(n) ? max : Math.max(max, n);
   }, 0);
   return `Z${String(maxNum + 1).padStart(3, '0')}`;
-}
-
-// ─── CSV行生成 ────────────────────────────────────────────────
-function toCsvRow(item: StockItem): string {
-  const escape = (s: string) => `"${s.replace(/"/g, '""')}"`;
-  return [
-    escape(item.zId),
-    escape(item.genre),
-    escape(item.title),
-    escape(item.actressName),
-    escape(item.comment),
-    escape(item.imageUrl),
-    escape(item.sampleUrl),
-    escape(item.affiliateUrl),
-    escape(item.parentPost),
-    escape(item.replyPost),
-    item.posted ? '済' : '',
-  ].join(',');
 }
 
 // ─── 月額サブスクCTA生成 ──────────────────────────────────────
@@ -410,25 +385,15 @@ async function main() {
     stock.updatedAt = new Date().toISOString();
     if (!dryRun) {
       fs.writeFileSync(STOCK_PATH, JSON.stringify(stock, null, 2));
-      const csvHeader = 'ID,ジャンル,作品名,出演者,内部メモ,画像URL,サンプル動画URL,アフィリリンク,親投稿本文,リプライ本文,投稿済み';
-      const csvRows = stock.items.map(toCsvRow);
-      fs.writeFileSync(CSV_PATH, [csvHeader, ...csvRows].join('\n'), 'utf-8');
+      fs.writeFileSync(CSV_PATH, [CSV_HEADER, ...stock.items.map(toCsvRow)].join('\n'), 'utf-8');
       console.log(`\n✓ ${STOCK_PATH} を更新`);
     } else {
       console.log('\n--- DRY RUN: ファイル書き込みスキップ ---');
-      stock.items.slice(0, 3).forEach(i => console.log(`${i.zId}: ${i.parentPost.split('\n')[0]}`));
     }
     return;
   }
 
-  const posted: PostedFile = fs.existsSync(POSTED_PATH)
-    ? JSON.parse(fs.readFileSync(POSTED_PATH, 'utf-8'))
-    : { postedIds: [], note: '' };
-
-  const existingIds = new Set([
-    ...stock.items.map(i => i.id),
-    ...posted.postedIds,
-  ]);
+  const existingIds = new Set(stock.items.map(i => i.id));
 
   // 既存ストックの拒否テキスト修復
   console.log('\n▼ 既存ストックの拒否レスポンス修復チェック...');
@@ -467,7 +432,6 @@ async function main() {
       const sampleUrl   = pickSampleUrl(item);
       const actressName = pickActressName(item);
 
-      console.log(`  生成中: ${item.title.slice(0, 30)}...`);
 
       let comment    = '';
       let parentPost = '';
@@ -507,9 +471,7 @@ async function main() {
       newItems.push(stockItem);
       existingIds.add(item.content_id);
 
-      console.log(`  ✓ [${genre}] ${comment}`);
-      console.log(`    親: ${parentPost.slice(0, 40)}...`);
-      console.log(`    返: ${replyPost.slice(0, 40)}...`);
+      console.log(`  ✓ [${genre}] ${stockItem.zId} を追加`);
 
       await new Promise(r => setTimeout(r, 300));
     }
@@ -536,29 +498,16 @@ async function main() {
 
   if (dryRun) {
     console.log('--- DRY RUN: ファイル書き込みスキップ ---');
-    // CTA投稿サンプル表示
-    const ctaSample = newItems.find(i => i.genre === 'サブスク');
-    if (ctaSample) {
-      console.log('\n[サブスクCTAサンプル]');
-      console.log(`  親: ${ctaSample.parentPost}`);
-      console.log(`  返: ${ctaSample.replyPost}`);
-    }
-    console.log(JSON.stringify(newItems.slice(0, 3), null, 2));
     return;
   }
 
   stock.items.unshift(...newItems);
   stock.totalCount = stock.items.length;
   stock.updatedAt  = new Date().toISOString();
-  stock.note       = 'zassou-stock-generator.tsにより1日3回(9:00/15:00/21:00 JST)自動更新';
+  stock.note       = 'zassou-stock-generator.tsで手動生成（保管先は非公開スプレッドシート）';
 
-  fs.writeFileSync(STOCK_PATH, JSON.stringify(stock, null, 2));
-  console.log(`✓ ${STOCK_PATH} を更新（合計 ${stock.totalCount}件）`);
-
-  const csvHeader = 'ID,ジャンル,作品名,出演者,内部メモ,画像URL,サンプル動画URL,アフィリリンク,親投稿本文,リプライ本文,投稿済み';
-  const csvRows   = stock.items.map(toCsvRow);
-  fs.writeFileSync(CSV_PATH, [csvHeader, ...csvRows].join('\n'), 'utf-8');
-  console.log(`✓ ${CSV_PATH} を更新`);
+  writeLocalStock(stock);
+  console.log(`✓ ${STOCK_PATH} / ${CSV_PATH} を更新（合計 ${stock.totalCount}件）`);
 }
 
 main().catch(e => { console.error(e); process.exit(1); });

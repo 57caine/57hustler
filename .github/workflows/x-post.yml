@@ -1,10 +1,11 @@
 name: X 自動投稿
 
+# 2026-12-12: スケジュール停止。理由:
+# - queue.json がサンプル（example.com・YOUR_AFFILIATE_ID）のままで、2026-12-07〜11 も毎日失敗していた
+# - DMMのサンプル動画をダウンロードしてXへ再アップロードする作りで、DMM公式規約の範囲を超える可能性が高い
+# - 他事業と共用の X_API_KEY を使っており、雑草おじさんの自動投稿は zassou-stock.yml（専用鍵 ZASSOU_X_*）に移行した
 on:
-  schedule:
-    # 毎日 12:00 JST (03:00 UTC) に投稿
-    - cron: '0 3 * * *'
-  workflow_dispatch: # 手動実行も可能
+  workflow_dispatch: # 手動実行のみ
 
 jobs:
   post:
