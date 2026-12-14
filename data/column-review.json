@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T09:01:33.074Z",
+  "generatedAt": "2026-12-14T09:26:46.105Z",
   "dataDateRange": {
     "start": "28daysAgo",
     "end": "today"
@@ -51,16 +51,16 @@
       "slug": "multifocal-contact-rogansetsu",
       "title": "multifocal-contact-rogansetsu",
       "metrics": {
-        "sessions": 23,
-        "bounceRate": 0.21739130434782608,
-        "avgSessionDuration": 33.89039486956521,
+        "sessions": 24,
+        "bounceRate": 0.20833333333333334,
+        "avgSessionDuration": 33.21301625,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション23件・affiliate_clickゼロ"
+        "セッション24件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 4,
@@ -196,8 +196,8 @@
       "title": "スマイル手術（SMILE）完全ガイド2026【レーシックとの違い・費用・体験談】",
       "metrics": {
         "sessions": 13,
-        "bounceRate": 0.38461538461538464,
-        "avgSessionDuration": 247.13642015384616,
+        "bounceRate": 0.46153846153846156,
+        "avgSessionDuration": 238.05975092307696,
         "affiliateClicks": 0
       },
       "flags": [
@@ -264,8 +264,8 @@
       "title": "dailies-total1-vs-oasys",
       "metrics": {
         "sessions": 12,
-        "bounceRate": 0.3333333333333333,
-        "avgSessionDuration": 39.787620249999996,
+        "bounceRate": 0.25,
+        "avgSessionDuration": 112.88550091666667,
         "affiliateClicks": 0
       },
       "flags": [
