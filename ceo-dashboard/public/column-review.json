@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T09:26:46.105Z",
+  "generatedAt": "2026-12-15T15:21:36.580Z",
   "dataDateRange": {
     "start": "28daysAgo",
     "end": "today"
@@ -51,16 +51,16 @@
       "slug": "multifocal-contact-rogansetsu",
       "title": "multifocal-contact-rogansetsu",
       "metrics": {
-        "sessions": 24,
-        "bounceRate": 0.20833333333333334,
-        "avgSessionDuration": 33.21301625,
+        "sessions": 22,
+        "bounceRate": 0.22727272727272727,
+        "avgSessionDuration": 27.280470318181816,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション24件・affiliate_clickゼロ"
+        "セッション22件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 4,
@@ -119,9 +119,9 @@
       "slug": "contact-nenkan-cost",
       "title": "contact-nenkan-cost",
       "metrics": {
-        "sessions": 15,
-        "bounceRate": 0.9333333333333333,
-        "avgSessionDuration": 2.5840011333333335,
+        "sessions": 14,
+        "bounceRate": 1,
+        "avgSessionDuration": 1.5429130714285715,
         "affiliateClicks": 0
       },
       "flags": [
@@ -130,9 +130,9 @@
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "直帰率93%（閾値90%）",
-        "平均滞在2.6秒（閾値10秒）",
-        "セッション15件・affiliate_clickゼロ"
+        "直帰率100%（閾値90%）",
+        "平均滞在1.5秒（閾値10秒）",
+        "セッション14件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 3,
@@ -186,6 +186,40 @@
         "関連する楽天またはA8アフィリエイトリンクを記事内に追加する"
       ],
       "status": "未対応",
+      "business": "lens-navi",
+      "priority": "low",
+      "source": "auto-ga4"
+    },
+    {
+      "path": "/column/dailies-total1-vs-oasys",
+      "slug": "dailies-total1-vs-oasys",
+      "title": "dailies-total1-vs-oasys",
+      "metrics": {
+        "sessions": 13,
+        "bounceRate": 0.23076923076923078,
+        "avgSessionDuration": 118.50531653846154,
+        "affiliateClicks": 0
+      },
+      "flags": [
+        "no_affiliate_clicks"
+      ],
+      "flagLabels": [
+        "セッション13件・affiliate_clickゼロ"
+      ],
+      "analysis": {
+        "h2Count": 4,
+        "h3Count": 2,
+        "hasAffiliateLinks": true,
+        "ctaCount": 1,
+        "contentChars": 81397
+      },
+      "causes": [
+        "CTAが1箇所（末尾）のみで、早期離脱ユーザーに訴求できていない"
+      ],
+      "suggestions": [
+        "記事序盤のH2直後にもCTAボタンを1つ追加する"
+      ],
+      "status": "様子見",
       "business": "lens-navi",
       "priority": "low",
       "source": "auto-ga4"
@@ -259,81 +293,13 @@
       "source": "auto-ga4"
     },
     {
-      "path": "/column/dailies-total1-vs-oasys",
-      "slug": "dailies-total1-vs-oasys",
-      "title": "dailies-total1-vs-oasys",
-      "metrics": {
-        "sessions": 12,
-        "bounceRate": 0.25,
-        "avgSessionDuration": 112.88550091666667,
-        "affiliateClicks": 0
-      },
-      "flags": [
-        "no_affiliate_clicks"
-      ],
-      "flagLabels": [
-        "セッション12件・affiliate_clickゼロ"
-      ],
-      "analysis": {
-        "h2Count": 4,
-        "h3Count": 2,
-        "hasAffiliateLinks": true,
-        "ctaCount": 1,
-        "contentChars": 81397
-      },
-      "causes": [
-        "CTAが1箇所（末尾）のみで、早期離脱ユーザーに訴求できていない"
-      ],
-      "suggestions": [
-        "記事序盤のH2直後にもCTAボタンを1つ追加する"
-      ],
-      "status": "様子見",
-      "business": "lens-navi",
-      "priority": "low",
-      "source": "auto-ga4"
-    },
-    {
       "path": "/column/vr-game-osusume-2026",
       "slug": "vr-game-osusume-2026",
       "title": "VRゲーム・アプリおすすめ2026【Meta Quest 3対応・ジャンル別ランキング】",
       "metrics": {
-        "sessions": 9,
-        "bounceRate": 0.2222222222222222,
-        "avgSessionDuration": 97.75676688888889,
-        "affiliateClicks": 0
-      },
-      "flags": [
-        "no_affiliate_clicks"
-      ],
-      "flagLabels": [
-        "セッション9件・affiliate_clickゼロ"
-      ],
-      "analysis": {
-        "h2Count": 3,
-        "h3Count": 2,
-        "hasAffiliateLinks": true,
-        "ctaCount": 6,
-        "contentChars": 80831
-      },
-      "causes": [
-        "affiliate_clickイベントが未計測。GA4計測が最近実装されたためデータ蓄積中の可能性がある"
-      ],
-      "suggestions": [
-        "GA4リアルタイムレポートでリンクを1件クリックし、affiliate_clickイベントが記録されるか確認する"
-      ],
-      "status": "様子見",
-      "business": "lens-navi",
-      "priority": "low",
-      "source": "auto-ga4"
-    },
-    {
-      "path": "/column/vr-shiryoku-warui",
-      "slug": "vr-shiryoku-warui",
-      "title": "視力が悪い人のVRゴーグル対策【コンタクト・度付きインサート・メガネスペーサー完全ガイド】",
-      "metrics": {
         "sessions": 8,
-        "bounceRate": 0.375,
-        "avgSessionDuration": 22.516016,
+        "bounceRate": 0.25,
+        "avgSessionDuration": 109.97636275,
         "affiliateClicks": 0
       },
       "flags": [
@@ -343,11 +309,11 @@
         "セッション8件・affiliate_clickゼロ"
       ],
       "analysis": {
-        "h2Count": 4,
+        "h2Count": 3,
         "h3Count": 2,
         "hasAffiliateLinks": true,
-        "ctaCount": 4,
-        "contentChars": 66599
+        "ctaCount": 6,
+        "contentChars": 80831
       },
       "causes": [
         "affiliate_clickイベントが未計測。GA4計測が最近実装されたためデータ蓄積中の可能性がある"
