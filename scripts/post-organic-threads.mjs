@@ -9,7 +9,7 @@ const CONFIG={
   lens:{handle:'lens_navi_jp',token:'LENS_THREADS_ACCESS_TOKEN',userId:'LENS_THREADS_USER_ID'},
   mitama:{handle:'mitama.wisdom',token:'MITAMA_THREADS_ACCESS_TOKEN',userId:'MITAMA_THREADS_USER_ID'}
 };
-if(!Object.hasOwn(CONFIG,brand)||!Number.isInteger(day)||day<1||day>(brand==='mitama'?38:brand==='rakutabi'?39:17)) throw new Error('Invalid brand/day');
+if(!Object.hasOwn(CONFIG,brand)||!Number.isInteger(day)||day<1||day>(brand==='mitama'?59:brand==='rakutabi'?39:45)) throw new Error('Invalid brand/day');
 const cfg=CONFIG[brand];
 if (brand === 'rakutabi') {
   // Dedicated hotel-image + reply publisher. Never fall back to TEXT-only format.
@@ -34,6 +34,7 @@ if(brand==='mitama'&&args.includes('--audit')) {
 }
 if(!post||typeof post.text!=='string'||!post.text.trim()||post.text.length>500) throw new Error('Invalid post');
 if(brand==='mitama'&&day>=10&&!auditMitamaPost(post).valid) throw new Error('MITAMA editorial audit failed: Japanese cultural anchor and reader question required');
+if(brand==='mitama'&&day>45&&publish&&!post.status?.startsWith('reviewed_scheduled_'))throw Error('MITAMA review required');
 const message=buildOrganicMessage(post,brand);
 console.log(JSON.stringify({mode:publish?'publish':'dry-run',brand,expectedHandle:cfg.handle,day,message}));
 if(!publish) process.exit(0);
@@ -54,12 +55,14 @@ const id=String(me.id);
 let after,complete=false;
 const seen=new Set();
 for(let page=0;page<10;page++){
- const q=new URLSearchParams({fields:'id,text',limit:'100',access_token:token});
+ const q=new URLSearchParams({fields:'id,text,permalink',limit:'100',access_token:token});
  if(after) q.set('after',after);
  const history=await call(API+'/'+encodeURIComponent(id)+'/threads?'+q);
  if(!Array.isArray(history.data)) throw new Error('Cannot verify history');
- if(history.data.some(item=>isOrganicDuplicate(item,post,message))){
-   console.log(JSON.stringify({status:'skipped-already-published',brand,day}));process.exit(0);
+ const duplicate=history.data.find(item=>isOrganicDuplicate(item,post,message));
+ if(duplicate){
+   if(!/^[0-9]+$/.test(String(duplicate.id??''))) throw new Error('Duplicate found without valid post ID');
+   console.log(JSON.stringify({status:'skipped-already-published',brand,day,postId:duplicate.id,permalink:duplicate.permalink??null}));process.exit(0);
  }
  if(!history.paging?.next){complete=true;break;}
  after=history.paging?.cursors?.after;
@@ -79,3 +82,7 @@ await new Promise(resolve => setTimeout(resolve, 5000));
 const result=await call(API+'/'+encodeURIComponent(id)+'/threads_publish',{method:'POST',body:new URLSearchParams({creation_id:container.id,access_token:token})},'publish');
 if(!result.id) throw new Error('No published ID returned');
 console.log(JSON.stringify({status:'published',brand,day,postId:result.id}));
+// Read-only evidence lookup; never repeat publish if evidence retrieval fails.
+const evidence=await call(API+'/'+encodeURIComponent(result.id)+'?'+new URLSearchParams({fields:'id,permalink',access_token:token}),{},'permalink');
+if(String(evidence.id)!==String(result.id)||typeof evidence.permalink!=='string'||!/^https:\/\/(?:www\.)?threads\.(?:net|com)\//.test(evidence.permalink)) throw new Error('Published ID confirmed; permalink unavailable');
+console.log(JSON.stringify({status:'verified-publication',brand,day,postId:result.id,permalink:evidence.permalink}));
