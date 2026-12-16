@@ -28,11 +28,13 @@ test('JST day boundaries stop at expiry and do not use the prior UTC day', () =>
   assert.throws(()=>mitamaDayForDate('2026-12-15'));
   assert.equal(mitamaDayForDate('2026-12-16'),46);
   assert.equal(mitamaDayForDate('2026-12-29'),59);
-  assert.throws(()=>mitamaDayForDate('2026-12-30'));
+  assert.equal(mitamaDayForDate('2026-12-30'),60);
+  for(let i=0;i<33;i++){const d=new Date(Date.UTC(2026,11,30+i)).toISOString().slice(0,10);assert.equal(mitamaDayForDate(d),60+i);}
+  assert.throws(()=>mitamaDayForDate('2027-02-01'));
 });
 test('seven reviewed drafts match, fit, remain unique and dry-run without credentials', () => {
-  assert.equal(posts.length, 59);
-  assert.equal(new Set(posts.map(p => p.text)).size, 59);
+  assert.equal(posts.length, 92);
+  assert.equal(new Set(posts.map(p => p.text)).size, 92);
   for (const draft of drafts) {
     const p = posts.find(p => p.day === draft.day);
     assert.equal(p.text, draft.text);
@@ -76,7 +78,7 @@ test('existing duplicate, wrong account and incomplete history never publish', (
   }
 });
 test('upper bound and unauthorized publication fail closed', () => {
-  for (const args of [ ['--brand','mitama','--day','60'], ['--brand','lens','--day','46'], ['--brand','rakutabi','--day','40'], ['--brand','mitama','--day','39','--publish'] ]) {
+  for (const args of [ ['--brand','mitama','--day','93'], ['--brand','lens','--day','111'], ['--brand','rakutabi','--day','40'], ['--brand','mitama','--day','39','--publish'] ]) {
     const r=spawnSync(process.execPath,['scripts/post-organic-threads.mjs',...args],{encoding:'utf8',env:{}});
     assert.notEqual(r.status,0);
   }
@@ -92,3 +94,5 @@ test('all 38 prior posts and their duplicate aliases remain unchanged', () => {
   assert.equal(createHash('sha256').update(JSON.stringify(posts.slice(0,38))).digest('hex'), '4902461442d3e5d62b28b8c09550b0d83994a80f2c698f0f28c38e3293b82c37');
   assert.equal(mitamaDayAt(new Date('2026-11-21T15:00:00Z')),39);
 });
+
+test('January MITAMA inventory is unique, editorially valid and dry-runnable without credentials',()=>{for(const p of posts.filter(p=>p.day>=60)){assert.ok(p.status.startsWith('reviewed_scheduled_'));assert.ok(p.text.length<=500&&p.text.includes('?'));const r=spawnSync(process.execPath,['scripts/post-organic-threads.mjs','--brand','mitama','--day',String(p.day)],{encoding:'utf8',env:{}});assert.equal(r.status,0,r.stderr);assert.equal(JSON.parse(r.stdout).message,p.text);}});
