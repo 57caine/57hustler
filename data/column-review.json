@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T15:21:36.580Z",
+  "generatedAt": "2026-12-16T09:29:10.919Z",
   "dataDateRange": {
     "start": "28daysAgo",
     "end": "today"
@@ -13,9 +13,9 @@
       "slug": "1day-vs-2week-dotchiga-otoku",
       "title": "1day-vs-2week-dotchiga-otoku",
       "metrics": {
-        "sessions": 34,
-        "bounceRate": 0.9411764705882353,
-        "avgSessionDuration": 14.415629294117647,
+        "sessions": 35,
+        "bounceRate": 0.9428571428571428,
+        "avgSessionDuration": 14.1110856,
         "affiliateClicks": 0
       },
       "flags": [
@@ -24,7 +24,7 @@
       ],
       "flagLabels": [
         "直帰率94%（閾値90%）",
-        "セッション34件・affiliate_clickゼロ"
+        "セッション35件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 4,
@@ -157,6 +157,40 @@
       "source": "auto-ga4"
     },
     {
+      "path": "/column/dailies-total1-vs-oasys",
+      "slug": "dailies-total1-vs-oasys",
+      "title": "dailies-total1-vs-oasys",
+      "metrics": {
+        "sessions": 14,
+        "bounceRate": 0.14285714285714285,
+        "avgSessionDuration": 133.0776617142857,
+        "affiliateClicks": 0
+      },
+      "flags": [
+        "no_affiliate_clicks"
+      ],
+      "flagLabels": [
+        "セッション14件・affiliate_clickゼロ"
+      ],
+      "analysis": {
+        "h2Count": 4,
+        "h3Count": 2,
+        "hasAffiliateLinks": true,
+        "ctaCount": 1,
+        "contentChars": 81397
+      },
+      "causes": [
+        "CTAが1箇所（末尾）のみで、早期離脱ユーザーに訴求できていない"
+      ],
+      "suggestions": [
+        "記事序盤のH2直後にもCTAボタンを1つ追加する"
+      ],
+      "status": "様子見",
+      "business": "lens-navi",
+      "priority": "low",
+      "source": "auto-ga4"
+    },
+    {
       "path": "/column/contact-net-kounyu-guide",
       "slug": "contact-net-kounyu-guide",
       "title": "コンタクトレンズはネットで買える？処方箋なしでも大丈夫？完全ガイド",
@@ -186,40 +220,6 @@
         "関連する楽天またはA8アフィリエイトリンクを記事内に追加する"
       ],
       "status": "未対応",
-      "business": "lens-navi",
-      "priority": "low",
-      "source": "auto-ga4"
-    },
-    {
-      "path": "/column/dailies-total1-vs-oasys",
-      "slug": "dailies-total1-vs-oasys",
-      "title": "dailies-total1-vs-oasys",
-      "metrics": {
-        "sessions": 13,
-        "bounceRate": 0.23076923076923078,
-        "avgSessionDuration": 118.50531653846154,
-        "affiliateClicks": 0
-      },
-      "flags": [
-        "no_affiliate_clicks"
-      ],
-      "flagLabels": [
-        "セッション13件・affiliate_clickゼロ"
-      ],
-      "analysis": {
-        "h2Count": 4,
-        "h3Count": 2,
-        "hasAffiliateLinks": true,
-        "ctaCount": 1,
-        "contentChars": 81397
-      },
-      "causes": [
-        "CTAが1箇所（末尾）のみで、早期離脱ユーザーに訴求できていない"
-      ],
-      "suggestions": [
-        "記事序盤のH2直後にもCTAボタンを1つ追加する"
-      ],
-      "status": "様子見",
       "business": "lens-navi",
       "priority": "low",
       "source": "auto-ga4"
@@ -297,16 +297,16 @@
       "slug": "vr-game-osusume-2026",
       "title": "VRゲーム・アプリおすすめ2026【Meta Quest 3対応・ジャンル別ランキング】",
       "metrics": {
-        "sessions": 8,
-        "bounceRate": 0.25,
-        "avgSessionDuration": 109.97636275,
+        "sessions": 9,
+        "bounceRate": 0.2222222222222222,
+        "avgSessionDuration": 99.13420511111111,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション8件・affiliate_clickゼロ"
+        "セッション9件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 3,

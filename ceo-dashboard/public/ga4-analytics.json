@@ -1,45 +1,45 @@
 {
-  "generatedAt": "2026-12-15T15:21:36.573Z",
+  "generatedAt": "2026-12-16T09:29:10.915Z",
   "sites": [
     {
       "propertyId": "520238223",
       "siteName": "lens-navi",
       "label": "lens-navi.jp",
-      "fetchedAt": "2026-12-15T15:21:34.844Z",
+      "fetchedAt": "2026-12-16T09:29:08.681Z",
       "dateRange": {
         "start": "28daysAgo",
         "end": "today"
       },
-      "totalSessions": 517,
-      "totalPageviews": 625,
+      "totalSessions": 545,
+      "totalPageviews": 653,
       "topPages": [
         {
           "path": "/",
-          "sessions": 87,
-          "pageviews": 93,
-          "avgSessionDuration": 13.843255942528735,
-          "bounceRate": 0.4367816091954023
+          "sessions": 89,
+          "pageviews": 95,
+          "avgSessionDuration": 13.706058932584272,
+          "bounceRate": 0.449438202247191
         },
         {
           "path": "/column/1day-vs-2week-dotchiga-otoku",
-          "sessions": 34,
-          "pageviews": 34,
-          "avgSessionDuration": 14.415629294117647,
-          "bounceRate": 0.9411764705882353
+          "sessions": 35,
+          "pageviews": 35,
+          "avgSessionDuration": 14.1110856,
+          "bounceRate": 0.9428571428571428
         },
         {
           "path": "/column/megane-kaomikata",
-          "sessions": 24,
-          "pageviews": 26,
-          "avgSessionDuration": 74.22420641666666,
-          "bounceRate": 0.125
+          "sessions": 25,
+          "pageviews": 27,
+          "avgSessionDuration": 72.09729540000001,
+          "bounceRate": 0.12
         },
         {
           "path": "/bc/8.4",
-          "sessions": 22,
-          "pageviews": 33,
-          "avgSessionDuration": 114.51761463636363,
-          "bounceRate": 0.36363636363636365
+          "sessions": 23,
+          "pageviews": 34,
+          "avgSessionDuration": 110.72190295652173,
+          "bounceRate": 0.34782608695652173
         },
         {
           "path": "/column/multifocal-contact-rogansetsu",
@@ -70,18 +70,18 @@
           "bounceRate": 1
         },
         {
+          "path": "/column/dailies-total1-vs-oasys",
+          "sessions": 14,
+          "pageviews": 15,
+          "avgSessionDuration": 133.0776617142857,
+          "bounceRate": 0.14285714285714285
+        },
+        {
           "path": "/column/contact-net-kounyu-guide",
           "sessions": 13,
           "pageviews": 13,
           "avgSessionDuration": 37.51479176923077,
           "bounceRate": 0.38461538461538464
-        },
-        {
-          "path": "/column/dailies-total1-vs-oasys",
-          "sessions": 13,
-          "pageviews": 14,
-          "avgSessionDuration": 118.50531653846154,
-          "bounceRate": 0.23076923076923078
         },
         {
           "path": "/column/meta-quest-3-review-2026",
@@ -119,6 +119,13 @@
           "bounceRate": 0.1
         },
         {
+          "path": "/bc/8.7",
+          "sessions": 10,
+          "pageviews": 12,
+          "avgSessionDuration": 9.329902,
+          "bounceRate": 0.7
+        },
+        {
           "path": "/bc/8.8",
           "sessions": 10,
           "pageviews": 13,
@@ -134,10 +141,10 @@
         },
         {
           "path": "/column/vr-game-osusume-2026",
-          "sessions": 8,
-          "pageviews": 7,
-          "avgSessionDuration": 109.97636275,
-          "bounceRate": 0.25
+          "sessions": 9,
+          "pageviews": 8,
+          "avgSessionDuration": 99.13420511111111,
+          "bounceRate": 0.2222222222222222
         },
         {
           "path": "/contact",
@@ -145,13 +152,6 @@
           "pageviews": 8,
           "avgSessionDuration": 2.112315,
           "bounceRate": 0.375
-        },
-        {
-          "path": "/bc/8.7",
-          "sessions": 7,
-          "pageviews": 9,
-          "avgSessionDuration": 13.32843142857143,
-          "bounceRate": 0.5714285714285714
         }
       ],
       "weeklyTrend": [
@@ -265,16 +265,22 @@
         },
         {
           "date": "2026-12-15",
-          "sessions": 8
+          "sessions": 15
+        },
+        {
+          "date": "2026-12-16",
+          "sessions": 21
         }
       ],
       "affiliateClicksByPage": {
         "/product/acuvue-oasys-2week": 4,
         "/product/dailies-total1": 4,
         "/category/1day": 3,
+        "/column/karakon-long-wear-osusume": 3,
         "/column/korea-karakon-ranking-2026": 3,
         "/product/biofinity-multifocal": 3,
         "/column/megane-kaomikata": 2,
+        "/product/acuvue-oasys-1day": 2,
         "/product/neo-sight-1day": 2,
         "/product/ultra-contact": 2,
         "/brand/coopervision": 1,
@@ -284,16 +290,15 @@
         "/column/smart-glass-2026": 1,
         "/column/sunglass-polarized-guide": 1,
         "/megane": 1,
-        "/product/acuvue-oasys-1day": 1,
         "/product/acuvue-oasys-2week-astig": 1,
         "/product/bausch-ultra-astig": 1,
         "/product/dailies-aqua-comfort-plus": 1,
         "/product/proclear-multifocal": 1
       },
-      "affiliateClicksTotal": 35,
+      "affiliateClicksTotal": 39,
       "affiliateClicksByPlatform": {
-        "a8": 22,
-        "rakuten": 13
+        "a8": 23,
+        "rakuten": 16
       },
       "affiliateClicksPlatformStatus": "ok",
       "affiliateClicksStatus": "ok",
@@ -306,7 +311,7 @@
       "propertyId": "539527147",
       "siteName": "school-navi",
       "label": "school.lens-navi.jp",
-      "fetchedAt": "2026-12-15T15:21:36.573Z",
+      "fetchedAt": "2026-12-16T09:29:10.915Z",
       "dateRange": {
         "start": "28daysAgo",
         "end": "today"
