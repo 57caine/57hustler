@@ -9,9 +9,13 @@ export function planSlot(date,cron,posts){
  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date)throw Error('Invalid date');
  const slot=slots.find(s=>s.cron===cron);
  if(!slot)return null;
- const offset=(Date.parse(date)-Date.parse('2026-11-29'))/86400000;
+ // The old PR never reached main. Reassign its unused Lens inventory to future slots.
+ const offset=(Date.parse(date)-Date.parse('2026-12-16'))/86400000;
  if(offset<0)return null;
- const day=(slot.brand==='lens'?18:24)+offset*2+slot.index;
+ // Retain the already-live Rakutabi calendar; no new image rights are assumed.
+ if(slot.brand==='rakutabi'&&(slot.index!==1||offset%2!==0||offset>14))return null;
+ if(slot.brand==='lens'&&offset===0&&slot.index===0)return null;
+ const day=slot.brand==='lens'?17+offset*2+slot.index:32+offset/2;
  const post=posts.find(p=>p.day===day&&(slot.brand==='rakutabi'||p.brand==='lens'));
  if(!post)return {...slot,day,status:'missing-draft'};
  return {...slot,day,status:'ready'};

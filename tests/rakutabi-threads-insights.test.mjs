@@ -39,8 +39,8 @@ test('new disclosure format matches campaign and planned slot without inventing 
  for(const p of posts){assert.equal(matchRakutabiPost({text:p.caption+'\n\n【広告】'},posts)?.day,p.day);}
  assert.equal(matchRakutabiPost({text:'Unknown\n\n【広告】'},posts),null);
  const row=measurementForPost('rakutabi',24);
- assert.equal(row.slot,'lunch');assert.equal(row.plannedJst,'12:30');assert.equal(row.date,'2026-11-29');
- assert.equal(measurementForPost('rakutabi',25).plannedJst,'20:30');
- assert.equal(measurementForPost('lens',18).plannedJst,'12:15');assert.equal(measurementForPost('lens',19).plannedJst,'21:15');
+ assert.equal(row.slot,'evening');assert.equal(row.plannedJst,null);assert.equal(row.date,'2026-11-30');
+ assert.equal(measurementForPost('rakutabi',32).plannedJst,'20:30');
+ assert.equal(measurementForPost('lens',18).plannedJst,'21:15');assert.equal(measurementForPost('lens',19).plannedJst,'12:15');
  assert.equal(row.confirmedCommissionJPY,null);assert.equal(row.orders,null);assert.equal(row.affiliateClicks,null);
 });

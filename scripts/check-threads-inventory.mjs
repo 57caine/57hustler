@@ -17,7 +17,7 @@ for(let i=0;i<14;i++){
   if(p?.status==='ready')report.ready++;
   else report.missing.push({date,slot:slot.slot,day:p?.day});
  }
- const day=46+(Date.parse(date)-Date.parse('2026-11-29'))/86400000;
+ const day=46+(Date.parse(date)-Date.parse('2026-12-16'))/86400000;
  const p=mitama.find(p=>p.day===day);
  if(p?.status?.startsWith('reviewed_scheduled_'))reports.mitama.ready++;
  else {if(p)reports.mitama.pendingReview++;reports.mitama.missing.push({date,day,reason:p?'review required':'missing draft'});}

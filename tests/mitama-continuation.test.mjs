@@ -10,7 +10,7 @@ import { buildOrganicMessage } from '../scripts/lib/organic-threads-message.mjs'
 const posts = JSON.parse(readFileSync('data/mitama-threads-posts.json')).posts;
 const drafts = posts.filter(p => p.day >= 39 && p.day <= 45);
 test('finite November dates retain old mapping and map seven new drafts', () => {
-  for (let day = 1; day <= 30; day++) {
+  for (let day = 1; day <= 28; day++) {
     const n = mitamaDayForDate(`2026-11-${String(day).padStart(2, '0')}`);
     assert.equal(n, day + 17);
     assert.equal(posts.filter(p => p.day === n).length, 1);
@@ -24,9 +24,11 @@ test('JST day boundaries stop at expiry and do not use the prior UTC day', () =>
   assert.equal(mitamaDayAt(new Date('2026-10-31T15:00:00Z')), 18);
   assert.equal(mitamaDayAt(new Date('2026-11-07T15:00:00Z')), 25);
   assert.equal(mitamaDayAt(new Date('2026-11-28T14:59:59Z')), 45);
-  assert.equal(mitamaDayAt(new Date('2026-11-28T15:00:00Z')),46);
-  assert.equal(mitamaDayForDate('2026-12-12'),59);
-  assert.throws(()=>mitamaDayForDate('2026-12-13'));
+  assert.throws(()=>mitamaDayAt(new Date('2026-11-28T15:00:00Z')));
+  assert.throws(()=>mitamaDayForDate('2026-12-15'));
+  assert.equal(mitamaDayForDate('2026-12-16'),46);
+  assert.equal(mitamaDayForDate('2026-12-29'),59);
+  assert.throws(()=>mitamaDayForDate('2026-12-30'));
 });
 test('seven reviewed drafts match, fit, remain unique and dry-run without credentials', () => {
   assert.equal(posts.length, 59);
@@ -58,7 +60,7 @@ function publish(scenario) {
     globalThis.fetch=async(url,options={})=>{
       const reply=data=>({ok:true,status:200,json:async()=>data});
       if(String(url).includes('/me?')) return reply({id:'123',username:${JSON.stringify(scenario === 'wrong' ? 'wrong.account' : 'mitama.wisdom')}});
-      if(!options.method) return reply(${JSON.stringify(scenario === 'duplicate' ? {data:[{text:posts.find(p=>p.day===39).text}]} : {data:[],paging:{next:'https://invalid.test',cursors:{after:'same'}}})});
+      if(!options.method) return reply(${JSON.stringify(scenario === 'duplicate' ? {data:[{id:'999',text:posts.find(p=>p.day===39).text}]} : {data:[],paging:{next:'https://invalid.test',cursors:{after:'same'}}})});
       console.log('UNEXPECTED_WRITE');throw new Error('No real writes allowed');
     };`);
   try { return spawnSync(process.execPath, ['--import',mock,'scripts/post-organic-threads.mjs','--brand','mitama','--day','39','--publish'], {
@@ -69,7 +71,7 @@ test('existing duplicate, wrong account and incomplete history never publish', (
   for (const s of ['duplicate','wrong','incomplete']) {
     const r = publish(s);
     assert.equal(r.stdout.includes('UNEXPECTED_WRITE'), false);
-    if(s==='duplicate') {assert.equal(r.status,0);assert.match(r.stdout,/skipped-already-published/);}
+    if(s==='duplicate') {assert.equal(r.status,0);assert.match(r.stdout,/skipped-already-published/);assert.match(r.stdout,/"postId":"999"/);}
     else assert.notEqual(r.status,0);
   }
 });

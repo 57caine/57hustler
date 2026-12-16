@@ -188,9 +188,14 @@ test('new daily planner gives four distinct brand/slot identities and never inve
  const {planSlot,slots}=await import('../scripts/lib/threads-daily-slots.mjs');
  const travel=JSON.parse(readFileSync('data/rakutabi-threads-hotel-posts.json','utf8')).posts;
  assert.equal(slots.length,4);
- const plans=slots.map(s=>planSlot('2026-11-29',s.cron,s.brand==='lens'?posts:travel));
- assert.deepEqual(plans.map(p=>[p.brand,p.slot,p.day,p.status]),[['lens','lunch',18,'ready'],['rakutabi','lunch',24,'ready'],['rakutabi','evening',25,'ready'],['lens','evening',19,'ready']]);
- assert.equal(new Set(plans.map(p=>p.brand+':'+p.day)).size,4);
+ const plans=slots.map(s=>planSlot('2026-12-16',s.cron,s.brand==='lens'?posts:travel)).filter(Boolean);
+ assert.deepEqual(plans.map(p=>[p.brand,p.slot,p.day,p.status]),[['rakutabi','evening',32,'ready'],['lens','evening',18,'ready']]);
+ assert.equal(planSlot('2026-12-17',slots[0].cron,posts).day,19);
+ assert.equal(planSlot('2026-12-17',slots[3].cron,posts).day,20);
+ assert.equal(planSlot('2026-12-30',slots[0].cron,posts).day,45);
+ assert.equal(planSlot('2026-12-30',slots[3].cron,posts).status,'missing-draft');
+ assert.equal(planSlot('2026-12-15',slots[3].cron,posts),null);
+ assert.equal(planSlot('2026-12-17',slots[2].cron,travel),null);
  assert.equal(planSlot('2026-11-28',slots[0].cron,posts),null);
  assert.equal(planSlot('2026-11-29','15 1,4,7,10 * * *',posts),null);
  assert.equal(planSlot('2027-01-01',slots[0].cron,posts).status,'missing-draft');
