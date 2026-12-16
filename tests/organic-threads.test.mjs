@@ -7,12 +7,12 @@ import {spawnSync} from 'node:child_process';
 import {buildOrganicMessage,isOrganicDuplicate} from '../scripts/lib/organic-threads-message.mjs';
 const posts=JSON.parse(readFileSync('data/organic-threads-posts-20261013.json','utf8')).posts;
 test('safe and unique organic drafts',()=>{
- assert.equal(posts.length,63);
+ assert.equal(posts.length,128);
  assert.equal(new Set(posts.map(p=>p.text)).size,posts.length);
  assert.equal(new Set(posts.map(p=>p.brand+':'+p.day)).size,posts.length);
  for(const p of posts){
   assert.ok(['rakutabi','lens'].includes(p.brand));
-  assert.ok(Number.isInteger(p.day) && p.day>=1 && p.day<=(p.brand==='rakutabi'?18:45));
+  assert.ok(Number.isInteger(p.day) && p.day>=1 && p.day<=(p.brand==='rakutabi'?18:110));
   assert.ok(p.text.length>0 && p.text.length<=500);
   assert.ok(!p.text.includes('http'));
   assert.ok(!p.text.includes('【PR】'));
@@ -62,7 +62,7 @@ test('scheduled extension has valid unique drafts and preserves alternate-day ca
 });
 test('Lens article links retain disclosure and attribution',()=>{
  const linked=posts.filter(p=>p.url&&p.brand==='lens');
- assert.deepEqual(linked.map(p=>p.brand+':'+p.day),['lens:7','lens:8','lens:9','lens:10','lens:11','lens:17','lens:18','lens:20','lens:21','lens:24','lens:26','lens:28','lens:30','lens:32','lens:34','lens:35','lens:37','lens:39','lens:41','lens:43','lens:45']);
+ assert.deepEqual(linked.filter(p=>p.day<=45).map(p=>p.brand+':'+p.day),['lens:7','lens:8','lens:9','lens:10','lens:11','lens:17','lens:18','lens:20','lens:21','lens:24','lens:26','lens:28','lens:30','lens:32','lens:34','lens:35','lens:37','lens:39','lens:41','lens:43','lens:45']);
  for(const p of linked){
   const message=buildOrganicMessage(p,p.brand);
   assert.equal(message,p.text+'\n\n【広告】\n'+p.url);
@@ -193,12 +193,14 @@ test('new daily planner gives four distinct brand/slot identities and never inve
  assert.equal(planSlot('2026-12-17',slots[0].cron,posts).day,19);
  assert.equal(planSlot('2026-12-17',slots[3].cron,posts).day,20);
  assert.equal(planSlot('2026-12-30',slots[0].cron,posts).day,45);
- assert.equal(planSlot('2026-12-30',slots[3].cron,posts).status,'missing-draft');
+ assert.equal(planSlot('2026-12-30',slots[3].cron,posts).day,46);
  assert.equal(planSlot('2026-12-15',slots[3].cron,posts),null);
  assert.equal(planSlot('2026-12-17',slots[2].cron,travel),null);
  assert.equal(planSlot('2026-11-28',slots[0].cron,posts),null);
  assert.equal(planSlot('2026-11-29','15 1,4,7,10 * * *',posts),null);
- assert.equal(planSlot('2027-01-01',slots[0].cron,posts).status,'missing-draft');
+ assert.equal(planSlot('2027-01-01',slots[0].cron,posts).status,'ready');
+ for(let i=0;i<33;i++){const d=new Date(Date.UTC(2026,11,30+i)).toISOString().slice(0,10);for(const slot of [slots[0],slots[3]]) assert.equal(planSlot(d,slot.cron,posts).status,'ready');}
+ assert.equal(planSlot('2027-02-01',slots[0].cron,posts).status,'missing-draft');
  assert.throws(()=>planSlot('2026-11-31',slots[0].cron,posts));
  const w=readFileSync('.github/workflows/brand-threads-organic-pilot.yml','utf8');
  for(const s of slots)assert.ok(w.includes("cron: '"+s.cron+"'"));

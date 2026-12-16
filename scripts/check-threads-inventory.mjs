@@ -7,7 +7,7 @@ if(!/^\d{4}-\d{2}-\d{2}$/.test(now)||!Number.isFinite(Date.parse(now))||new Date
 const lens=read('data/organic-threads-posts-20261013.json').filter(p=>p.brand==='lens');
 const travel=read('data/rakutabi-threads-hotel-posts.json');
 const mitama=read('data/mitama-threads-posts.json');
-const start=Math.max(Date.parse(now),Date.parse('2026-11-29'));
+const start=Math.max(Date.parse(now),Date.parse('2026-12-16'));
 const reports=Object.fromEntries(['lens','rakutabi','mitama'].map(brand=>[brand,{brand,required:brand==='mitama'?14:28,ready:0,pendingReview:0,missing:[]}]));
 for(let i=0;i<14;i++){
  const date=new Date(start+i*86400000).toISOString().slice(0,10);
