@@ -250,7 +250,7 @@ body.has-sticky{padding-bottom:72px}
 <div id="actressView" hidden></div>
 <div id="confirmView" hidden></div>
 <div id="logView" hidden></div>
-<footer>熟女泥棒 / 熟ドロ<br><span id="dataNote"></span><br>本番ではアフィリエイト広告（PR）を含みます。<br>Powered by <a href="https://affiliate.dmm.com/api/">FANZA Webサービス</a><br>© JUKUDORO — PRIVATE TEST<br><details id="privacyNotice"><summary>プライバシーについて（検証版）</summary><p>この検証版では、保存した作品のIDをブラウザのローカルストレージに、検索条件や画面状態をセッションストレージに保存します。操作ログはページ内のメモリにのみ記録するよう変更しています。外部サービスの画像・動画や外部リンクを利用した場合、接続先のサービスにIPアドレス等が送信されることがあります。ホスティング事業者によるアクセス情報の処理には当該事業者の方針が適用されます。</p><p>このブラウザに保存した本サイトの情報は下のボタンで削除できます。年齢確認には最長1時間のCookieを使用します。正式な運営者情報・問い合わせ窓口は公開前に確定します。</p><button type="button" id="clearPrivacy">保存情報を削除</button></details></footer>
+<footer>熟女泥棒 / 熟ドロ<br><span id="dataNote"></span><br>本番ではアフィリエイト広告（PR）を含みます。<br>Powered by <a href="https://affiliate.dmm.com/api/">FANZA Webサービス</a><br>© JUKUDORO — PRIVATE TEST<br><details id="privacyNotice"><summary>プライバシーについて（検証版）</summary><p>この検証版では、保存した作品のIDをブラウザのローカルストレージに、検索条件や画面状態をセッションストレージに保存します。操作ログはページ内のメモリにのみ記録します。運営者が匿名集計を有効にした場合、年齢確認後の閲覧開始と外部広告リンクの押下について、日付・X等の流入区分・回数のみをサイト内の集計に使用します。作品ID・検索語・リンクURL・個人識別子を集計に保存せず、端末の追跡拒否設定を尊重します。外部サービスの画像・動画や外部リンクを利用した場合、接続先のサービスにIPアドレス等が送信されることがあります。ホスティング事業者によるアクセス情報の処理には当該事業者の方針が適用されます。</p><p>このブラウザに保存した本サイトの情報は下のボタンで削除できます。年齢確認には最長1時間のCookieを使用します。正式な運営者情報・問い合わせ窓口は公開前に確定します。</p><button type="button" id="clearPrivacy">保存情報を削除</button></details></footer>
 </main>
 <div class="sticky-cta" id="stickyCta" hidden></div>
 </div><script>
@@ -315,6 +315,24 @@ const findW=id=>W.find(w=>w.id===id);
 
 /* ===== 送客イベント（テスト環境内に記録。本番ではGA4等へ送る想定） ===== */
 const eventLog=[];
+let jdMetricsEnabled=false,jdMetricsSource='unknown';
+function jdSource(search,referrer){
+  const source=new URLSearchParams(search).get('utm_source')?.trim().toLowerCase();
+  if(source==='x'||source==='twitter')return 'x';
+  try{
+    const host=new URL(referrer).hostname.toLowerCase();
+    if(['t.co','x.com','www.x.com','twitter.com','www.twitter.com','mobile.twitter.com'].includes(host))return 'x';
+    return 'other';
+  }catch{return source?'other':'unknown';}
+}
+function jdCount(event){
+  if(!jdMetricsEnabled||!ageAccepted||navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'||window.doNotTrack==='1')return;
+  if(event!=='access'&&event!=='outbound_open')return;
+  // Only two fixed enum values are sent; never reuse the local event payload.
+  fetch('/api/metrics',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({event,source:jdMetricsSource}),credentials:'same-origin',
+    referrerPolicy:'no-referrer',cache:'no-store',keepalive:true}).catch(()=>{});
+}
 function track(name,params){
   const ev={event:name,...params,page:location.hash||'#',ts:new Date().toISOString()};
   eventLog.push(ev);if(eventLog.length>300)eventLog.shift();
@@ -500,7 +518,7 @@ function toList(){if(current!=='list'){history.pushState(null,'',location.pathna
 /* ===== 操作 ===== */
 document.addEventListener('click',e=>{
   const op=e.target.closest('a[data-open]');
-  if(op){const w=findW(op.dataset.open);track('outbound_open',{work_id:w.id,provider:w.prov,plan:lastConfirmEv?.plan||'single',position:'confirm',entry_source:lastConfirmEv?.entry_source||'direct',list_index:lastConfirmEv?.list_index||null,filters:''});return}
+  if(op){const w=findW(op.dataset.open);if(!ageAccepted||!w)return;track('outbound_open',{work_id:w.id,provider:w.prov,plan:lastConfirmEv?.plan||'single',position:'confirm',entry_source:lastConfirmEv?.entry_source||'direct',list_index:lastConfirmEv?.list_index||null,filters:''});if(e.isTrusted&&op.relList.contains('sponsored')&&op.protocol==='https:'&&op.origin!==location.origin)jdCount('outbound_open');return}
   const a=e.target.closest('a[data-w]');
   if(a){store.set('jd-entry',{id:a.dataset.w,src:a.dataset.src,idx:+a.dataset.idx,filters:a.dataset.src==='list'?filterLabel():'',actress:a.dataset.src==='actress'?location.hash.slice(1):null,at:Date.now()},true);return}
   const back=e.target.closest('[data-back]');
@@ -548,6 +566,9 @@ async function startAfterAgeCheck(){
     $("#ageAccept").disabled=false;$("#ageReject").disabled=false;return;
   }
   ageAccepted=true;
+  jdMetricsEnabled=result.headers.get('X-JD-Metrics')==='1';
+  jdMetricsSource=jdSource(location.search,document.referrer);
+  jdCount('access');
   document.getElementById('ageNotice').hidden=true;
   document.getElementById('siteContent').hidden=false;
   let meta=null;try{const r=await fetch('/data/fanza.json',{cache:'no-store',credentials:'same-origin'});if(r.ok)meta=await r.json()}catch{}
