@@ -10,7 +10,7 @@
 - CEO実行者: 既存ChatGPT「CEO 自走運用」（ID 6ae14b1867cc81918af9b0dbb9adcb23）。起動時に本書、main、AGENTS.md、CLAUDE.md、事業別ルール、直近PR/Actions、前回記録を読む。
 - Claude: docs/claude-task-handoff.md を維持。claude-task / claude-in-progress と claude/ ブランチはClaude専任、Draft PRまで。他実行者は触らない。
 - 既存監視は検知担当。検知・Issue起票・設定保存は修正成功ではない。
-- 優先順: 承認済み投稿の停止・期限切れ等の収益阻害 → 楽旅 → レンズ → ペット。MITAMA・夜中のおじさんは既存の個別承認範囲で継続・品質改善。note/Ko-fiは購入まで区別して評価。雑草おじさんの保留は解除しない。
+- 優先順: 承認済み投稿の停止・期限切れ等の収益阻害 → 楽旅 → レンズ → ペット。MITAMA・夜中のおじさんは既存の個別承認範囲で継続・品質改善。note/Ko-fiは購入まで区別して評価。雑草おじさんの保留は2026-12-12にオーナー指示で解除（DMM正式回答2026-12-08を反映、詳細はCLAUDE.md）。
 
 ## 状態遷移（条件を満たしたときだけ進む）
 ```mermaid

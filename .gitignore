@@ -46,3 +46,9 @@ ceo-dashboard/.next/
 shop-navi/node_modules/
 shop-navi/.next/
 # note-drafts/*.md はコミット対象（自動生成記事）
+
+# 雑草おじさん ストック（DMM正式回答 2026-12-08 により外部公開しない。保管先は非公開スプレッドシート）
+/data/zassou-private/
+/data/zassou-stock.json
+/data/zassou-stock.csv
+/data/zassou-posted.json
