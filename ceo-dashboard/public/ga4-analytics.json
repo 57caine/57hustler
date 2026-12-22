@@ -1,59 +1,59 @@
 {
-  "generatedAt": "2026-12-21T00:19:47.827Z",
+  "generatedAt": "2026-12-22T02:37:59.733Z",
   "sites": [
     {
       "propertyId": "520238223",
       "siteName": "lens-navi",
       "label": "lens-navi.jp",
-      "fetchedAt": "2026-12-21T00:19:46.098Z",
+      "fetchedAt": "2026-12-22T02:37:58.249Z",
       "dateRange": {
         "start": "28daysAgo",
         "end": "today"
       },
-      "totalSessions": 694,
-      "totalPageviews": 819,
+      "totalSessions": 727,
+      "totalPageviews": 853,
       "topPages": [
         {
           "path": "/",
-          "sessions": 107,
-          "pageviews": 113,
-          "avgSessionDuration": 15.642757476635516,
-          "bounceRate": 0.4485981308411215
-        },
-        {
-          "path": "/column/megane-kaomikata",
-          "sessions": 23,
-          "pageviews": 25,
-          "avgSessionDuration": 59.451120956521734,
-          "bounceRate": 0.13043478260869565
+          "sessions": 104,
+          "pageviews": 108,
+          "avgSessionDuration": 14.865955048076925,
+          "bounceRate": 0.4423076923076923
         },
         {
           "path": "/bc/8.4",
-          "sessions": 21,
-          "pageviews": 32,
-          "avgSessionDuration": 87.2917668095238,
-          "bounceRate": 0.3333333333333333
+          "sessions": 22,
+          "pageviews": 34,
+          "avgSessionDuration": 85.54935654545456,
+          "bounceRate": 0.3181818181818182
+        },
+        {
+          "path": "/column/megane-kaomikata",
+          "sessions": 22,
+          "pageviews": 24,
+          "avgSessionDuration": 56.52553368181818,
+          "bounceRate": 0.13636363636363635
         },
         {
           "path": "/column/multifocal-contact-rogansetsu",
-          "sessions": 19,
-          "pageviews": 18,
-          "avgSessionDuration": 22.950213842105263,
-          "bounceRate": 0.2631578947368421
-        },
-        {
-          "path": "/category/1day",
-          "sessions": 16,
-          "pageviews": 20,
-          "avgSessionDuration": 48.7109935,
-          "bounceRate": 0.5
+          "sessions": 17,
+          "pageviews": 16,
+          "avgSessionDuration": 20.93984511764706,
+          "bounceRate": 0.29411764705882354
         },
         {
           "path": "/ranking",
-          "sessions": 16,
-          "pageviews": 16,
-          "avgSessionDuration": 3.2400381250000003,
-          "bounceRate": 0.6875
+          "sessions": 17,
+          "pageviews": 17,
+          "avgSessionDuration": 3.7185878823529412,
+          "bounceRate": 0.6470588235294118
+        },
+        {
+          "path": "/category/1day",
+          "sessions": 15,
+          "pageviews": 19,
+          "avgSessionDuration": 49.4225488,
+          "bounceRate": 0.5333333333333333
         },
         {
           "path": "/column/1day-vs-2week-dotchiga-otoku",
@@ -64,17 +64,10 @@
         },
         {
           "path": "/column/dailies-total1-vs-oasys",
-          "sessions": 14,
-          "pageviews": 15,
-          "avgSessionDuration": 123.0524997142857,
-          "bounceRate": 0.2857142857142857
-        },
-        {
-          "path": "/column/meta-quest-3-review-2026",
-          "sessions": 14,
-          "pageviews": 12,
-          "avgSessionDuration": 56.66365378571429,
-          "bounceRate": 0.42857142857142855
+          "sessions": 15,
+          "pageviews": 16,
+          "avgSessionDuration": 115.81691233333332,
+          "bounceRate": 0.26666666666666666
         },
         {
           "path": "/bc/8.6",
@@ -84,10 +77,17 @@
           "bounceRate": 0.07692307692307693
         },
         {
+          "path": "/column/meta-quest-3-review-2026",
+          "sessions": 13,
+          "pageviews": 11,
+          "avgSessionDuration": 61.022396384615384,
+          "bounceRate": 0.38461538461538464
+        },
+        {
           "path": "/bc/8.8",
           "sessions": 12,
           "pageviews": 28,
-          "avgSessionDuration": 109.78549525,
+          "avgSessionDuration": 109.78549525000001,
           "bounceRate": 0.5
         },
         {
@@ -112,6 +112,13 @@
           "bounceRate": 0.1111111111111111
         },
         {
+          "path": "/column/eyestrain-stretching-massage-guide",
+          "sessions": 9,
+          "pageviews": 9,
+          "avgSessionDuration": 72.41272855555557,
+          "bounceRate": 0.6666666666666666
+        },
+        {
           "path": "/column/smile-surgery-guide-2026",
           "sessions": 9,
           "pageviews": 8,
@@ -119,11 +126,11 @@
           "bounceRate": 0.3333333333333333
         },
         {
-          "path": "/column/sunglass-polarized-guide",
+          "path": "/column/vr-shiryoku-warui",
           "sessions": 9,
-          "pageviews": 10,
-          "avgSessionDuration": 166.08875233333333,
-          "bounceRate": 0.2222222222222222
+          "pageviews": 9,
+          "avgSessionDuration": 13.472251555555555,
+          "bounceRate": 0.5555555555555556
         },
         {
           "path": "/contact",
@@ -145,20 +152,9 @@
           "pageviews": 8,
           "avgSessionDuration": 6.166584,
           "bounceRate": 0.375
-        },
-        {
-          "path": "/column/kanso-shinikui-contact",
-          "sessions": 8,
-          "pageviews": 11,
-          "avgSessionDuration": 366.327854,
-          "bounceRate": 0
         }
       ],
       "weeklyTrend": [
-        {
-          "date": "2026-11-23",
-          "sessions": 16
-        },
         {
           "date": "2026-11-24",
           "sessions": 17
@@ -269,7 +265,11 @@
         },
         {
           "date": "2026-12-21",
-          "sessions": 77
+          "sessions": 124
+        },
+        {
+          "date": "2026-12-22",
+          "sessions": 2
         }
       ],
       "affiliateClicksByPage": {
@@ -315,7 +315,7 @@
       "propertyId": "539527147",
       "siteName": "school-navi",
       "label": "school.lens-navi.jp",
-      "fetchedAt": "2026-12-21T00:19:47.826Z",
+      "fetchedAt": "2026-12-22T02:37:59.733Z",
       "dateRange": {
         "start": "28daysAgo",
         "end": "today"
