@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T02:37:59.740Z",
+  "generatedAt": "2026-12-23T01:11:38.497Z",
   "dataDateRange": {
     "start": "28daysAgo",
     "end": "today"
@@ -9,20 +9,54 @@
   "flaggedCount": 4,
   "flaggedArticles": [
     {
-      "path": "/column/multifocal-contact-rogansetsu",
-      "slug": "multifocal-contact-rogansetsu",
-      "title": "multifocal-contact-rogansetsu",
+      "path": "/column/dailies-total1-vs-oasys",
+      "slug": "dailies-total1-vs-oasys",
+      "title": "dailies-total1-vs-oasys",
       "metrics": {
-        "sessions": 17,
-        "bounceRate": 0.29411764705882354,
-        "avgSessionDuration": 20.93984511764706,
+        "sessions": 16,
+        "bounceRate": 0.25,
+        "avgSessionDuration": 116.61303287499999,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション17件・affiliate_clickゼロ"
+        "セッション16件・affiliate_clickゼロ"
+      ],
+      "analysis": {
+        "h2Count": 4,
+        "h3Count": 2,
+        "hasAffiliateLinks": true,
+        "ctaCount": 1,
+        "contentChars": 81397
+      },
+      "causes": [
+        "CTAが1箇所（末尾）のみで、早期離脱ユーザーに訴求できていない"
+      ],
+      "suggestions": [
+        "記事序盤のH2直後にもCTAボタンを1つ追加する"
+      ],
+      "status": "様子見",
+      "business": "lens-navi",
+      "priority": "low",
+      "source": "auto-ga4"
+    },
+    {
+      "path": "/column/multifocal-contact-rogansetsu",
+      "slug": "multifocal-contact-rogansetsu",
+      "title": "multifocal-contact-rogansetsu",
+      "metrics": {
+        "sessions": 16,
+        "bounceRate": 0.3125,
+        "avgSessionDuration": 21.0948476875,
+        "affiliateClicks": 0
+      },
+      "flags": [
+        "no_affiliate_clicks"
+      ],
+      "flagLabels": [
+        "セッション16件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 4,
@@ -47,16 +81,16 @@
       "slug": "1day-vs-2week-dotchiga-otoku",
       "title": "1day-vs-2week-dotchiga-otoku",
       "metrics": {
-        "sessions": 15,
-        "bounceRate": 0.8666666666666667,
-        "avgSessionDuration": 32.725870666666665,
+        "sessions": 14,
+        "bounceRate": 0.8571428571428571,
+        "avgSessionDuration": 35.06343285714286,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション15件・affiliate_clickゼロ"
+        "セッション14件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 4,
@@ -77,54 +111,20 @@
       "source": "auto-ga4"
     },
     {
-      "path": "/column/dailies-total1-vs-oasys",
-      "slug": "dailies-total1-vs-oasys",
-      "title": "dailies-total1-vs-oasys",
-      "metrics": {
-        "sessions": 15,
-        "bounceRate": 0.26666666666666666,
-        "avgSessionDuration": 115.81691233333332,
-        "affiliateClicks": 0
-      },
-      "flags": [
-        "no_affiliate_clicks"
-      ],
-      "flagLabels": [
-        "セッション15件・affiliate_clickゼロ"
-      ],
-      "analysis": {
-        "h2Count": 4,
-        "h3Count": 2,
-        "hasAffiliateLinks": true,
-        "ctaCount": 1,
-        "contentChars": 81397
-      },
-      "causes": [
-        "CTAが1箇所（末尾）のみで、早期離脱ユーザーに訴求できていない"
-      ],
-      "suggestions": [
-        "記事序盤のH2直後にもCTAボタンを1つ追加する"
-      ],
-      "status": "様子見",
-      "business": "lens-navi",
-      "priority": "low",
-      "source": "auto-ga4"
-    },
-    {
       "path": "/column/vr-game-osusume-2026",
       "slug": "vr-game-osusume-2026",
       "title": "VRゲーム・アプリおすすめ2026【Meta Quest 3対応・ジャンル別ランキング】",
       "metrics": {
-        "sessions": 10,
-        "bounceRate": 0.3,
-        "avgSessionDuration": 92.0515397,
+        "sessions": 11,
+        "bounceRate": 0.2727272727272727,
+        "avgSessionDuration": 87.586206,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション10件・affiliate_clickゼロ"
+        "セッション11件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 3,
@@ -140,6 +140,40 @@
         "GA4リアルタイムレポートでリンクを1件クリックし、affiliate_clickイベントが記録されるか確認する"
       ],
       "status": "様子見",
+      "business": "lens-navi",
+      "priority": "low",
+      "source": "auto-ga4"
+    },
+    {
+      "path": "/column/acuvue-zenkindai-hikaku",
+      "slug": "acuvue-zenkindai-hikaku",
+      "title": "acuvue-zenkindai-hikaku",
+      "metrics": {
+        "sessions": 9,
+        "bounceRate": 0,
+        "avgSessionDuration": 215.54904877777778,
+        "affiliateClicks": 0
+      },
+      "flags": [
+        "no_affiliate_clicks"
+      ],
+      "flagLabels": [
+        "セッション9件・affiliate_clickゼロ"
+      ],
+      "analysis": {
+        "h2Count": 3,
+        "h3Count": 6,
+        "hasAffiliateLinks": false,
+        "ctaCount": 0,
+        "contentChars": 76173
+      },
+      "causes": [
+        "アフィリエイトリンク（楽天・A8）が記事に存在しない"
+      ],
+      "suggestions": [
+        "関連する楽天またはA8アフィリエイトリンクを記事内に追加する"
+      ],
+      "status": "未対応",
       "business": "lens-navi",
       "priority": "low",
       "source": "auto-ga4"
@@ -185,7 +219,7 @@
       "metrics": {
         "sessions": 9,
         "bounceRate": 0.6666666666666666,
-        "avgSessionDuration": 72.41272855555557,
+        "avgSessionDuration": 72.41272855555556,
         "affiliateClicks": 0
       },
       "flags": [
@@ -242,74 +276,6 @@
         "GA4リアルタイムレポートでリンクを1件クリックし、affiliate_clickイベントが記録されるか確認する"
       ],
       "status": "様子見",
-      "business": "lens-navi",
-      "priority": "low",
-      "source": "auto-ga4"
-    },
-    {
-      "path": "/column/vr-shiryoku-warui",
-      "slug": "vr-shiryoku-warui",
-      "title": "視力が悪い人のVRゴーグル対策【コンタクト・度付きインサート・メガネスペーサー完全ガイド】",
-      "metrics": {
-        "sessions": 9,
-        "bounceRate": 0.5555555555555556,
-        "avgSessionDuration": 13.472251555555555,
-        "affiliateClicks": 0
-      },
-      "flags": [
-        "no_affiliate_clicks"
-      ],
-      "flagLabels": [
-        "セッション9件・affiliate_clickゼロ"
-      ],
-      "analysis": {
-        "h2Count": 4,
-        "h3Count": 2,
-        "hasAffiliateLinks": true,
-        "ctaCount": 4,
-        "contentChars": 66599
-      },
-      "causes": [
-        "affiliate_clickイベントが未計測。GA4計測が最近実装されたためデータ蓄積中の可能性がある"
-      ],
-      "suggestions": [
-        "GA4リアルタイムレポートでリンクを1件クリックし、affiliate_clickイベントが記録されるか確認する"
-      ],
-      "status": "様子見",
-      "business": "lens-navi",
-      "priority": "low",
-      "source": "auto-ga4"
-    },
-    {
-      "path": "/column/acuvue-zenkindai-hikaku",
-      "slug": "acuvue-zenkindai-hikaku",
-      "title": "acuvue-zenkindai-hikaku",
-      "metrics": {
-        "sessions": 8,
-        "bounceRate": 0,
-        "avgSessionDuration": 237.183509,
-        "affiliateClicks": 0
-      },
-      "flags": [
-        "no_affiliate_clicks"
-      ],
-      "flagLabels": [
-        "セッション8件・affiliate_clickゼロ"
-      ],
-      "analysis": {
-        "h2Count": 3,
-        "h3Count": 6,
-        "hasAffiliateLinks": false,
-        "ctaCount": 0,
-        "contentChars": 76173
-      },
-      "causes": [
-        "アフィリエイトリンク（楽天・A8）が記事に存在しない"
-      ],
-      "suggestions": [
-        "関連する楽天またはA8アフィリエイトリンクを記事内に追加する"
-      ],
-      "status": "未対応",
       "business": "lens-navi",
       "priority": "low",
       "source": "auto-ga4"
