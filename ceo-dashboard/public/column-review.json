@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T01:11:38.497Z",
+  "generatedAt": "2026-12-24T01:16:34.210Z",
   "dataDateRange": {
     "start": "28daysAgo",
     "end": "today"
@@ -9,27 +9,27 @@
   "flaggedCount": 4,
   "flaggedArticles": [
     {
-      "path": "/column/dailies-total1-vs-oasys",
-      "slug": "dailies-total1-vs-oasys",
-      "title": "dailies-total1-vs-oasys",
+      "path": "/column/multifocal-contact-rogansetsu",
+      "slug": "multifocal-contact-rogansetsu",
+      "title": "multifocal-contact-rogansetsu",
       "metrics": {
-        "sessions": 16,
-        "bounceRate": 0.25,
-        "avgSessionDuration": 116.61303287499999,
+        "sessions": 17,
+        "bounceRate": 0.29411764705882354,
+        "avgSessionDuration": 24.83459523529412,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション16件・affiliate_clickゼロ"
+        "セッション17件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 4,
-        "h3Count": 2,
+        "h3Count": 4,
         "hasAffiliateLinks": true,
         "ctaCount": 1,
-        "contentChars": 81397
+        "contentChars": 71386
       },
       "causes": [
         "CTAが1箇所（末尾）のみで、早期離脱ユーザーに訴求できていない"
@@ -43,27 +43,27 @@
       "source": "auto-ga4"
     },
     {
-      "path": "/column/multifocal-contact-rogansetsu",
-      "slug": "multifocal-contact-rogansetsu",
-      "title": "multifocal-contact-rogansetsu",
+      "path": "/column/dailies-total1-vs-oasys",
+      "slug": "dailies-total1-vs-oasys",
+      "title": "dailies-total1-vs-oasys",
       "metrics": {
-        "sessions": 16,
-        "bounceRate": 0.3125,
-        "avgSessionDuration": 21.0948476875,
+        "sessions": 15,
+        "bounceRate": 0.26666666666666666,
+        "avgSessionDuration": 121.9013858,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション16件・affiliate_clickゼロ"
+        "セッション15件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 4,
-        "h3Count": 4,
+        "h3Count": 2,
         "hasAffiliateLinks": true,
         "ctaCount": 1,
-        "contentChars": 71386
+        "contentChars": 81397
       },
       "causes": [
         "CTAが1箇所（末尾）のみで、早期離脱ユーザーに訴求できていない"
@@ -115,16 +115,16 @@
       "slug": "vr-game-osusume-2026",
       "title": "VRゲーム・アプリおすすめ2026【Meta Quest 3対応・ジャンル別ランキング】",
       "metrics": {
-        "sessions": 11,
-        "bounceRate": 0.2727272727272727,
-        "avgSessionDuration": 87.586206,
+        "sessions": 12,
+        "bounceRate": 0.25,
+        "avgSessionDuration": 82.07954691666667,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション11件・affiliate_clickゼロ"
+        "セッション12件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 3,
@@ -247,13 +247,13 @@
       "source": "auto-ga4"
     },
     {
-      "path": "/column/smile-surgery-guide-2026",
-      "slug": "smile-surgery-guide-2026",
-      "title": "スマイル手術（SMILE）完全ガイド2026【レーシックとの違い・費用・体験談】",
+      "path": "/column/vr-shiryoku-warui",
+      "slug": "vr-shiryoku-warui",
+      "title": "視力が悪い人のVRゴーグル対策【コンタクト・度付きインサート・メガネスペーサー完全ガイド】",
       "metrics": {
         "sessions": 9,
-        "bounceRate": 0.3333333333333333,
-        "avgSessionDuration": 159.00796033333333,
+        "bounceRate": 0.6666666666666666,
+        "avgSessionDuration": 11.301098444444444,
         "affiliateClicks": 0
       },
       "flags": [
@@ -266,8 +266,8 @@
         "h2Count": 4,
         "h3Count": 2,
         "hasAffiliateLinks": true,
-        "ctaCount": 3,
-        "contentChars": 72333
+        "ctaCount": 4,
+        "contentChars": 66599
       },
       "causes": [
         "affiliate_clickイベントが未計測。GA4計測が最近実装されたためデータ蓄積中の可能性がある"
