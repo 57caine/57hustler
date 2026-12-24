@@ -48,7 +48,7 @@ jobs:
           TODAY="$(TZ=Asia/Tokyo date +%F)"
           # New cadence replaces legacy automatic slots from the cutover date.
           if [[ "$TODAY" > 2026-11-28 ]]; then
-            if [[ "$EVENT_NAME" == "schedule" ]]; then
+            if [[ "$EVENT_NAME" == "schedule" || "$EVENT_NAME" == "workflow_run" ]]; then
               node scripts/plan-threads-daily.mjs
             fi
             exit 0

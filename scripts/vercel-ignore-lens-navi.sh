@@ -19,7 +19,11 @@ PREV="${VERCEL_GIT_PREVIOUS_SHA:-HEAD^}"
 
 git diff --quiet "$PREV" HEAD -- . \
   :!school-navi :!shikaku-navi :!shop-navi :!yonaka-uranai :!ceo-dashboard :!rakutabi :!pet-bousai :!.github :!data \
-  :!CLAUDE.md :!AGENTS.md
+  :!CLAUDE.md :!AGENTS.md \
+  :!scripts/lib/threads-api-error.mjs :!scripts/lib/threads-daily-slots.mjs \
+  :!scripts/plan-threads-daily.mjs :!scripts/post-rakutabi-hotel-threads.mjs \
+  :!tests/rakutabi-hotel-threads.test.mjs :!tests/threads-lens-fallback.test.mjs \
+  :!scripts/vercel-ignore-lens-navi.sh
 CODE_DIFF=$?
 
 git diff --quiet "$PREV" HEAD -- \

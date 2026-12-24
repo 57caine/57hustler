@@ -5,6 +5,7 @@
  * Dry-run unless --publish and ENABLE_ORGANIC_THREADS_PUBLISH=true.
  */
 import { readFile } from 'node:fs/promises';
+import { threadsApiError } from './lib/threads-api-error.mjs';
 import { selectPhotoMedia, photoCreditMessages } from './lib/rakutabi-photo-policy.mjs';
 import { validateHotelBookingLink } from './lib/rakutabi-rakuten-measurement.mjs';
 const args=process.argv.slice(2);
@@ -41,8 +42,24 @@ const marker='【宿番号 '+post.hotelNo+'・企画'+day+'】';
 // Keep the historical marker for deduplicating already published old-format posts,
 // but never show internal campaign identifiers in new public captions.
 const legacyCaption='【PR】 '+post.caption;
-const caption=post.caption+'\n\n【広告】';
-const reply='「'+post.hotelName+'」が気になった方はこちらから宿泊プランを見られます👇\n【広告】楽天トラベル\n'+post.bookingUrl;
+const legacyAdCaption=post.caption+'\n\n【広告】';
+// Only a documented, per-post review may omit parent disclosure.
+// Unknown or mandatory cases retain a prominent, plain-language disclosure.
+const decision=post.parentDisclosureDecision;
+const optional=decision?.status==='optional'
+ && decision?.rakutenBasicOnly===true
+ && decision?.noAdvertiserInvolvement===true
+ && decision?.noOtherCompensation===true
+ && decision?.platformDisclosureNotRequired===true
+ && typeof decision?.reviewedBy==='string' && !!decision.reviewedBy.trim()
+ && /^\d{4}-\d{2}-\d{2}$/.test(decision?.reviewedAt??'')
+ && typeof decision?.evidenceRef==='string' && !!decision.evidenceRef.trim()
+ && decision?.hotelNo===post.hotelNo
+ && decision?.day===day;
+const disclosedCaption='予約案内にはアフィリエイト広告を利用しています。\n\n'+post.caption;
+const caption=optional?post.caption:disclosedCaption;
+const reply='「'+post.hotelName+'」が気になった方はこちらから宿泊プランを見られます👇\n【PR】楽天トラベル\n'+post.bookingUrl;
+const knownCaptions=new Set([caption,post.caption,legacyCaption,legacyAdCaption,disclosedCaption].map(x=>x.trim()));
 const photoCredits=photoCreditMessages(photos);
 if(caption.length>500||reply.length>500)throw new Error('Threads 500 character limit exceeded');
 console.log(JSON.stringify({mode:publish?'publish':'dry-run',hotelNo:post.hotelNo,hotelName:post.hotelName,mediaType,photos:photos.map(p=>({url:p.url,alt:p.alt,rights:p.rights})),nearbySources:post.nearbySources,caption,reply,photoCredits},null,2));
@@ -57,7 +74,7 @@ async function call(path,form,stage) {
   response=await fetch(API+path,{method:form?'POST':'GET',...(form?{body:new URLSearchParams({...form,access_token:token})}:{}) ,signal:AbortSignal.timeout(20000)});
   json=await response.json();
  }catch{throw new Error(stage+' result ambiguous: inspect public account history BEFORE retry');}
- if(!response.ok||json.error)throw new Error(stage+' failed (HTTP '+response.status+', code '+(json.error?.code??'unknown')+')');
+ if(!response.ok||json.error)throw new Error(threadsApiError(stage,response.status,json.error,token));
  return json;
 }
 const me=await call('/me?'+new URLSearchParams({fields:'id,username',access_token:token}),null,'identity');
@@ -76,7 +93,7 @@ for(let page=0;page<10;page++){
  if(!after)break;
 }
 if(!complete)throw new Error('Cannot exhaust history; abort to prevent duplicate');
-let parent=history.find(p=>typeof p.text==='string' && (p.text.includes(marker) || p.text.trim()===caption.trim() || p.text.trim()===legacyCaption.trim()));
+let parent=history.find(p=>typeof p.text==='string' && (p.text.includes(marker) || knownCaptions.has(p.text.trim())));
 if(parent){
  const linked=history.find(p=>String(p.reply_to_id??'')===String(parent.id)&&typeof p.text==='string'&&p.text.includes(post.bookingUrl));
  if(linked){console.log(JSON.stringify({status:'already-published',parentId:parent.id,replyId:linked.id}));process.exit(0);}
