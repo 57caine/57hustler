@@ -164,7 +164,7 @@ export default async function ProductPage({ params }: Props) {
             <div className="bg-sky-600 text-white rounded w-7 h-7 flex items-center justify-center text-sm font-bold flex-shrink-0">2</div>
             <div>
               <p className="font-semibold text-gray-800 text-sm">ショップで購入</p>
-              <p className="text-xs text-gray-600 mt-0.5">下の表で送料込み最安値を比較</p>
+              <p className="text-xs text-gray-600 mt-0.5">下の表で掲載セット価格を比較（送料別途確認）</p>
             </div>
           </div>
           <div className="flex items-start gap-3">
@@ -187,7 +187,7 @@ export default async function ProductPage({ params }: Props) {
       {/* Price Table */}
       <div id="price-comparison" className="scroll-mt-6 bg-white rounded-xl border border-gray-200 overflow-hidden mb-8">
         <div className="px-6 py-4 border-b border-gray-100">
-          <h2 className="text-lg font-bold text-gray-800">ショップ別価格比較（送料込み）</h2>
+          <h2 className="text-lg font-bold text-gray-800">ショップ別価格比較（送料・割引条件別）</h2>
         </div>
         <PriceTable prices={product.prices} productName={product.name} />
         {['1day', '2week'].includes(product.category) && <div className="px-6 pb-5"><a href="#annual-cost" className="block text-center bg-sky-100 hover:bg-sky-200 text-sky-900 font-semibold rounded-lg py-3">年間コストを見てみる！ →</a></div>}
