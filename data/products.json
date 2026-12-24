@@ -155,39 +155,43 @@
       "manufacturer": "シード",
       "category": "1day",
       "subcategory": "clear",
-      "description": "国産コンタクトレンズメーカーが作る高品質ワンデー。コスパ最強。",
+      "description": "シードの国内生産の1日使い捨てレンズ。32枚・96枚包装があります。",
       "features": [
-        "国産品質",
-        "高含水率",
-        "コスパ最強"
+        "国内生産",
+        "UVカット",
+        "32枚・96枚包装"
       ],
       "bc": "8.8",
       "dia": "14.2",
-      "waterContent": "57%",
+      "waterContent": "58%",
       "image": "/images/seed-1day-pure.jpg",
       "slug": "seed-1day-pure",
       "popularity": 85
     },
     {
       "id": "neo-sight-1day",
-      "name": "ネオサイト ワンデー シリコーン UV",
-      "brand": "seed",
-      "brandName": "シード",
-      "manufacturer": "シード",
+      "name": "ネオサイトワンデー アクアモイスト",
+      "brand": "aire",
+      "brandName": "アイレ",
+      "manufacturer": "アイレ",
       "category": "1day",
       "subcategory": "clear",
-      "description": "国産シリコーンハイドロゲルワンデー。高い酸素透過率で夜遅くまで快適。",
+      "description": "アイレの1日使い捨てクリアレンズ。MPCポリマーを配合した保湿性素材を採用。",
       "features": [
-        "シリコーンハイドロゲル",
-        "高酸素透過率",
-        "UVカット"
+        "1日使い捨て",
+        "非イオン性素材",
+        "BC 8.6・8.9"
       ],
-      "bc": "8.8",
-      "dia": "14.2",
-      "waterContent": "33%",
+      "bc": "8.6",
+      "dia": "14.0",
+      "waterContent": "38.6%",
       "image": "/images/neo-sight.jpg",
       "slug": "neo-sight-1day",
-      "popularity": 77
+      "popularity": 77,
+      "bcOptions": [
+        "8.6",
+        "8.9"
+      ]
     },
     {
       "id": "menicon-1day",
@@ -239,7 +243,7 @@
       "manufacturer": "ジョンソン・エンド・ジョンソン",
       "category": "2week",
       "subcategory": "clear",
-      "description": "HYDRACLEAR® PLUSテクノロジーで2週間快適装用。乾きにくさNo.1。",
+      "description": "終日装用の2週間交換レンズ。シリコーンハイドロゲル素材、1箱6枚入り。",
       "features": [
         "HYDRACLEAR PLUS",
         "UV保護",
@@ -250,7 +254,11 @@
       "waterContent": "38%",
       "image": "/images/acuvue-oasys-2week.jpg",
       "slug": "acuvue-oasys-2week",
-      "popularity": 92
+      "popularity": 92,
+      "bcOptions": [
+        "8.4",
+        "8.8"
+      ]
     },
     {
       "id": "seed-2week-pure",
@@ -930,13 +938,13 @@
       "brand": "coopervision",
       "brandName": "クーパービジョン",
       "manufacturer": "クーパービジョン",
-      "category": "monthly",
+      "category": "2week",
       "subcategory": "multifocal",
-      "description": "Balanced Progressive Technology採用のマンスリー遠近両用コンタクトレンズ。",
+      "description": "クーパービジョンの2週間交換型の遠近両用コンタクトレンズ。",
       "features": [
         "遠近両用",
         "シリコーンハイドロゲル",
-        "マンスリー"
+        "2週間交換"
       ],
       "bc": "8.6",
       "dia": "14.0",
@@ -2139,6 +2147,13 @@
       "nameEn": "GEO",
       "manufacturer": "GEO Medical",
       "country": "韓国"
+    },
+    {
+      "slug": "aire",
+      "name": "アイレ",
+      "nameEn": "AIRE",
+      "manufacturer": "アイレ",
+      "country": "日本"
     }
   ],
   "categories": [
@@ -2171,7 +2186,7 @@
     {
       "id": "lensquick",
       "name": "レンズクイック",
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+ZTFR6",
       "affiliateParam": "",
       "shipping": 330,
       "freeShippingMin": 3300,

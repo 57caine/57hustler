@@ -20,6 +20,7 @@ interface PriceRecord {
   url: string;
   inStock: boolean;
   lastUpdated: string;
+  reviewedPriceSource?: string;
 }
 
 interface PricesData {
@@ -130,10 +131,70 @@ function getSelectorsForUrl(url: string): string[] {
   return ['[class*="tax-price"]', '[class*="item-price"]', '[class*="price"]', '.price', '#price'];
 }
 
-async function scrapePriceFromPage(page: Page, url: string): Promise<number | null> {
+// For independently reviewed offers, never use the general page-wide price fallback.
+const REVIEWED_NAMES: Record<string, string> = {
+  'neo-sight-1day': 'ネオサイトワンデーアクアモイスト',
+  'seed-1day-pure': 'ワンデーピュアうるおいプラス',
+  'acuvue-oasys-2week': 'アキュビューオアシス',
+  'biofinity-multifocal': 'バイオフィニティマルチフォーカル',
+};
+function normalizedName(s: unknown): string {
+  return typeof s === 'string' ? s.normalize('NFKC').replace(/[\s®™]/g, '') : '';
+}
+function sameSellerPage(a: string, b: string): boolean {
+  try {
+    const x = new URL(a), y = new URL(b);
+    return x.protocol === 'https:' && y.protocol === 'https:' && x.origin === y.origin &&
+      decodeURIComponent(x.pathname).replace(/\/$/, '') === decodeURIComponent(y.pathname).replace(/\/$/, '');
+  } catch { return false; }
+}
+function extractReviewedPrice(jsonTexts: string[], product: PriceRecord, currentUrl: string): number | null {
+  if (!product.reviewedPriceSource || !sameSellerPage(product.reviewedPriceSource, currentUrl)) return null;
+  const expected = REVIEWED_NAMES[product.productId];
+  if (!expected) return null;
+  const values: number[] = [];
+  for (const raw of jsonTexts) {
+    try {
+      const data: unknown = JSON.parse(raw);
+      const visit = (node: unknown): void => {
+        if (Array.isArray(node)) { node.forEach(visit); return; }
+        if (!node || typeof node !== 'object') return;
+        const x = node as Record<string, unknown>;
+        if (Array.isArray(x['@graph'])) x['@graph'].forEach(visit);
+        const type = x['@type'];
+        if (!(type === 'Product' || (Array.isArray(type) && type.includes('Product')))) return;
+        const name = normalizedName(x.name);
+        if (!name.includes(expected) || /乱視|定期便|ビューサポート/.test(name) ||
+          (product.productId === 'acuvue-oasys-2week' && /ワンデー|1day/i.test(name))) return;
+        const pack = name.match(/(\d+)箱/);
+        if (product.boxes > 1 ? !pack || Number(pack[1]) !== product.boxes : pack && Number(pack[1]) !== 1) return;
+        const count = name.match(/(\d+)枚/);
+        if (count && Number(count[1]) !== product.lensCount) return;
+        if (product.boxes > 1 && (!count || Number(count[1]) !== product.lensCount)) return;
+        const offers = Array.isArray(x.offers) ? x.offers : [x.offers];
+        if (offers.length !== 1 || !offers[0] || typeof offers[0] !== 'object') return;
+        const offer = offers[0] as Record<string, unknown>;
+        if (offer['@type'] !== 'Offer' || offer.priceCurrency !== 'JPY' ||
+          !/\/InStock$/.test(String(offer.availability))) return;
+        if (typeof offer.url === 'string' && !sameSellerPage(product.reviewedPriceSource!, offer.url)) return;
+        const price = Number(offer.price);
+        if (Number.isInteger(price) && price >= 500 && price <= 30000) values.push(price);
+      };
+      visit(data);
+    } catch { /* malformed JSON-LD is not price evidence */ }
+  }
+  const distinct = [...new Set(values)];
+  return distinct.length === 1 ? distinct[0] : null;
+}
+
+async function scrapePriceFromPage(page: Page, url: string, reviewed?: PriceRecord): Promise<number | null> {
   try {
     await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 20000 });
     await page.waitForTimeout(600);
+    if (reviewed) {
+      const jsonTexts = await page.locator('script[type="application/ld+json"]').allTextContents();
+      return extractReviewedPrice(jsonTexts, reviewed, page.url());
+    }
 
     for (const sel of getSelectorsForUrl(url)) {
       try {
@@ -175,7 +236,9 @@ async function scrapePriceFromPage(page: Page, url: string): Promise<number | nu
 
 async function scrapeAllPrices(
   urlMap: Record<string, Record<string, string>>,
+  currentPrices: PriceRecord[],
 ): Promise<Map<string, number>> {
+  const reviewedRows = new Map(currentPrices.filter(p => p.reviewedPriceSource).map(p => [`${p.storeId}::${p.productId}`, p]));
   const older = '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
   const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ??
     (fs.existsSync(older) ? older : undefined);
@@ -200,7 +263,7 @@ async function scrapeAllPrices(
   for (const [storeId, products] of Object.entries(urlMap)) {
     if (SKIP_STORES.has(storeId)) continue;
 
-    const entries = Object.entries(products);
+    const entries = Object.entries(products).filter(([id, url]) => !REVIEWED_NAMES[id] || (reviewedRows.has(`${storeId}::${id}`) && sameSellerPage(reviewedRows.get(`${storeId}::${id}`)!.reviewedPriceSource!, url)));
     if (entries.length === 0) continue;
 
     console.log(`\n[${storeId}] ${entries.length}商品...`);
@@ -211,7 +274,7 @@ async function scrapeAllPrices(
         batch.map(async ([productId, url]) => {
           const page = await context.newPage();
           try {
-            return { productId, price: await scrapePriceFromPage(page, url) };
+            return { productId, price: await scrapePriceFromPage(page, url, reviewedRows.get(`${storeId}::${productId}`)) };
           } finally {
             await page.close();
           }
@@ -246,7 +309,7 @@ async function main(): Promise<void> {
   );
 
   console.log(`=== 価格スクレイピング開始: ${new Date().toISOString()} ===`);
-  const scraped = await scrapeAllPrices(urlMap);
+  const scraped = await scrapeAllPrices(urlMap, currentData.prices);
 
   const now = new Date().toISOString();
   let updated = 0;
@@ -260,7 +323,7 @@ async function main(): Promise<void> {
     const newPrice = scraped.get(`${record.storeId}::${record.productId}`);
     if (!newPrice) {
       kept++;
-      return { ...record, lastUpdated: now };
+      return record.reviewedPriceSource ? record : { ...record, lastUpdated: now };
     }
 
     // 極端な異常値のみ除外（extractPrice で 500〜30000 は保証済み）
@@ -271,7 +334,7 @@ async function main(): Promise<void> {
         `  ⚠ 疑わしい値: ${record.storeId}/${record.productId} ¥${record.price}→¥${newPrice} (${changeRatio.toFixed(1)}x) → 保持`,
       );
       kept++;
-      return { ...record, lastUpdated: now };
+      return record.reviewedPriceSource ? record : { ...record, lastUpdated: now };
     }
 
     updated++;

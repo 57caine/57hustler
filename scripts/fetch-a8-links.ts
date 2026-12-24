@@ -195,13 +195,21 @@ async function fetchLinks(jsessionId: string): Promise<StoreLink[]> {
 }
 
 // ── products.json 更新 ────────────────────────────────────
+const LENSQUICK_PROGRAM = 's00000009457006';
+const LENSQUICK_LEGACY = 'https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6';
+const LENSQUICK_VERIFIED = 'https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+ZTFR6';
+function allowedStoreLink(link: StoreLink): boolean {
+  if (link.storeId === 'lensquick') return link.programId === LENSQUICK_PROGRAM && link.affiliateUrl === LENSQUICK_VERIFIED;
+  return link.affiliateUrl !== LENSQUICK_LEGACY && link.affiliateUrl !== LENSQUICK_VERIFIED && link.programId !== LENSQUICK_PROGRAM;
+}
+
 function updateProductsJson(links: StoreLink[]): void {
   if (links.length === 0) return;
   const filePath = path.join(process.cwd(), 'data', 'products.json');
   const data = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
 
   for (const store of data.stores) {
-    const found = links.find((l) => l.storeId === store.id);
+    const found = links.find((l) => l.storeId === store.id && allowedStoreLink(l));
     if (found) {
       store.url = found.affiliateUrl;
       store.affiliateParam = '';
@@ -221,8 +229,8 @@ function updatePricesJson(links: StoreLink[]): void {
 
   let updated = 0;
   for (const price of data.prices) {
-    const found = links.find((l) => l.storeId === price.storeId);
-    if (found) {
+    const found = links.find((l) => l.storeId === price.storeId && allowedStoreLink(l));
+    if (found && !price.officialAffiliateImpressionUrl && !price.directOnly && (price.storeId !== 'lensquick' || price.url === LENSQUICK_LEGACY || price.url === LENSQUICK_VERIFIED)) {
       price.url = found.affiliateUrl;
       updated++;
     }

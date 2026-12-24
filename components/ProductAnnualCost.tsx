@@ -48,12 +48,12 @@ export default function ProductAnnualCost({ prices, category, productName }: { p
   const annualTarget = period === 12 ? productBundles?.[selected.storeId] : undefined;
   const fallbackLink = selected.url + selected.store.affiliateParam;
   // Direct bundles are shown only when they can retain the A8 tracking hop.
-  const trackedBundle = annualTarget && selected.store.url.includes('px.a8.net') ? annualTarget : undefined;
+  const trackedBundle = !selected.directOnly && !selected.officialAffiliateImpressionUrl && annualTarget && selected.store.url.includes('px.a8.net') ? annualTarget : undefined;
   const destinationLink = trackedBundle
     ? `${selected.store.url}&a8ejpredirect=${encodeURIComponent(trackedBundle.url)}${selected.store.affiliateParam}`
     : fallbackLink;
 
-  const isTrackedDestination = (destinationLink.includes('px.a8.net') || destinationLink.includes('afl.rakuten.co.jp')) &&
+  const isTrackedDestination = (destinationLink.includes('px.a8.net') || destinationLink.includes('afl.rakuten.co.jp') || Boolean(selected.directOnly && selected.reviewedPriceSource === destinationLink)) &&
     destinationLink.startsWith('https://') &&
     (Boolean(trackedBundle) || hasProductDetailDestination(selected.productId, selected.storeId));
 

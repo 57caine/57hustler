@@ -61,10 +61,14 @@ export default function PriceTable({ prices, productName }: PriceTableProps) {
 
   return (
     <div>
+      {prices.filter(p => p.productId === 'acuvue-oasys-2week' && p.storeId === 'lensquick' && p.officialAffiliateImpressionUrl === 'https://www17.a8.net/0.gif?a8mat=4B4176+6GSJUQ+20YY+15NWWY' && p.url === 'https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+15NWWY&a8ejpredirect=https%3A%2F%2Fwww.lensquick.jp%2Fitem%2FC_2WOA.html').slice(0, 1).map(p => (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img key={p.storeId} src={p.officialAffiliateImpressionUrl} width={1} height={1} alt="" aria-hidden="true" />
+      ))}
       <div className="flex items-start gap-2 bg-yellow-50 border border-yellow-200 rounded-lg px-4 py-3 mb-3 text-sm text-yellow-800">
         <TriangleAlert className="w-4 h-4 flex-shrink-0 mt-0.5" />
         <span>
-          初期表示は両眼で1年使った場合の総額目安順です。1箱あたりの換算価格でも並べ替えられます。最新のまとめ買い価格・送料・クーポンはリンク先でご確認ください。
+          初期表示は両眼で1年使った場合の総額目安順です。1箱あたりの換算価格でも並べ替えられます。掲載価格は取得時点の目安です。送料・クーポン・度数別在庫・最新価格はリンク先でご確認ください。
         </span>
       </div>
       {/* On phones, keep each store, both prices and the purchase action together. */}

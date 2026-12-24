@@ -13,6 +13,7 @@ export type Product = {
   description: string;
   features: string[];
   bc: string;
+  bcOptions?: string[];
   dia: string;
   waterContent: string;
   image: string;
@@ -56,6 +57,9 @@ export type Price = {
   url: string;
   inStock: boolean;
   lastUpdated: string;
+  reviewedPriceSource?: string;
+  directOnly?: boolean;
+  officialAffiliateImpressionUrl?: string;
 };
 
 export type ProductWithPrices = Product & {
@@ -130,7 +134,16 @@ export function getPricesForProduct(productId: string): (Price & { store: Store 
       const productUrl = storeMap?.[price.productId];
 
       let finalUrl: string;
-      if (productUrl && store.url.includes('px.a8.net')) {
+      if (price.officialAffiliateImpressionUrl && price.productId === 'acuvue-oasys-2week' && price.storeId === 'lensquick' &&
+          price.url === 'https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+15NWWY&a8ejpredirect=https%3A%2F%2Fwww.lensquick.jp%2Fitem%2FC_2WOA.html' &&
+          price.officialAffiliateImpressionUrl === 'https://www17.a8.net/0.gif?a8mat=4B4176+6GSJUQ+20YY+15NWWY' &&
+          productUrl === 'https://www.lensquick.jp/item/C_2WOA.html') {
+        // Preserve the exact owner-issued A8 product material, not a reconstructed URL.
+        finalUrl = price.url;
+      } else if (price.directOnly && productUrl && price.reviewedPriceSource === productUrl) {
+        // Verified normal seller destination; do not invent a product-specific affiliate link.
+        finalUrl = productUrl;
+      } else if (productUrl && store.url.includes('px.a8.net')) {
         // A8.net: アフィリエイト追跡 + 商品個別ページへ遷移
         finalUrl = `${store.url}&a8ejpredirect=${encodeURIComponent(productUrl)}`;
       } else {
@@ -172,10 +185,10 @@ export function calcTotalPrice(price: number, store: Store): number {
 }
 
 export function getAllBCValues(): string[] {
-  const values = productsData.products.map((p) => p.bc).filter(Boolean);
+  const values = getAllProducts().flatMap((p) => p.bcOptions ?? [p.bc]).filter(Boolean);
   return [...new Set(values)].sort((a, b) => parseFloat(a) - parseFloat(b));
 }
 
 export function getProductsByBC(bc: string): Product[] {
-  return productsData.products.filter((p) => p.bc === bc) as Product[];
+  return getAllProducts().filter((p) => (p.bcOptions ?? [p.bc]).includes(bc));
 }

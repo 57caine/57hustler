@@ -224,46 +224,41 @@
     {
       "productId": "seed-1day-pure",
       "storeId": "at-lens",
-      "price": 1580,
-      "pricePerBox": 1530,
+      "price": 2166,
+      "pricePerBox": 2166,
       "boxes": 1,
       "lensCount": 32,
       "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6D7WOI+20YY+TU14H",
       "inStock": true,
-      "lastUpdated": "2026-12-24T01:04:52.472Z"
+      "lastUpdated": "2026-12-24T04:13:44Z",
+      "reviewedPriceSource": "https://www.atlens.jp/item/K_SE_1P32Z0_01_H.html",
+      "directOnly": true
     },
     {
       "productId": "seed-1day-pure",
       "storeId": "lens24",
-      "price": 11340,
-      "pricePerBox": 1890,
+      "price": 15576,
+      "pricePerBox": 2596,
       "boxes": 6,
       "lensCount": 32,
       "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+61WO6Q+2GRU+HZI6P",
       "inStock": true,
-      "lastUpdated": "2026-12-24T01:04:52.472Z"
-    },
-    {
-      "productId": "seed-1day-pure",
-      "storeId": "lenszero",
-      "price": 2165,
-      "pricePerBox": 2165,
-      "boxes": 1,
-      "lensCount": 32,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+5ZIXRM+76W+NV1XD",
-      "inStock": true,
-      "lastUpdated": "2026-12-24T01:04:52.472Z"
+      "lastUpdated": "2026-12-24T04:13:44Z",
+      "reviewedPriceSource": "https://www.24lens.jp/products/os/pid/SD1DPUP32!6/",
+      "directOnly": true
     },
     {
       "productId": "seed-1day-pure",
       "storeId": "lensup",
-      "price": 11340,
-      "pricePerBox": 1890,
+      "price": 15594,
+      "pricePerBox": 2599,
       "boxes": 6,
       "lensCount": 32,
       "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+5YXI5U+2GRU+NY9O1",
       "inStock": true,
-      "lastUpdated": "2026-12-24T01:04:52.472Z"
+      "lastUpdated": "2026-12-24T04:13:44Z",
+      "reviewedPriceSource": "https://www.lensup.jp/products/os/pid/SD1DPUP32!6/",
+      "directOnly": true
     },
     {
       "productId": "seed-1day-pure",
@@ -274,18 +269,8 @@
       "lensCount": 32,
       "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+604DDE+76W+ZQV5T",
       "inStock": true,
-      "lastUpdated": "2026-12-24T01:04:52.472Z"
-    },
-    {
-      "productId": "seed-1day-pure",
-      "storeId": "lenschampio",
-      "price": 1570,
-      "pricePerBox": 1650,
-      "boxes": 1,
-      "lensCount": 32,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+5O7P9U+2WGA+HYV1D",
-      "inStock": true,
-      "lastUpdated": "2026-12-24T01:04:52.472Z"
+      "lastUpdated": "2026-12-24T04:13:44Z",
+      "reviewedPriceSource": "https://www.lensmode.com/goods/index/gc/S1P/"
     },
     {
       "productId": "menicon-1day",
@@ -340,7 +325,8 @@
       "lensCount": 6,
       "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6D7WOI+20YY+TU14H",
       "inStock": true,
-      "lastUpdated": "2026-12-24T01:04:52.472Z"
+      "lastUpdated": "2026-12-24T04:13:44Z",
+      "reviewedPriceSource": "https://www.atlens.jp/item/C_2WOA.html"
     },
     {
       "productId": "acuvue-oasys-2week",
@@ -351,18 +337,8 @@
       "lensCount": 6,
       "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+61WO6Q+2GRU+HZI6P",
       "inStock": true,
-      "lastUpdated": "2026-12-24T01:04:52.472Z"
-    },
-    {
-      "productId": "acuvue-oasys-2week",
-      "storeId": "lenszero",
-      "price": 7656,
-      "pricePerBox": 3828,
-      "boxes": 2,
-      "lensCount": 6,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+5ZIXRM+76W+NV1XD",
-      "inStock": true,
-      "lastUpdated": "2026-12-24T01:04:52.472Z"
+      "lastUpdated": "2026-12-24T04:13:44Z",
+      "reviewedPriceSource": "https://www.24lens.jp/products/os/pid/JJ2WAO/"
     },
     {
       "productId": "acuvue-oasys-2week",
@@ -373,7 +349,8 @@
       "lensCount": 6,
       "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+5YXI5U+2GRU+NY9O1",
       "inStock": true,
-      "lastUpdated": "2026-12-24T01:04:52.472Z"
+      "lastUpdated": "2026-12-24T04:13:44Z",
+      "reviewedPriceSource": "https://www.lensup.jp/products/os/pid/JJ2WAO/"
     },
     {
       "productId": "biofinity",
@@ -525,7 +502,7 @@
       "pricePerBox": 2339,
       "boxes": 1,
       "lensCount": 30,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+ZTFR6",
       "inStock": true,
       "lastUpdated": "2026-12-24T01:04:52.472Z"
     },
@@ -536,7 +513,7 @@
       "pricePerBox": 2025,
       "boxes": 1,
       "lensCount": 30,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+ZTFR6",
       "inStock": true,
       "lastUpdated": "2026-12-24T01:04:52.472Z"
     },
@@ -547,20 +524,22 @@
       "pricePerBox": 3399,
       "boxes": 1,
       "lensCount": 30,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+ZTFR6",
       "inStock": true,
       "lastUpdated": "2026-12-24T01:04:52.472Z"
     },
     {
       "productId": "seed-1day-pure",
       "storeId": "lensquick",
-      "price": 1700,
-      "pricePerBox": 1700,
+      "price": 2043,
+      "pricePerBox": 2043,
       "boxes": 1,
       "lensCount": 32,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+ZTFR6",
       "inStock": true,
-      "lastUpdated": "2026-12-24T01:04:52.472Z"
+      "lastUpdated": "2026-12-24T04:13:44Z",
+      "reviewedPriceSource": "https://www.lensquick.jp/item/K_SE_1P32Z0_01_H.html",
+      "directOnly": true
     },
     {
       "productId": "menicon-1day",
@@ -569,7 +548,7 @@
       "pricePerBox": 1625,
       "boxes": 1,
       "lensCount": 30,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+ZTFR6",
       "inStock": true,
       "lastUpdated": "2026-12-24T01:04:52.472Z"
     },
@@ -580,9 +559,11 @@
       "pricePerBox": 2069,
       "boxes": 1,
       "lensCount": 6,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+15NWWY&a8ejpredirect=https%3A%2F%2Fwww.lensquick.jp%2Fitem%2FC_2WOA.html",
       "inStock": true,
-      "lastUpdated": "2026-12-24T01:04:52.472Z"
+      "lastUpdated": "2026-12-24T04:13:44Z",
+      "reviewedPriceSource": "https://www.lensquick.jp/item/C_2WOA.html",
+      "officialAffiliateImpressionUrl": "https://www17.a8.net/0.gif?a8mat=4B4176+6GSJUQ+20YY+15NWWY"
     },
     {
       "productId": "biofinity",
@@ -591,7 +572,7 @@
       "pricePerBox": 2053,
       "boxes": 1,
       "lensCount": 6,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+ZTFR6",
       "inStock": true,
       "lastUpdated": "2026-12-24T01:04:52.472Z"
     },
@@ -602,7 +583,7 @@
       "pricePerBox": 1770,
       "boxes": 1,
       "lensCount": 10,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+ZTFR6",
       "inStock": true,
       "lastUpdated": "2026-12-24T01:04:52.472Z"
     },
@@ -695,50 +676,6 @@
       "lastUpdated": "2026-12-24T01:04:52.472Z"
     },
     {
-      "productId": "seed-1day-pure",
-      "storeId": "smile",
-      "price": 1790,
-      "pricePerBox": 1500,
-      "boxes": 1,
-      "lensCount": 32,
-      "url": "https://www.smilecl.jp/products/seed-1day-pure",
-      "inStock": false,
-      "lastUpdated": "2026-12-24T01:04:52.472Z"
-    },
-    {
-      "productId": "seed-1day-pure",
-      "storeId": "yodobashi",
-      "price": 1910,
-      "pricePerBox": 1710,
-      "boxes": 1,
-      "lensCount": 32,
-      "url": "https://www.yodobashi.com/product/seed-1day-pure",
-      "inStock": false,
-      "lastUpdated": "2026-12-24T01:04:52.472Z"
-    },
-    {
-      "productId": "acuvue-oasys-2week",
-      "storeId": "smile",
-      "price": 2640,
-      "pricePerBox": 2990,
-      "boxes": 1,
-      "lensCount": 6,
-      "url": "https://www.smilecl.jp/products/acuvue-oasys-2week",
-      "inStock": true,
-      "lastUpdated": "2026-12-24T01:04:52.472Z"
-    },
-    {
-      "productId": "acuvue-oasys-2week",
-      "storeId": "lensclub",
-      "price": 2460,
-      "pricePerBox": 3530,
-      "boxes": 1,
-      "lensCount": 6,
-      "url": "https://www.lensupclub.com/products/acuvue-oasys-2week",
-      "inStock": true,
-      "lastUpdated": "2026-12-24T01:04:52.472Z"
-    },
-    {
       "productId": "biofinity",
       "storeId": "smile",
       "price": 3010,
@@ -778,7 +715,7 @@
       "pricePerBox": 2751,
       "boxes": 1,
       "lensCount": 30,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+ZTFR6",
       "inStock": true,
       "lastUpdated": "2026-12-24T01:04:52.472Z"
     },
@@ -866,7 +803,7 @@
       "pricePerBox": 3050,
       "boxes": 1,
       "lensCount": 30,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+ZTFR6",
       "inStock": true,
       "lastUpdated": "2026-12-24T01:04:52.472Z"
     },
@@ -932,7 +869,7 @@
       "pricePerBox": 1710,
       "boxes": 1,
       "lensCount": 30,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+ZTFR6",
       "inStock": true,
       "lastUpdated": "2026-12-24T01:04:52.472Z"
     },
@@ -1020,7 +957,7 @@
       "pricePerBox": 2270,
       "boxes": 1,
       "lensCount": 30,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+ZTFR6",
       "inStock": false,
       "lastUpdated": "2026-12-24T01:04:52.472Z"
     },
@@ -1097,7 +1034,7 @@
       "pricePerBox": 3276,
       "boxes": 6,
       "lensCount": 30,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+ZTFR6",
       "inStock": true,
       "lastUpdated": "2026-12-24T01:04:52.472Z"
     },
@@ -1162,10 +1099,11 @@
       "price": 2060,
       "pricePerBox": 2060,
       "boxes": 1,
-      "lensCount": 32,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6",
+      "lensCount": 30,
+      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+ZTFR6",
       "inStock": true,
-      "lastUpdated": "2026-12-24T01:04:52.472Z"
+      "lastUpdated": "2026-12-24T04:13:44Z",
+      "reviewedPriceSource": "https://www.lensquick.jp/item/C_NEO1D_AM_1P.html"
     },
     {
       "productId": "neo-sight-1day",
@@ -1173,10 +1111,11 @@
       "price": 2060,
       "pricePerBox": 2060,
       "boxes": 1,
-      "lensCount": 32,
+      "lensCount": 30,
       "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6D7WOI+20YY+TU14H",
       "inStock": true,
-      "lastUpdated": "2026-12-24T01:04:52.472Z"
+      "lastUpdated": "2026-12-24T04:13:44Z",
+      "reviewedPriceSource": "https://www.atlens.jp/item/C_NEO1D_AM_1P.html"
     },
     {
       "productId": "neo-sight-1day",
@@ -1184,43 +1123,11 @@
       "price": 2060,
       "pricePerBox": 2060,
       "boxes": 1,
-      "lensCount": 32,
+      "lensCount": 30,
       "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+61WO6Q+2GRU+HZI6P",
       "inStock": true,
-      "lastUpdated": "2026-12-24T01:04:52.472Z"
-    },
-    {
-      "productId": "neo-sight-1day",
-      "storeId": "lenszero",
-      "price": 1970,
-      "pricePerBox": 2160,
-      "boxes": 1,
-      "lensCount": 32,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+5ZIXRM+76W+NV1XD",
-      "inStock": false,
-      "lastUpdated": "2026-12-24T01:04:52.472Z"
-    },
-    {
-      "productId": "neo-sight-1day",
-      "storeId": "lensya",
-      "price": 1860,
-      "pricePerBox": 2290,
-      "boxes": 1,
-      "lensCount": 32,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+61B8KY+1PQI+HV7V6",
-      "inStock": true,
-      "lastUpdated": "2026-12-24T01:04:52.472Z"
-    },
-    {
-      "productId": "neo-sight-1day",
-      "storeId": "famille",
-      "price": 2060,
-      "pricePerBox": 2060,
-      "boxes": 1,
-      "lensCount": 32,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+5NM9O2+1PQI+5ZU29",
-      "inStock": true,
-      "lastUpdated": "2026-12-24T01:04:52.472Z"
+      "lastUpdated": "2026-12-24T04:13:44Z",
+      "reviewedPriceSource": "https://www.24lens.jp/products/os/pid/AR1DNSM/"
     },
     {
       "productId": "seed-2week-pure",
@@ -1229,7 +1136,7 @@
       "pricePerBox": 1559,
       "boxes": 1,
       "lensCount": 6,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+ZTFR6",
       "inStock": true,
       "lastUpdated": "2026-12-24T01:04:52.472Z"
     },
@@ -1295,7 +1202,7 @@
       "pricePerBox": 1474,
       "boxes": 1,
       "lensCount": 6,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+ZTFR6",
       "inStock": true,
       "lastUpdated": "2026-12-24T01:04:52.472Z"
     },
@@ -1361,7 +1268,7 @@
       "pricePerBox": 1744,
       "boxes": 1,
       "lensCount": 3,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+ZTFR6",
       "inStock": true,
       "lastUpdated": "2026-12-24T01:04:52.472Z"
     },
@@ -1542,28 +1449,6 @@
       "lastUpdated": "2026-12-24T01:04:52.472Z"
     },
     {
-      "productId": "seed-1day-pure",
-      "storeId": "rakuten",
-      "price": 1620,
-      "pricePerBox": 1700,
-      "boxes": 1,
-      "lensCount": 32,
-      "url": "#rakuten",
-      "inStock": true,
-      "lastUpdated": "2026-12-24T01:04:52.472Z"
-    },
-    {
-      "productId": "neo-sight-1day",
-      "storeId": "rakuten",
-      "price": 1960,
-      "pricePerBox": 2170,
-      "boxes": 1,
-      "lensCount": 32,
-      "url": "#rakuten",
-      "inStock": true,
-      "lastUpdated": "2026-12-24T01:04:52.472Z"
-    },
-    {
       "productId": "menicon-1day",
       "storeId": "rakuten",
       "price": 1730,
@@ -1581,17 +1466,6 @@
       "pricePerBox": 2250,
       "boxes": 1,
       "lensCount": 30,
-      "url": "#rakuten",
-      "inStock": true,
-      "lastUpdated": "2026-12-24T01:04:52.472Z"
-    },
-    {
-      "productId": "acuvue-oasys-2week",
-      "storeId": "rakuten",
-      "price": 2960,
-      "pricePerBox": 2670,
-      "boxes": 1,
-      "lensCount": 6,
       "url": "#rakuten",
       "inStock": true,
       "lastUpdated": "2026-12-24T01:04:52.472Z"
@@ -1669,7 +1543,7 @@
       "pricePerBox": 3053,
       "boxes": 1,
       "lensCount": 6,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+ZTFR6",
       "inStock": true,
       "lastUpdated": "2026-12-24T01:04:52.472Z"
     },
@@ -1713,7 +1587,7 @@
       "pricePerBox": 1997,
       "boxes": 1,
       "lensCount": 30,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+ZTFR6",
       "inStock": true,
       "lastUpdated": "2026-12-24T01:04:52.472Z"
     },
@@ -1757,7 +1631,7 @@
       "pricePerBox": 1690,
       "boxes": 1,
       "lensCount": 30,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+ZTFR6",
       "inStock": true,
       "lastUpdated": "2026-12-24T01:04:52.472Z"
     },
@@ -1801,7 +1675,7 @@
       "pricePerBox": 2602,
       "boxes": 1,
       "lensCount": 30,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+ZTFR6",
       "inStock": true,
       "lastUpdated": "2026-12-24T01:04:52.472Z"
     },
@@ -1845,7 +1719,7 @@
       "pricePerBox": 4400,
       "boxes": 1,
       "lensCount": 3,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+ZTFR6",
       "inStock": true,
       "lastUpdated": "2026-12-24T01:04:52.472Z"
     },
@@ -1889,7 +1763,7 @@
       "pricePerBox": 3460,
       "boxes": 1,
       "lensCount": 3,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+ZTFR6",
       "inStock": false,
       "lastUpdated": "2026-12-24T01:04:52.472Z"
     },
@@ -2021,7 +1895,7 @@
       "pricePerBox": 2760,
       "boxes": 1,
       "lensCount": 30,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+ZTFR6",
       "inStock": true,
       "lastUpdated": "2026-12-24T01:04:52.472Z"
     },
@@ -2065,7 +1939,7 @@
       "pricePerBox": 1948,
       "boxes": 1,
       "lensCount": 6,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+ZTFR6",
       "inStock": true,
       "lastUpdated": "2026-12-24T01:04:52.472Z"
     },
@@ -2153,7 +2027,7 @@
       "pricePerBox": 2268,
       "boxes": 1,
       "lensCount": 30,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+ZTFR6",
       "inStock": true,
       "lastUpdated": "2026-12-24T01:04:52.472Z"
     },
@@ -2219,7 +2093,7 @@
       "pricePerBox": 4300,
       "boxes": 1,
       "lensCount": 30,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+ZTFR6",
       "inStock": true,
       "lastUpdated": "2026-12-24T01:04:52.472Z"
     },
@@ -2285,7 +2159,7 @@
       "pricePerBox": 3450,
       "boxes": 1,
       "lensCount": 30,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+ZTFR6",
       "inStock": true,
       "lastUpdated": "2026-12-24T01:04:52.472Z"
     },
@@ -2351,7 +2225,7 @@
       "pricePerBox": 1930,
       "boxes": 1,
       "lensCount": 6,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+ZTFR6",
       "inStock": true,
       "lastUpdated": "2026-12-24T01:04:52.472Z"
     },
@@ -2417,7 +2291,7 @@
       "pricePerBox": 4005,
       "boxes": 1,
       "lensCount": 6,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+ZTFR6",
       "inStock": true,
       "lastUpdated": "2026-12-24T01:04:52.472Z"
     },
@@ -2483,7 +2357,7 @@
       "pricePerBox": 3970,
       "boxes": 1,
       "lensCount": 30,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+ZTFR6",
       "inStock": true,
       "lastUpdated": "2026-12-24T01:04:52.472Z"
     },
@@ -2549,7 +2423,7 @@
       "pricePerBox": 2390,
       "boxes": 1,
       "lensCount": 30,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+ZTFR6",
       "inStock": true,
       "lastUpdated": "2026-12-24T01:04:52.472Z"
     },
@@ -2615,7 +2489,7 @@
       "pricePerBox": 3176,
       "boxes": 1,
       "lensCount": 30,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+ZTFR6",
       "inStock": true,
       "lastUpdated": "2026-12-24T01:04:52.472Z"
     },
@@ -2681,7 +2555,7 @@
       "pricePerBox": 2140,
       "boxes": 1,
       "lensCount": 3,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+ZTFR6",
       "inStock": true,
       "lastUpdated": "2026-12-24T01:04:52.472Z"
     },
@@ -2747,7 +2621,7 @@
       "pricePerBox": 2753,
       "boxes": 1,
       "lensCount": 30,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+ZTFR6",
       "inStock": true,
       "lastUpdated": "2026-12-24T01:04:52.472Z"
     },
@@ -2813,7 +2687,7 @@
       "pricePerBox": 10356,
       "boxes": 1,
       "lensCount": 30,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+ZTFR6",
       "inStock": true,
       "lastUpdated": "2026-12-24T01:04:52.472Z"
     },
@@ -2879,7 +2753,7 @@
       "pricePerBox": 2299,
       "boxes": 1,
       "lensCount": 3,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+ZTFR6",
       "inStock": true,
       "lastUpdated": "2026-12-24T01:04:52.472Z"
     },
@@ -2945,7 +2819,7 @@
       "pricePerBox": 3770,
       "boxes": 1,
       "lensCount": 30,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+ZTFR6",
       "inStock": true,
       "lastUpdated": "2026-12-24T01:04:52.472Z"
     },
@@ -3011,7 +2885,7 @@
       "pricePerBox": 3780,
       "boxes": 1,
       "lensCount": 30,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+ZTFR6",
       "inStock": false,
       "lastUpdated": "2026-12-24T01:04:52.472Z"
     },
@@ -3077,7 +2951,7 @@
       "pricePerBox": 2050,
       "boxes": 1,
       "lensCount": 3,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+ZTFR6",
       "inStock": true,
       "lastUpdated": "2026-12-24T01:04:52.472Z"
     },
@@ -3143,7 +3017,7 @@
       "pricePerBox": 3188,
       "boxes": 1,
       "lensCount": 30,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6",
+      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSJUQ+20YY+ZTFR6",
       "inStock": true,
       "lastUpdated": "2026-12-24T01:04:52.472Z"
     },
@@ -3160,36 +3034,15 @@
     },
     {
       "productId": "biofinity-multifocal",
-      "storeId": "at-lens",
-      "price": 2467,
-      "pricePerBox": 2467,
-      "boxes": 1,
-      "lensCount": 3,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6D7WOI+20YY+TU14H",
-      "inStock": true,
-      "lastUpdated": "2026-12-24T01:04:52.472Z"
-    },
-    {
-      "productId": "biofinity-multifocal",
-      "storeId": "lenszero",
-      "price": 2280,
-      "pricePerBox": 2280,
-      "boxes": 1,
-      "lensCount": 3,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+5ZIXRM+76W+NV1XD",
-      "inStock": true,
-      "lastUpdated": "2026-12-24T01:04:52.472Z"
-    },
-    {
-      "productId": "biofinity-multifocal",
       "storeId": "lens24",
       "price": 3990,
       "pricePerBox": 3990,
       "boxes": 1,
-      "lensCount": 3,
+      "lensCount": 6,
       "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+61WO6Q+2GRU+HZI6P",
       "inStock": true,
-      "lastUpdated": "2026-12-24T01:04:52.472Z"
+      "lastUpdated": "2026-12-24T04:13:44Z",
+      "reviewedPriceSource": "https://www.24lens.jp/products/os/pid/CP2WBFMF/"
     },
     {
       "productId": "biofinity-multifocal",
@@ -3197,32 +3050,11 @@
       "price": 3990,
       "pricePerBox": 3990,
       "boxes": 1,
-      "lensCount": 3,
+      "lensCount": 6,
       "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+5YXI5U+2GRU+NY9O1",
       "inStock": true,
-      "lastUpdated": "2026-12-24T01:04:52.472Z"
-    },
-    {
-      "productId": "biofinity-multifocal",
-      "storeId": "lensquick",
-      "price": 2058,
-      "pricePerBox": 2058,
-      "boxes": 1,
-      "lensCount": 3,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6GSIB6+20YY+ZTFR6",
-      "inStock": true,
-      "lastUpdated": "2026-12-24T01:04:52.472Z"
-    },
-    {
-      "productId": "biofinity-multifocal",
-      "storeId": "rakuten",
-      "price": 2470,
-      "pricePerBox": 2510,
-      "boxes": 1,
-      "lensCount": 3,
-      "url": "#rakuten",
-      "inStock": true,
-      "lastUpdated": "2026-12-24T01:04:52.472Z"
+      "lastUpdated": "2026-12-24T04:13:44Z",
+      "reviewedPriceSource": "https://www.lensup.jp/products/os/pid/CP2WBFMF/"
     },
     {
       "productId": "acuvue-trueye-1day",
@@ -4282,47 +4114,15 @@
     },
     {
       "productId": "biofinity-multifocal",
-      "storeId": "at-lens",
-      "price": 2467,
-      "pricePerBox": 2467,
-      "boxes": 1,
-      "lensCount": 30,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6D7WOI+20YY+TU14H",
-      "inStock": true,
-      "lastUpdated": "2026-12-24T01:04:52.472Z"
-    },
-    {
-      "productId": "biofinity-multifocal",
-      "storeId": "lenszero",
-      "price": 2280,
-      "pricePerBox": 2280,
-      "boxes": 1,
-      "lensCount": 30,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+5ZIXRM+76W+NV1XD",
-      "inStock": true,
-      "lastUpdated": "2026-12-24T01:04:52.472Z"
-    },
-    {
-      "productId": "biofinity-multifocal",
-      "storeId": "lensquick",
-      "price": 2058,
-      "pricePerBox": 2058,
-      "boxes": 1,
-      "lensCount": 30,
-      "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6HNKQA+4DM2+14ZMX",
-      "inStock": true,
-      "lastUpdated": "2026-12-24T01:04:52.472Z"
-    },
-    {
-      "productId": "biofinity-multifocal",
       "storeId": "lenson",
       "price": 4000,
       "pricePerBox": 4000,
       "boxes": 1,
-      "lensCount": 30,
+      "lensCount": 6,
       "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+67J7ZA+4GXO+ZQ90T",
       "inStock": true,
-      "lastUpdated": "2026-12-24T01:04:52.472Z"
+      "lastUpdated": "2026-12-24T04:13:44Z",
+      "reviewedPriceSource": "https://www.lenson.jp/products/os/pid/CP2WBFMF/"
     },
     {
       "productId": "biofinity-multifocal",
@@ -4330,21 +4130,11 @@
       "price": 8950,
       "pricePerBox": 8950,
       "boxes": 1,
-      "lensCount": 30,
+      "lensCount": 6,
       "url": "https://px.a8.net/svt/ejp?a8mat=4B4176+6CQGZM+4EI2+ZQ90T",
       "inStock": true,
-      "lastUpdated": "2026-12-24T01:04:52.472Z"
-    },
-    {
-      "productId": "biofinity-multifocal",
-      "storeId": "rakuten",
-      "price": 4120,
-      "pricePerBox": 4300,
-      "boxes": 1,
-      "lensCount": 30,
-      "url": "#rakuten",
-      "inStock": true,
-      "lastUpdated": "2026-12-24T01:04:52.472Z"
+      "lastUpdated": "2026-12-24T04:13:44Z",
+      "reviewedPriceSource": "https://www.lensmode.com/goods/index/gc/CPB6/"
     },
     {
       "productId": "myday-1day",

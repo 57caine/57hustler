@@ -59,7 +59,7 @@ export default async function ProductPage({ params }: Props) {
     {
       q: `${product.name}の最安値はいくらですか？`,
       a: product.lowestPrice != null
-        ? `当サイト調べでは${product.prices.length}店舗中の送料込み最安値は¥${product.lowestPrice.toLocaleString()}（税込）です。価格は日々変動するため、最新の価格はページ上の比較表でご確認ください。`
+        ? `当サイト調べでは${product.prices.length}店舗の掲載セット価格の最安値（送料・割引条件別）は¥${product.lowestPrice.toLocaleString()}（税込）です。価格は日々変動するため、最新の価格はページ上の比較表でご確認ください。`
         : `${product.name}の最安値は現在調査中です。複数のオンラインショップで販売されており、ページ上の価格比較表をご確認ください。`,
     },
     {
@@ -68,7 +68,7 @@ export default async function ProductPage({ params }: Props) {
     },
     {
       q: `${product.name}のBC・含水率などのスペックは？`,
-      a: `${product.name}のBC（ベースカーブ）は${product.bc}、DIA（直径）は${product.dia}、含水率は${product.waterContent}です。素材・酸素透過率など詳細スペックはメーカー公式サイトでご確認ください。`,
+      a: `${product.name}のBC（ベースカーブ）は${(product.bcOptions ?? [product.bc]).join(' / ')}、DIA（直径）は${product.dia}、含水率は${product.waterContent}です。素材・酸素透過率など詳細スペックはメーカー公式サイトでご確認ください。`,
     },
   ];
 
@@ -126,7 +126,7 @@ export default async function ProductPage({ params }: Props) {
             <div className="grid grid-cols-3 gap-4 text-sm max-w-xs">
               <div className="text-center bg-gray-50 rounded-lg p-3">
                 <p className="text-gray-500 text-xs">BC</p>
-                <p className="font-bold text-gray-800">{product.bc}</p>
+                <p className="font-bold text-gray-800">{(product.bcOptions ?? [product.bc]).join(' / ')}</p>
               </div>
               <div className="text-center bg-gray-50 rounded-lg p-3">
                 <p className="text-gray-500 text-xs">DIA</p>
@@ -143,7 +143,7 @@ export default async function ProductPage({ params }: Props) {
             <div className="text-right flex-shrink-0">
               <p className="text-xs text-gray-500 mb-1">最安値</p>
               <p className="text-3xl font-bold text-slate-800">¥{product.lowestPrice.toLocaleString()}</p>
-              <p className="text-xs text-gray-400">（税込）</p>
+              <p className="text-xs text-gray-400">（税込・送料条件別）</p>
             </div>
           )}
         </div>
