@@ -1,0 +1,11 @@
+{
+  "storeId": "bonbivon-kichijoji",
+  "aliases": ["ル・ボン・ヴィボン", "Le Bon Vivant", "ボンビボン"],
+  "area": "吉祥寺",
+  "records": [
+    { "field": "name", "value": "ル・ボン・ヴィボン", "source": "https://tabelog.com/tokyo/A1320/A132001/13005765/", "observedAt": "2026-11-29", "verifiedBy": null, "status": "candidate", "note": "Issue #257 公開情報監査。正式承認前は候補扱い" },
+    { "field": "address", "value": "東京都武蔵野市吉祥寺本町2-14-5 鈴木ビル1F", "source": "https://tabelog.com/tokyo/A1320/A132001/13005765/", "observedAt": "2026-11-29", "verifiedBy": null, "status": "candidate", "note": "商店会サイトは別住所(1-31-3)で不一致" },
+    { "field": "phone", "value": "0422-21-2936", "source": "https://tabelog.com/tokyo/A1320/A132001/13005765/", "observedAt": "2026-11-29", "verifiedBy": null, "status": "candidate", "note": null },
+    { "field": "hours", "value": null, "source": "https://kaiten-portal.jp/spots/467312", "observedAt": "2026-11-29", "verifiedBy": null, "status": "conflict", "note": "kaiten-portal と wasshoi-kichijoji.com/gourmet/842 で営業時間が不一致（値は未取得）。ランチ休止の表記もあり（furatto-musashino）。要オーナー確認" }
+  ]
+}
