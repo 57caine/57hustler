@@ -1,62 +1,28 @@
 {
-  "generatedAt": "2026-12-24T01:16:34.210Z",
+  "generatedAt": "2026-12-25T01:11:57.638Z",
   "dataDateRange": {
     "start": "28daysAgo",
     "end": "today"
   },
   "affiliateClicksStatus": "ok",
   "autoReviewStale": false,
-  "flaggedCount": 4,
+  "flaggedCount": 3,
   "flaggedArticles": [
-    {
-      "path": "/column/multifocal-contact-rogansetsu",
-      "slug": "multifocal-contact-rogansetsu",
-      "title": "multifocal-contact-rogansetsu",
-      "metrics": {
-        "sessions": 17,
-        "bounceRate": 0.29411764705882354,
-        "avgSessionDuration": 24.83459523529412,
-        "affiliateClicks": 0
-      },
-      "flags": [
-        "no_affiliate_clicks"
-      ],
-      "flagLabels": [
-        "セッション17件・affiliate_clickゼロ"
-      ],
-      "analysis": {
-        "h2Count": 4,
-        "h3Count": 4,
-        "hasAffiliateLinks": true,
-        "ctaCount": 1,
-        "contentChars": 71386
-      },
-      "causes": [
-        "CTAが1箇所（末尾）のみで、早期離脱ユーザーに訴求できていない"
-      ],
-      "suggestions": [
-        "記事序盤のH2直後にもCTAボタンを1つ追加する"
-      ],
-      "status": "様子見",
-      "business": "lens-navi",
-      "priority": "low",
-      "source": "auto-ga4"
-    },
     {
       "path": "/column/dailies-total1-vs-oasys",
       "slug": "dailies-total1-vs-oasys",
       "title": "dailies-total1-vs-oasys",
       "metrics": {
-        "sessions": 15,
-        "bounceRate": 0.26666666666666666,
-        "avgSessionDuration": 121.9013858,
+        "sessions": 16,
+        "bounceRate": 0.25,
+        "avgSessionDuration": 148.2263734375,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション15件・affiliate_clickゼロ"
+        "セッション16件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 4,
@@ -77,20 +43,58 @@
       "source": "auto-ga4"
     },
     {
-      "path": "/column/1day-vs-2week-dotchiga-otoku",
-      "slug": "1day-vs-2week-dotchiga-otoku",
-      "title": "1day-vs-2week-dotchiga-otoku",
+      "path": "/column/multifocal-contact-rogansetsu",
+      "slug": "multifocal-contact-rogansetsu",
+      "title": "multifocal-contact-rogansetsu",
       "metrics": {
-        "sessions": 14,
-        "bounceRate": 0.8571428571428571,
-        "avgSessionDuration": 35.06343285714286,
+        "sessions": 15,
+        "bounceRate": 0.2,
+        "avgSessionDuration": 29.19182526666667,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション14件・affiliate_clickゼロ"
+        "セッション15件・affiliate_clickゼロ"
+      ],
+      "analysis": {
+        "h2Count": 4,
+        "h3Count": 4,
+        "hasAffiliateLinks": true,
+        "ctaCount": 1,
+        "contentChars": 71386
+      },
+      "causes": [
+        "CTAが1箇所（末尾）のみで、早期離脱ユーザーに訴求できていない"
+      ],
+      "suggestions": [
+        "記事序盤のH2直後にもCTAボタンを1つ追加する"
+      ],
+      "status": "様子見",
+      "business": "lens-navi",
+      "priority": "low",
+      "source": "auto-ga4"
+    },
+    {
+      "path": "/column/1day-vs-2week-dotchiga-otoku",
+      "slug": "1day-vs-2week-dotchiga-otoku",
+      "title": "1day-vs-2week-dotchiga-otoku",
+      "metrics": {
+        "sessions": 13,
+        "bounceRate": 0.9230769230769231,
+        "avgSessionDuration": 7.649818153846154,
+        "affiliateClicks": 0
+      },
+      "flags": [
+        "bounce_rate_over_90pct",
+        "avg_session_under_10s",
+        "no_affiliate_clicks"
+      ],
+      "flagLabels": [
+        "直帰率92%（閾値90%）",
+        "平均滞在7.6秒（閾値10秒）",
+        "セッション13件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 4,
@@ -100,9 +104,11 @@
         "contentChars": 78850
       },
       "causes": [
+        "検索意図とコンテンツのミスマッチ（期待した情報が冒頭にない）",
         "アフィリエイトリンク（楽天・A8）が記事に存在しない"
       ],
       "suggestions": [
+        "冒頭3〜4行で結論・要点を先出しし、読者の疑問に即答する構成にする",
         "関連する楽天またはA8アフィリエイトリンクを記事内に追加する"
       ],
       "status": "未対応",
@@ -278,42 +284,6 @@
       "status": "様子見",
       "business": "lens-navi",
       "priority": "low",
-      "source": "auto-ga4"
-    },
-    {
-      "path": "/column/contact-tsuuhan-site-ranking-2026",
-      "slug": "contact-tsuuhan-site-ranking-2026",
-      "title": "contact-tsuuhan-site-ranking-2026",
-      "metrics": {
-        "sessions": 8,
-        "bounceRate": 0.375,
-        "avgSessionDuration": 6.166584,
-        "affiliateClicks": 0
-      },
-      "flags": [
-        "avg_session_under_10s",
-        "no_affiliate_clicks"
-      ],
-      "flagLabels": [
-        "平均滞在6.2秒（閾値10秒）",
-        "セッション8件・affiliate_clickゼロ"
-      ],
-      "analysis": {
-        "h2Count": 5,
-        "h3Count": 13,
-        "hasAffiliateLinks": true,
-        "ctaCount": 35,
-        "contentChars": 120541
-      },
-      "causes": [
-        "affiliate_clickイベントが未計測。GA4計測が最近実装されたためデータ蓄積中の可能性がある"
-      ],
-      "suggestions": [
-        "GA4リアルタイムレポートでリンクを1件クリックし、affiliate_clickイベントが記録されるか確認する"
-      ],
-      "status": "未対応",
-      "business": "lens-navi",
-      "priority": "high",
       "source": "auto-ga4"
     }
   ]
