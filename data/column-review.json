@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T01:11:57.638Z",
+  "generatedAt": "2026-12-26T01:01:19.978Z",
   "dataDateRange": {
     "start": "28daysAgo",
     "end": "today"
@@ -155,16 +155,16 @@
       "slug": "acuvue-zenkindai-hikaku",
       "title": "acuvue-zenkindai-hikaku",
       "metrics": {
-        "sessions": 9,
+        "sessions": 10,
         "bounceRate": 0,
-        "avgSessionDuration": 215.54904877777778,
+        "avgSessionDuration": 197.2757006,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション9件・affiliate_clickゼロ"
+        "セッション10件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 3,
@@ -190,8 +190,8 @@
       "title": "コンタクトレンズはネットで買える？処方箋なしでも大丈夫？完全ガイド",
       "metrics": {
         "sessions": 9,
-        "bounceRate": 0.1111111111111111,
-        "avgSessionDuration": 46.43252855555556,
+        "bounceRate": 0.2222222222222222,
+        "avgSessionDuration": 35.57469644444445,
         "affiliateClicks": 0
       },
       "flags": [
