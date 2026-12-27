@@ -1,28 +1,28 @@
 {
-  "generatedAt": "2026-12-26T01:01:19.978Z",
+  "generatedAt": "2026-12-27T00:29:39.553Z",
   "dataDateRange": {
     "start": "28daysAgo",
     "end": "today"
   },
   "affiliateClicksStatus": "ok",
   "autoReviewStale": false,
-  "flaggedCount": 3,
+  "flaggedCount": 2,
   "flaggedArticles": [
     {
       "path": "/column/dailies-total1-vs-oasys",
       "slug": "dailies-total1-vs-oasys",
       "title": "dailies-total1-vs-oasys",
       "metrics": {
-        "sessions": 16,
-        "bounceRate": 0.25,
-        "avgSessionDuration": 148.2263734375,
+        "sessions": 15,
+        "bounceRate": 0.2,
+        "avgSessionDuration": 155.1452699333333,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション16件・affiliate_clickゼロ"
+        "セッション15件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 4,
@@ -117,6 +117,40 @@
       "source": "auto-ga4"
     },
     {
+      "path": "/column/meta-quest-3-review-2026",
+      "slug": "meta-quest-3-review-2026",
+      "title": "Meta Quest 3レビュー2026【スペック・できること・買うべき人を徹底解説】",
+      "metrics": {
+        "sessions": 13,
+        "bounceRate": 0.46153846153846156,
+        "avgSessionDuration": 58.717380461538454,
+        "affiliateClicks": 0
+      },
+      "flags": [
+        "no_affiliate_clicks"
+      ],
+      "flagLabels": [
+        "セッション13件・affiliate_clickゼロ"
+      ],
+      "analysis": {
+        "h2Count": 4,
+        "h3Count": 2,
+        "hasAffiliateLinks": true,
+        "ctaCount": 7,
+        "contentChars": 84006
+      },
+      "causes": [
+        "affiliate_clickイベントが未計測。GA4計測が最近実装されたためデータ蓄積中の可能性がある"
+      ],
+      "suggestions": [
+        "GA4リアルタイムレポートでリンクを1件クリックし、affiliate_clickイベントが記録されるか確認する"
+      ],
+      "status": "様子見",
+      "business": "lens-navi",
+      "priority": "low",
+      "source": "auto-ga4"
+    },
+    {
       "path": "/column/vr-game-osusume-2026",
       "slug": "vr-game-osusume-2026",
       "title": "VRゲーム・アプリおすすめ2026【Meta Quest 3対応・ジャンル別ランキング】",
@@ -185,40 +219,6 @@
       "source": "auto-ga4"
     },
     {
-      "path": "/column/contact-net-kounyu-guide",
-      "slug": "contact-net-kounyu-guide",
-      "title": "コンタクトレンズはネットで買える？処方箋なしでも大丈夫？完全ガイド",
-      "metrics": {
-        "sessions": 9,
-        "bounceRate": 0.2222222222222222,
-        "avgSessionDuration": 35.57469644444445,
-        "affiliateClicks": 0
-      },
-      "flags": [
-        "no_affiliate_clicks"
-      ],
-      "flagLabels": [
-        "セッション9件・affiliate_clickゼロ"
-      ],
-      "analysis": {
-        "h2Count": 4,
-        "h3Count": 2,
-        "hasAffiliateLinks": false,
-        "ctaCount": 0,
-        "contentChars": 77797
-      },
-      "causes": [
-        "アフィリエイトリンク（楽天・A8）が記事に存在しない"
-      ],
-      "suggestions": [
-        "関連する楽天またはA8アフィリエイトリンクを記事内に追加する"
-      ],
-      "status": "未対応",
-      "business": "lens-navi",
-      "priority": "low",
-      "source": "auto-ga4"
-    },
-    {
       "path": "/column/eyestrain-stretching-massage-guide",
       "slug": "eyestrain-stretching-massage-guide",
       "title": "眼精疲労のストレッチ・マッサージ完全ガイド｜仕事中にできる即効テクニック",
@@ -274,6 +274,40 @@
         "hasAffiliateLinks": true,
         "ctaCount": 4,
         "contentChars": 66599
+      },
+      "causes": [
+        "affiliate_clickイベントが未計測。GA4計測が最近実装されたためデータ蓄積中の可能性がある"
+      ],
+      "suggestions": [
+        "GA4リアルタイムレポートでリンクを1件クリックし、affiliate_clickイベントが記録されるか確認する"
+      ],
+      "status": "様子見",
+      "business": "lens-navi",
+      "priority": "low",
+      "source": "auto-ga4"
+    },
+    {
+      "path": "/column/1day-contact-nenkan-cost-tsuuhan-vs-store-2026",
+      "slug": "1day-contact-nenkan-cost-tsuuhan-vs-store-2026",
+      "title": "1day-contact-nenkan-cost-tsuuhan-vs-store-2026",
+      "metrics": {
+        "sessions": 8,
+        "bounceRate": 0.875,
+        "avgSessionDuration": 206.72071675,
+        "affiliateClicks": 0
+      },
+      "flags": [
+        "no_affiliate_clicks"
+      ],
+      "flagLabels": [
+        "セッション8件・affiliate_clickゼロ"
+      ],
+      "analysis": {
+        "h2Count": 4,
+        "h3Count": 6,
+        "hasAffiliateLinks": true,
+        "ctaCount": 4,
+        "contentChars": 73361
       },
       "causes": [
         "affiliate_clickイベントが未計測。GA4計測が最近実装されたためデータ蓄積中の可能性がある"
