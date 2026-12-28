@@ -1,28 +1,28 @@
 {
-  "generatedAt": "2026-12-27T00:29:39.553Z",
+  "generatedAt": "2026-12-28T00:50:59.883Z",
   "dataDateRange": {
     "start": "28daysAgo",
     "end": "today"
   },
   "affiliateClicksStatus": "ok",
   "autoReviewStale": false,
-  "flaggedCount": 2,
+  "flaggedCount": 3,
   "flaggedArticles": [
     {
       "path": "/column/dailies-total1-vs-oasys",
       "slug": "dailies-total1-vs-oasys",
       "title": "dailies-total1-vs-oasys",
       "metrics": {
-        "sessions": 15,
-        "bounceRate": 0.2,
-        "avgSessionDuration": 155.1452699333333,
+        "sessions": 16,
+        "bounceRate": 0.1875,
+        "avgSessionDuration": 152.7567721875,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション15件・affiliate_clickゼロ"
+        "セッション16件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 4,
@@ -47,16 +47,16 @@
       "slug": "multifocal-contact-rogansetsu",
       "title": "multifocal-contact-rogansetsu",
       "metrics": {
-        "sessions": 15,
-        "bounceRate": 0.2,
-        "avgSessionDuration": 29.19182526666667,
+        "sessions": 16,
+        "bounceRate": 0.1875,
+        "avgSessionDuration": 32.6294153125,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション15件・affiliate_clickゼロ"
+        "セッション16件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 4,
@@ -121,16 +121,16 @@
       "slug": "meta-quest-3-review-2026",
       "title": "Meta Quest 3レビュー2026【スペック・できること・買うべき人を徹底解説】",
       "metrics": {
-        "sessions": 13,
-        "bounceRate": 0.46153846153846156,
-        "avgSessionDuration": 58.717380461538454,
+        "sessions": 12,
+        "bounceRate": 0.5,
+        "avgSessionDuration": 60.64197675,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション13件・affiliate_clickゼロ"
+        "セッション12件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 4,
@@ -318,6 +318,40 @@
       "status": "様子見",
       "business": "lens-navi",
       "priority": "low",
+      "source": "auto-ga4"
+    },
+    {
+      "path": "/column/contact-net-kounyu-guide",
+      "slug": "contact-net-kounyu-guide",
+      "title": "コンタクトレンズはネットで買える？処方箋なしでも大丈夫？完全ガイド",
+      "metrics": {
+        "sessions": 8,
+        "bounceRate": 0.25,
+        "avgSessionDuration": 31.0670165,
+        "affiliateClicks": 0
+      },
+      "flags": [
+        "no_affiliate_clicks"
+      ],
+      "flagLabels": [
+        "セッション8件・affiliate_clickゼロ"
+      ],
+      "analysis": {
+        "h2Count": 4,
+        "h3Count": 2,
+        "hasAffiliateLinks": false,
+        "ctaCount": 0,
+        "contentChars": 77797
+      },
+      "causes": [
+        "アフィリエイトリンク（楽天・A8）が記事に存在しない"
+      ],
+      "suggestions": [
+        "関連する楽天またはA8アフィリエイトリンクを記事内に追加する"
+      ],
+      "status": "未対応",
+      "business": "lens-navi",
+      "priority": "medium",
       "source": "auto-ga4"
     }
   ]
