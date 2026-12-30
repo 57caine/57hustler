@@ -1,15 +1,15 @@
 {
   "month": "2026-12",
-  "generatedAt": "2026-12-29T04:59:39.249Z",
+  "generatedAt": "2026-12-30T03:46:47.985Z",
   "metrics": {
     "period": "2026-12",
     "夜中のおじさん": {
-      "posts": 26,
+      "posts": 27,
       "duplicateCount": 0,
       "duplicateRate": "0%"
     },
     "コラムbot": {
-      "posts": 26
+      "posts": 27
     },
     "価格監視bot": {
       "total": 0,
@@ -24,19 +24,19 @@
     "GitHubActions全体": {
       "workflowCount": 24,
       "totalRuns": 100,
-      "successRuns": 73
+      "successRuns": 71
     }
   },
-  "evaluation": "# 57hustler AI社員 月次評価（2026年12月）\n\n## 夜中のおじさん\n**よくできた点**\n- 26件の投稿を安定供給\n- 重複0%で品質維持\n\n**改善点**\n- 投稿数は十分だが、エンゲージメント向上を検討\n\n**来月への期待**\n- 引き続き安定供給を維持しつつ、コンテンツの質向上に注力\n\n---\n\n## コラムbot\n**よくできた点**\n- 予定通り26件配信完了\n\n**改善点**\n- 投稿実績のみで効果測定データが不足\n\n**来月への期待**\n- 閲覧数やシェア数などの成果指標を追加測定\n\n---\n\n## 価格監視bot / 九星気学bot\n**よくできた点**\n- 予定通り運用継続\n\n**改善点**\n- 両bot共に稼働実績なし（要因確認が必要）\n\n**来月への期待**\n- 稼働状況の確認と問題解決を優先に\n\n---\n\n## GitHubActions全体\n**よくできた点**\n- 24ワークフロー、100回実行で安定稼働\n\n**改善点**\n- 成功率73%（失敗27件）の改善が必須\n\n**来月への期待**\n- エラー原因分析と成功率80%以上への向上",
+  "evaluation": "# 57hustler AI社員 月次評価（2026年12月）\n\n## 夜中のおじさん\n**よくできた点**\n- 27件の投稿を着実に実績\n- 重複0%で品質維持\n\n**改善点**\n- 投稿数の増加が課題\n\n**来月への期待**\n- 月30件以上の投稿を目標に\n\n---\n\n## コラムbot\n**よくできた点**\n- 27件の安定した配信実績\n\n**改善点**\n- 投稿数の拡大余地あり\n\n**来月への期待**\n- コンテンツ多様化と配信量増加を期待\n\n---\n\n## 価格監視bot / 九星気学bot\n**よくできた点**\n- システムは稼働中\n\n**改善点**\n- 実績が0件で機能未活用\n\n**来月への期待**\n- 運用課題の解決と実装を急務\n\n---\n\n## GitHubActions全体\n**よくできた点**\n- 100回の実行実績（71%成功率）\n\n**改善点**\n- 29件の失敗改善が必要\n\n**来月への期待**\n- 成功率85%以上への向上を推進",
   "workflowBreakdown": {
+    "AI社員 月次人事評価": {
+      "total": 2,
+      "success": 1,
+      "failure": 0
+    },
     "Growth autonomous triage": {
       "total": 4,
       "success": 4,
-      "failure": 0
-    },
-    "AI社員 月次人事評価": {
-      "total": 1,
-      "success": 0,
       "failure": 0
     },
     "MITAMA Threads 投稿（認証確認後のみ公開）": {
@@ -45,13 +45,13 @@
       "failure": 10
     },
     "Affiliate evidence report": {
-      "total": 4,
-      "success": 4,
+      "total": 3,
+      "success": 3,
       "failure": 0
     },
     "Growth funnel daily diagnostics": {
-      "total": 4,
-      "success": 4,
+      "total": 3,
+      "success": 3,
       "failure": 0
     },
     "Lens-navi revenue path healthcheck": {
@@ -69,15 +69,15 @@
       "success": 4,
       "failure": 0
     },
+    "ブランド別 Threads 通常投稿（2026年末まで写真の可否を検証）": {
+      "total": 29,
+      "success": 18,
+      "failure": 11
+    },
     "GA4アナリティクス日次取得": {
       "total": 3,
       "success": 3,
       "failure": 0
-    },
-    "ブランド別 Threads 通常投稿（2026年末まで写真の可否を検証）": {
-      "total": 28,
-      "success": 19,
-      "failure": 9
     },
     "価格データ・アフィリエイトリンク自動更新": {
       "total": 9,
@@ -114,14 +114,14 @@
       "success": 3,
       "failure": 0
     },
-    "Growth evidence draft PR (no paid AI)": {
-      "total": 1,
-      "success": 1,
-      "failure": 0
-    },
     "GA4 evidence growth priorities": {
       "total": 3,
       "success": 3,
+      "failure": 0
+    },
+    "Growth evidence draft PR (no paid AI)": {
+      "total": 1,
+      "success": 1,
       "failure": 0
     },
     "henkutsu 海外商品リサーチ": {
