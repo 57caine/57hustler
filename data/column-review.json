@@ -1,28 +1,28 @@
 {
-  "generatedAt": "2026-12-29T03:33:45.669Z",
+  "generatedAt": "2026-12-30T01:50:23.748Z",
   "dataDateRange": {
     "start": "28daysAgo",
     "end": "today"
   },
   "affiliateClicksStatus": "ok",
   "autoReviewStale": false,
-  "flaggedCount": 3,
+  "flaggedCount": 4,
   "flaggedArticles": [
     {
       "path": "/column/dailies-total1-vs-oasys",
       "slug": "dailies-total1-vs-oasys",
       "title": "dailies-total1-vs-oasys",
       "metrics": {
-        "sessions": 16,
-        "bounceRate": 0.1875,
-        "avgSessionDuration": 152.7567721875,
+        "sessions": 15,
+        "bounceRate": 0.2,
+        "avgSessionDuration": 157.68250393333335,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション16件・affiliate_clickゼロ"
+        "セッション15件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 4,
@@ -47,16 +47,16 @@
       "slug": "multifocal-contact-rogansetsu",
       "title": "multifocal-contact-rogansetsu",
       "metrics": {
-        "sessions": 15,
-        "bounceRate": 0.2,
-        "avgSessionDuration": 33.18056373333334,
+        "sessions": 14,
+        "bounceRate": 0.21428571428571427,
+        "avgSessionDuration": 32.07302514285714,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション15件・affiliate_clickゼロ"
+        "セッション14件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 4,
@@ -121,16 +121,16 @@
       "slug": "vr-shiryoku-warui",
       "title": "視力が悪い人のVRゴーグル対策【コンタクト・度付きインサート・メガネスペーサー完全ガイド】",
       "metrics": {
-        "sessions": 11,
-        "bounceRate": 0.5454545454545454,
-        "avgSessionDuration": 44.37099090909091,
+        "sessions": 12,
+        "bounceRate": 0.5833333333333334,
+        "avgSessionDuration": 40.673408333333334,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション11件・affiliate_clickゼロ"
+        "セッション12件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 4,
@@ -151,13 +151,13 @@
       "source": "auto-ga4"
     },
     {
-      "path": "/column/acuvue-zenkindai-hikaku",
-      "slug": "acuvue-zenkindai-hikaku",
-      "title": "acuvue-zenkindai-hikaku",
+      "path": "/column/eyestrain-stretching-massage-guide",
+      "slug": "eyestrain-stretching-massage-guide",
+      "title": "眼精疲労のストレッチ・マッサージ完全ガイド｜仕事中にできる即効テクニック",
       "metrics": {
         "sessions": 10,
-        "bounceRate": 0,
-        "avgSessionDuration": 197.2757006,
+        "bounceRate": 0.7,
+        "avgSessionDuration": 64.50980390000001,
         "affiliateClicks": 0
       },
       "flags": [
@@ -167,19 +167,19 @@
         "セッション10件・affiliate_clickゼロ"
       ],
       "analysis": {
-        "h2Count": 3,
-        "h3Count": 6,
-        "hasAffiliateLinks": false,
-        "ctaCount": 0,
-        "contentChars": 76173
+        "h2Count": 6,
+        "h3Count": 12,
+        "hasAffiliateLinks": true,
+        "ctaCount": 16,
+        "contentChars": 121825
       },
       "causes": [
-        "アフィリエイトリンク（楽天・A8）が記事に存在しない"
+        "affiliate_clickイベントが未計測。GA4計測が最近実装されたためデータ蓄積中の可能性がある"
       ],
       "suggestions": [
-        "関連する楽天またはA8アフィリエイトリンクを記事内に追加する"
+        "GA4リアルタイムレポートでリンクを1件クリックし、affiliate_clickイベントが記録されるか確認する"
       ],
-      "status": "未対応",
+      "status": "様子見",
       "business": "lens-navi",
       "priority": "low",
       "source": "auto-ga4"
@@ -253,13 +253,13 @@
       "source": "auto-ga4"
     },
     {
-      "path": "/column/eyestrain-stretching-massage-guide",
-      "slug": "eyestrain-stretching-massage-guide",
-      "title": "眼精疲労のストレッチ・マッサージ完全ガイド｜仕事中にできる即効テクニック",
+      "path": "/column/acuvue-zenkindai-hikaku",
+      "slug": "acuvue-zenkindai-hikaku",
+      "title": "acuvue-zenkindai-hikaku",
       "metrics": {
         "sessions": 9,
-        "bounceRate": 0.6666666666666666,
-        "avgSessionDuration": 72.41272855555556,
+        "bounceRate": 0,
+        "avgSessionDuration": 172.71773466666667,
         "affiliateClicks": 0
       },
       "flags": [
@@ -269,21 +269,55 @@
         "セッション9件・affiliate_clickゼロ"
       ],
       "analysis": {
-        "h2Count": 6,
-        "h3Count": 12,
-        "hasAffiliateLinks": true,
-        "ctaCount": 16,
-        "contentChars": 121825
+        "h2Count": 3,
+        "h3Count": 6,
+        "hasAffiliateLinks": false,
+        "ctaCount": 0,
+        "contentChars": 76173
       },
       "causes": [
-        "affiliate_clickイベントが未計測。GA4計測が最近実装されたためデータ蓄積中の可能性がある"
+        "アフィリエイトリンク（楽天・A8）が記事に存在しない"
       ],
       "suggestions": [
-        "GA4リアルタイムレポートでリンクを1件クリックし、affiliate_clickイベントが記録されるか確認する"
+        "関連する楽天またはA8アフィリエイトリンクを記事内に追加する"
       ],
-      "status": "様子見",
+      "status": "未対応",
       "business": "lens-navi",
       "priority": "low",
+      "source": "auto-ga4"
+    },
+    {
+      "path": "/column/kanso-shinikui-contact",
+      "slug": "kanso-shinikui-contact",
+      "title": "kanso-shinikui-contact",
+      "metrics": {
+        "sessions": 9,
+        "bounceRate": 0.2222222222222222,
+        "avgSessionDuration": 243.4432632222222,
+        "affiliateClicks": 0
+      },
+      "flags": [
+        "no_affiliate_clicks"
+      ],
+      "flagLabels": [
+        "セッション9件・affiliate_clickゼロ"
+      ],
+      "analysis": {
+        "h2Count": 4,
+        "h3Count": 9,
+        "hasAffiliateLinks": false,
+        "ctaCount": 0,
+        "contentChars": 87390
+      },
+      "causes": [
+        "アフィリエイトリンク（楽天・A8）が記事に存在しない"
+      ],
+      "suggestions": [
+        "関連する楽天またはA8アフィリエイトリンクを記事内に追加する"
+      ],
+      "status": "未対応",
+      "business": "lens-navi",
+      "priority": "medium",
       "source": "auto-ga4"
     },
     {
