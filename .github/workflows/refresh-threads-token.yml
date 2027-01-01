@@ -7,6 +7,7 @@ on:
 
 jobs:
   refresh:
+    if: ${{ github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,5 +23,31 @@ jobs:
         run: npx ts-node scripts/refresh-threads-token.ts
         env:
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          GH_SECRETS_PAT: ${{ secrets.GH_SECRETS_PAT }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+
+  brand-refresh:
+    runs-on: ubuntu-latest
+    if: ${{ github.ref == 'refs/heads/main' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        brand: [lens, rakutabi, mitama]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - name: ブランド別有効トークンを本人性確認して更新
+        run: npx ts-node scripts/refresh-threads-token.ts
+        env:
+          THREADS_REFRESH_BRAND: ${{ matrix.brand }}
+          LENS_THREADS_ACCESS_TOKEN: ${{ matrix.brand == 'lens' && secrets.LENS_THREADS_ACCESS_TOKEN || '' }}
+          LENS_THREADS_USER_ID: ${{ matrix.brand == 'lens' && secrets.LENS_THREADS_USER_ID || '' }}
+          RAKUTABI_THREADS_ACCESS_TOKEN: ${{ matrix.brand == 'rakutabi' && secrets.RAKUTABI_THREADS_ACCESS_TOKEN || '' }}
+          RAKUTABI_THREADS_USER_ID: ${{ matrix.brand == 'rakutabi' && secrets.RAKUTABI_THREADS_USER_ID || '' }}
+          MITAMA_THREADS_ACCESS_TOKEN: ${{ matrix.brand == 'mitama' && secrets.MITAMA_THREADS_ACCESS_TOKEN || '' }}
+          MITAMA_THREADS_USER_ID: ${{ matrix.brand == 'mitama' && secrets.MITAMA_THREADS_USER_ID || '' }}
           GH_SECRETS_PAT: ${{ secrets.GH_SECRETS_PAT }}
           GITHUB_REPOSITORY: ${{ github.repository }}

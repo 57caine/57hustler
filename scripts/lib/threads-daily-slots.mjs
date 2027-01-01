@@ -12,8 +12,8 @@ export function planSlot(date,cron,posts){
  // The old PR never reached main. Reassign its unused Lens inventory to future slots.
  const offset=(Date.parse(date)-Date.parse('2026-12-16'))/86400000;
  if(offset<0)return null;
- // Retain the already-live Rakutabi calendar; no new image rights are assumed.
- if(slot.brand==='rakutabi'&&(slot.index!==1||offset%2!==0||offset>14))return null;
+ // Preserve the existing every-other-evening cadence; missing licensed drafts stay missing.
+ if(slot.brand==='rakutabi'&&(slot.index!==1||offset%2!==0))return null;
  if(slot.brand==='lens'&&offset===0&&slot.index===0)return null;
  const day=slot.brand==='lens'?17+offset*2+slot.index:32+offset/2;
  const post=posts.find(p=>p.day===day&&(slot.brand==='rakutabi'||p.brand==='lens'));
@@ -50,4 +50,18 @@ export function selectDueSlot(date,time,event,cron,lens,travel){
   if(plan)return plan;
  }
  return null;
+}
+
+// Automatic runs independently plan each due brand. A delayed trigger never
+// replays yesterday, and a missing or failed brand cannot block another.
+const recoveryCrons = new Set([...lensFallbackCrons,...slots.map(s=>s.cron), '45 3,4,11,12,13 * * *','0 4,12,13 * * *']);
+export function selectDueSlots(date,time,event,cron,lens,travel){
+ if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(time))throw Error('Invalid JST time');
+ if(event!=='workflow_run' && (event!=='schedule'||!recoveryCrons.has(cron)))return [];
+ return slots.flatMap(slot=>{
+   const delay=minutes(time)-minutes(slot.time);
+   if(delay<0||delay>90)return [];
+   const plan=planSlot(date,slot.cron,slot.brand==='lens'?lens:travel);
+   return plan?[plan]:[];
+ });
 }

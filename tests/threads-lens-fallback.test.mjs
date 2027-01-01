@@ -25,3 +25,10 @@ for(const [name,check] of [
  ['primary and fallback target same ID for downstream dedup',()=>assert.deepEqual(select('21:20','schedule','15 12 * * *'),select('21:20','workflow_run',''))],
  ['malformed time rejected',()=>assert.throws(()=>select('25:00'),/Invalid JST time/)]
 ])test(name,check);
+
+import {selectDueSlots,planSlot} from '../scripts/lib/threads-daily-slots.mjs';
+const l=[{brand:'lens',day:52},{brand:'lens',day:51}],r=[{day:40}];
+test('January licensed travel ledger enables next scheduled evening',()=>assert.equal(planSlot('2027-01-01','30 11 * * *',r).status,'ready'));
+test('January missing licensed draft remains missing',()=>assert.equal(planSlot('2027-01-01','30 11 * * *',[]).status,'missing-draft'));
+test('overlap plans both independent brands',()=>assert.deepEqual(selectDueSlots('2027-01-01','21:30','schedule','45 3,4,11,12,13 * * *',[{brand:'lens',day:50}],r).map(p=>p.brand),['rakutabi','lens']));
+test('no past-day nor early replay',()=>assert.deepEqual(selectDueSlots('2027-01-02','00:30','schedule','45 3,4,11,12,13 * * *',l,r),[]));

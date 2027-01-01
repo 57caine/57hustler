@@ -23,6 +23,7 @@ git diff --quiet "$PREV" HEAD -- . \
   :!scripts/lib/threads-api-error.mjs :!scripts/lib/threads-daily-slots.mjs \
   :!scripts/plan-threads-daily.mjs :!scripts/post-rakutabi-hotel-threads.mjs \
   :!tests/rakutabi-hotel-threads.test.mjs :!tests/threads-lens-fallback.test.mjs \
+  :!scripts/post-organic-threads.mjs :!scripts/refresh-threads-token.ts \
   :!scripts/vercel-ignore-lens-navi.sh
 CODE_DIFF=$?
 

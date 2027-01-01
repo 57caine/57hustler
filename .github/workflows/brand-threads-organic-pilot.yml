@@ -1,15 +1,15 @@
 name: ブランド別 Threads 通常投稿（2026年末まで写真の可否を検証）
 on:
   schedule:
-    # Multiple daily opportunities: missed GitHub schedule runs must not mean missed posts.
-    # All times are UTC and remain on the same JST calendar day.
-    - cron: '15 3 * * *' # Lens lunch JST
-    - cron: '30 3 * * *' # Travel lunch JST
-    - cron: '30 11 * * *' # Travel evening JST
-    - cron: '15 12 * * *' # Lens evening JST
+    - cron: '15 3 * * *'
+    - cron: '30 3 * * *'
+    - cron: '30 11 * * *'
+    - cron: '15 12 * * *'
     - cron: '15 1,4,7,10 * * *'
-    - cron: '15 6,8 * * 0'       # Sunday 15:15 and 17:15 JST
-    - cron: '15 12,13 * * 2,4' # Tuesday/Thursday 21:15 and 22:15 JST
+    - cron: '15 6,8 * * 0'
+    - cron: '15 12,13 * * 2,4'
+    - cron: '45 3,4,11,12,13 * * *'
+    - cron: '0 4,12,13 * * *'
   workflow_run:
     workflows: ['価格データ・アフィリエイトリンク自動更新']
     types: [completed]
@@ -26,9 +26,12 @@ concurrency:
   group: brand-threads-organic-pilot
   cancel-in-progress: false
 jobs:
-  post:
+  plan:
     runs-on: ubuntu-latest
     if: ${{ github.event_name != 'workflow_run' || (github.event.workflow_run.event == 'schedule' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main') }}
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      ready: ${{ steps.plan.outputs.ready }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -36,7 +39,8 @@ jobs:
           node-version: '22'
       - name: 原稿在庫の確認（読み取り専用）
         run: node scripts/check-threads-inventory.mjs
-      - name: 公開対象を日付で限定
+        continue-on-error: true
+      - name: 当日公開枠を独立計画
         id: plan
         env:
           SCHEDULE_CRON: ${{ github.event.schedule }}
@@ -155,44 +159,63 @@ jobs:
           else
             echo "publish=false" >> "$GITHUB_OUTPUT"
           fi
-      - name: 通常投稿ドライラン
-        if: ${{ steps.plan.outputs.brand != '' && steps.plan.outputs.publish != 'true' }}
-        run: node scripts/post-organic-threads.mjs --brand "${{ steps.plan.outputs.brand }}" --day "${{ steps.plan.outputs.day }}"
+      - name: 当日枠の計画完了
+        run: echo 'Plan complete'
+  post:
+    needs: plan
+    if: ${{ needs.plan.outputs.ready == 'true' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: 楽旅くん写真URLの事前到達確認（読み取りのみ）
-        if: ${{ steps.plan.outputs.brand == 'rakutabi' }}
+        if: ${{ matrix.brand == 'rakutabi' }}
         continue-on-error: true
-        run: node scripts/audit-rakutabi-hotel-media.mjs --day "${{ steps.plan.outputs.day }}"
+        run: node scripts/audit-rakutabi-hotel-media.mjs --day "${{ matrix.day }}"
       - name: 写真URL事前確認レポートを保存（30日）
-        if: ${{ always() && steps.plan.outputs.brand == 'rakutabi' }}
+        if: ${{ always() && matrix.brand == 'rakutabi' && github.event_name == 'schedule' && github.event.schedule == '30 11 * * *' }}
         continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
-          name: rakutabi-media-preflight-${{ github.run_id }}
+          name: rakutabi-media-preflight-${{ github.run_id }}-${{ matrix.day }}
           path: rakutabi-media-preflight.json
           if-no-files-found: warn
           retention-days: 30
+      - name: 公開直前に当日枠と原稿を再確認
+        env:
+          SCHEDULE_CRON: ${{ github.event.schedule }}
+          EVENT_NAME: ${{ github.event_name }}
+          EXPECTED_BRAND: ${{ matrix.brand }}
+          EXPECTED_DAY: ${{ matrix.day }}
+        run: |
+          node --input-type=module -e 'import {readFileSync} from "node:fs"; import {selectDueSlots} from "./scripts/lib/threads-daily-slots.mjs"; const now=new Date(); const d=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Tokyo"}).format(now); const t=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Tokyo",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(now); const read=p=>JSON.parse(readFileSync(p,"utf8")).posts; if(!selectDueSlots(d,t,process.env.EVENT_NAME,process.env.SCHEDULE_CRON,read("data/organic-threads-posts-20261013.json"),read("data/rakutabi-threads-hotel-posts.json")).some(p=>p.status==="ready"&&p.brand===process.env.EXPECTED_BRAND&&String(p.day)===process.env.EXPECTED_DAY))throw Error("Slot expired or unavailable; no old-slot replay")'
       - name: アカウント・重複を検証して通常投稿
-        if: ${{ github.ref == 'refs/heads/main' && steps.plan.outputs.brand != '' && steps.plan.outputs.publish == 'true' }}
+        if: ${{ github.ref == 'refs/heads/main' }}
         env:
           RAKUTABI_THREADS_USER_ID: ${{ secrets.RAKUTABI_THREADS_USER_ID }}
           RAKUTABI_THREADS_ACCESS_TOKEN: ${{ secrets.RAKUTABI_THREADS_ACCESS_TOKEN }}
           LENS_THREADS_USER_ID: ${{ secrets.LENS_THREADS_USER_ID }}
           LENS_THREADS_ACCESS_TOKEN: ${{ secrets.LENS_THREADS_ACCESS_TOKEN }}
           ENABLE_ORGANIC_THREADS_PUBLISH: 'true'
-        run: node scripts/post-organic-threads.mjs --brand "${{ steps.plan.outputs.brand }}" --day "${{ steps.plan.outputs.day }}" --publish
+        run: node scripts/post-organic-threads.mjs --brand "${{ matrix.brand }}" --day "${{ matrix.day }}" --publish
       - name: 楽旅くん投稿インサイト取得（読み取り専用・失敗しても投稿は止めない）
-        if: ${{ always() && steps.plan.outputs.brand == 'rakutabi' }}
+        if: ${{ always() && matrix.brand == 'rakutabi' }}
         continue-on-error: true
         env:
           RAKUTABI_THREADS_USER_ID: ${{ secrets.RAKUTABI_THREADS_USER_ID }}
           RAKUTABI_THREADS_ACCESS_TOKEN: ${{ secrets.RAKUTABI_THREADS_ACCESS_TOKEN }}
         run: node scripts/rakutabi-threads-insights.mjs
       - name: 投稿インサイトを保存（30日）
-        if: ${{ always() && steps.plan.outputs.brand == 'rakutabi' }}
+        if: ${{ always() && matrix.brand == 'rakutabi' && github.event_name == 'schedule' && github.event.schedule == '30 11 * * *' }}
         continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
-          name: rakutabi-threads-insights-${{ github.run_id }}
+          name: rakutabi-threads-insights-${{ github.run_id }}-${{ matrix.day }}
           path: rakutabi-threads-insights.json
           if-no-files-found: warn
           retention-days: 30

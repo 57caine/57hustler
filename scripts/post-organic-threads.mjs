@@ -9,10 +9,14 @@ const CONFIG={
   lens:{handle:'lens_navi_jp',token:'LENS_THREADS_ACCESS_TOKEN',userId:'LENS_THREADS_USER_ID'},
   mitama:{handle:'mitama.wisdom',token:'MITAMA_THREADS_ACCESS_TOKEN',userId:'MITAMA_THREADS_USER_ID'}
 };
-if(!Object.hasOwn(CONFIG,brand)||!Number.isInteger(day)||day<1||(brand==='rakutabi'&&day>39)) throw new Error('Invalid brand/day');
+if(!Object.hasOwn(CONFIG,brand)||!Number.isInteger(day)||day<1) throw new Error('Invalid brand/day');
 const cfg=CONFIG[brand];
 if (brand === 'rakutabi') {
   // Dedicated hotel-image + reply publisher. Never fall back to TEXT-only format.
+  if(day>39){
+    const ledger=JSON.parse(await readFile(new URL('../data/rakutabi-threads-hotel-posts.json',import.meta.url),'utf8'));
+    if(!ledger.posts.some(p=>p.day===day))throw new Error('No approved future hotel draft');
+  }
   await import('./post-rakutabi-hotel-threads.mjs');
   process.exit(0);
 }
