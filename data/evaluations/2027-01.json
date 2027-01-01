@@ -1,0 +1,93 @@
+{
+  "month": "2027-01",
+  "generatedAt": "2027-01-01T04:05:07.610Z",
+  "metrics": {
+    "period": "2027-01",
+    "夜中のおじさん": {
+      "posts": 0,
+      "duplicateCount": 0,
+      "duplicateRate": "0%"
+    },
+    "コラムbot": {
+      "posts": 0
+    },
+    "価格監視bot": {
+      "total": 0,
+      "success": 0,
+      "failure": 0
+    },
+    "九星気学bot": {
+      "total": 0,
+      "success": 0,
+      "failure": 0
+    },
+    "GitHubActions全体": {
+      "workflowCount": 12,
+      "totalRuns": 12,
+      "successRuns": 9
+    }
+  },
+  "evaluation": "# 57hustler AI社員 月次評価レポート（2027年1月）\n\n## 夜中のおじさん\n**よくできた点**\n- 安定稼働を維持\n\n**改善点**\n- 投稿実績がゼロ。機能確認が必要\n\n**来月への期待**\n- 定期投稿の再開と安定化\n\n---\n\n## コラムbot\n**よくできた点**\n- 体制整備中\n\n**改善点**\n- 実績なし。早期の稼働開始が急務\n\n**来月への期待**\n- コラム配信の本格開始\n\n---\n\n## 価格監視bot\n**よくできた点**\n- 体制準備中\n\n**改善点**\n- 稼働実績がなし\n\n**来月への期待**\n- 監視機能の起動と初期運用\n\n---\n\n## 九星気学bot\n**よくできた点**\n- 導入準備進行\n\n**改善点**\n- 実装・稼働が未実現\n\n**来月への期待**\n- サービス開始と安定稼働\n\n---\n\n## GitHubActions全体\n**よくできた点**\n- 12件の定期実行、75%の成功率を達成\n\n**改善点**\n- 3件の失敗。原因分析が必要\n\n**来月への期待**\n- 成功率90%以上への向上",
+  "workflowBreakdown": {
+    "Growth autonomous triage": {
+      "total": 1,
+      "success": 1,
+      "failure": 0
+    },
+    "AI社員 月次人事評価": {
+      "total": 1,
+      "success": 0,
+      "failure": 0
+    },
+    "MITAMA Threads 投稿（認証確認後のみ公開）": {
+      "total": 1,
+      "success": 0,
+      "failure": 1
+    },
+    "Affiliate evidence report": {
+      "total": 1,
+      "success": 1,
+      "failure": 0
+    },
+    "Growth funnel daily diagnostics": {
+      "total": 1,
+      "success": 1,
+      "failure": 0
+    },
+    "Lens-navi revenue path healthcheck": {
+      "total": 1,
+      "success": 0,
+      "failure": 1
+    },
+    "Morning Brief": {
+      "total": 1,
+      "success": 1,
+      "failure": 0
+    },
+    "Instagram 自動投稿": {
+      "total": 1,
+      "success": 1,
+      "failure": 0
+    },
+    "GA4アナリティクス日次取得": {
+      "total": 1,
+      "success": 1,
+      "failure": 0
+    },
+    "ブランド別 Threads 通常投稿（2026年末まで写真の可否を検証）": {
+      "total": 1,
+      "success": 1,
+      "failure": 0
+    },
+    "価格データ・アフィリエイトリンク自動更新": {
+      "total": 1,
+      "success": 1,
+      "failure": 0
+    },
+    "楽旅くん 楽天トラベルAPI接続確認・宿泊施設データ取得・Vercel公開": {
+      "total": 1,
+      "success": 1,
+      "failure": 0
+    }
+  }
+}
