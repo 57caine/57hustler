@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T01:34:46.443Z",
+  "generatedAt": "2027-01-01T01:51:06.979Z",
   "dataDateRange": {
     "start": "28daysAgo",
     "end": "today"
@@ -13,16 +13,16 @@
       "slug": "dailies-total1-vs-oasys",
       "title": "dailies-total1-vs-oasys",
       "metrics": {
-        "sessions": 17,
-        "bounceRate": 0.23529411764705882,
-        "avgSessionDuration": 140.14858805882355,
+        "sessions": 16,
+        "bounceRate": 0.1875,
+        "avgSessionDuration": 148.9078748125,
         "affiliateClicks": 0
       },
       "flags": [
         "no_affiliate_clicks"
       ],
       "flagLabels": [
-        "セッション17件・affiliate_clickゼロ"
+        "セッション16件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 4,
@@ -72,48 +72,6 @@
         "記事序盤のH2直後にもCTAボタンを1つ追加する"
       ],
       "status": "様子見",
-      "business": "lens-navi",
-      "priority": "low",
-      "source": "auto-ga4"
-    },
-    {
-      "path": "/column/1day-vs-2week-dotchiga-otoku",
-      "slug": "1day-vs-2week-dotchiga-otoku",
-      "title": "1day-vs-2week-dotchiga-otoku",
-      "metrics": {
-        "sessions": 12,
-        "bounceRate": 1,
-        "avgSessionDuration": 1.8397591666666668,
-        "affiliateClicks": 0
-      },
-      "flags": [
-        "bounce_rate_over_90pct",
-        "avg_session_under_10s",
-        "no_affiliate_clicks"
-      ],
-      "flagLabels": [
-        "直帰率100%（閾値90%）",
-        "平均滞在1.8秒（閾値10秒）",
-        "セッション12件・affiliate_clickゼロ"
-      ],
-      "analysis": {
-        "h2Count": 4,
-        "h3Count": 5,
-        "hasAffiliateLinks": false,
-        "ctaCount": 0,
-        "contentChars": 78850
-      },
-      "causes": [
-        "ページが正常にレンダリングされていない可能性（JSXエラー・白画面等）",
-        "検索意図とコンテンツのミスマッチ（期待した情報が冒頭にない）",
-        "アフィリエイトリンク（楽天・A8）が記事に存在しない"
-      ],
-      "suggestions": [
-        "本番URLを実際に開いて表示確認をする。エラーがあればビルドログを確認する",
-        "冒頭3〜4行で結論・要点を先出しし、読者の疑問に即答する構成にする",
-        "関連する楽天またはA8アフィリエイトリンクを記事内に追加する"
-      ],
-      "status": "未対応",
       "business": "lens-navi",
       "priority": "low",
       "source": "auto-ga4"
@@ -187,40 +145,6 @@
       "source": "auto-ga4"
     },
     {
-      "path": "/column/acuvue-zenkindai-hikaku",
-      "slug": "acuvue-zenkindai-hikaku",
-      "title": "acuvue-zenkindai-hikaku",
-      "metrics": {
-        "sessions": 10,
-        "bounceRate": 0.1,
-        "avgSessionDuration": 156.03543960000002,
-        "affiliateClicks": 0
-      },
-      "flags": [
-        "no_affiliate_clicks"
-      ],
-      "flagLabels": [
-        "セッション10件・affiliate_clickゼロ"
-      ],
-      "analysis": {
-        "h2Count": 3,
-        "h3Count": 6,
-        "hasAffiliateLinks": false,
-        "ctaCount": 0,
-        "contentChars": 76173
-      },
-      "causes": [
-        "アフィリエイトリンク（楽天・A8）が記事に存在しない"
-      ],
-      "suggestions": [
-        "関連する楽天またはA8アフィリエイトリンクを記事内に追加する"
-      ],
-      "status": "未対応",
-      "business": "lens-navi",
-      "priority": "low",
-      "source": "auto-ga4"
-    },
-    {
       "path": "/column/eyestrain-stretching-massage-guide",
       "slug": "eyestrain-stretching-massage-guide",
       "title": "眼精疲労のストレッチ・マッサージ完全ガイド｜仕事中にできる即効テクニック",
@@ -255,13 +179,47 @@
       "source": "auto-ga4"
     },
     {
+      "path": "/column/acuvue-zenkindai-hikaku",
+      "slug": "acuvue-zenkindai-hikaku",
+      "title": "acuvue-zenkindai-hikaku",
+      "metrics": {
+        "sessions": 9,
+        "bounceRate": 0.1111111111111111,
+        "avgSessionDuration": 164.801449,
+        "affiliateClicks": 0
+      },
+      "flags": [
+        "no_affiliate_clicks"
+      ],
+      "flagLabels": [
+        "セッション9件・affiliate_clickゼロ"
+      ],
+      "analysis": {
+        "h2Count": 3,
+        "h3Count": 6,
+        "hasAffiliateLinks": false,
+        "ctaCount": 0,
+        "contentChars": 76173
+      },
+      "causes": [
+        "アフィリエイトリンク（楽天・A8）が記事に存在しない"
+      ],
+      "suggestions": [
+        "関連する楽天またはA8アフィリエイトリンクを記事内に追加する"
+      ],
+      "status": "未対応",
+      "business": "lens-navi",
+      "priority": "low",
+      "source": "auto-ga4"
+    },
+    {
       "path": "/column/meta-quest-3-review-2026",
       "slug": "meta-quest-3-review-2026",
       "title": "Meta Quest 3レビュー2026【スペック・できること・買うべき人を徹底解説】",
       "metrics": {
         "sessions": 9,
         "bounceRate": 0.5555555555555556,
-        "avgSessionDuration": 57.805379222222214,
+        "avgSessionDuration": 56.996474111111105,
         "affiliateClicks": 0
       },
       "flags": [
@@ -289,71 +247,83 @@
       "source": "auto-ga4"
     },
     {
-      "path": "/column/1day-contact-nenkan-cost-tsuuhan-vs-store-2026",
-      "slug": "1day-contact-nenkan-cost-tsuuhan-vs-store-2026",
-      "title": "1day-contact-nenkan-cost-tsuuhan-vs-store-2026",
+      "path": "/column/1day-vs-2week-dotchiga-otoku",
+      "slug": "1day-vs-2week-dotchiga-otoku",
+      "title": "1day-vs-2week-dotchiga-otoku",
       "metrics": {
         "sessions": 8,
-        "bounceRate": 0.875,
-        "avgSessionDuration": 206.72071675,
+        "bounceRate": 1,
+        "avgSessionDuration": 1.172958375,
         "affiliateClicks": 0
       },
       "flags": [
+        "bounce_rate_over_90pct",
+        "avg_session_under_10s",
         "no_affiliate_clicks"
       ],
       "flagLabels": [
+        "直帰率100%（閾値90%）",
+        "平均滞在1.2秒（閾値10秒）",
         "セッション8件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 4,
-        "h3Count": 6,
-        "hasAffiliateLinks": true,
-        "ctaCount": 4,
-        "contentChars": 73361
+        "h3Count": 5,
+        "hasAffiliateLinks": false,
+        "ctaCount": 0,
+        "contentChars": 78850
       },
       "causes": [
-        "affiliate_clickイベントが未計測。GA4計測が最近実装されたためデータ蓄積中の可能性がある"
+        "ページが正常にレンダリングされていない可能性（JSXエラー・白画面等）",
+        "検索意図とコンテンツのミスマッチ（期待した情報が冒頭にない）",
+        "アフィリエイトリンク（楽天・A8）が記事に存在しない"
       ],
       "suggestions": [
-        "GA4リアルタイムレポートでリンクを1件クリックし、affiliate_clickイベントが記録されるか確認する"
+        "本番URLを実際に開いて表示確認をする。エラーがあればビルドログを確認する",
+        "冒頭3〜4行で結論・要点を先出しし、読者の疑問に即答する構成にする",
+        "関連する楽天またはA8アフィリエイトリンクを記事内に追加する"
       ],
-      "status": "様子見",
+      "status": "未対応",
       "business": "lens-navi",
       "priority": "low",
       "source": "auto-ga4"
     },
     {
-      "path": "/column/contact-net-kounyu-guide",
-      "slug": "contact-net-kounyu-guide",
-      "title": "コンタクトレンズはネットで買える？処方箋なしでも大丈夫？完全ガイド",
+      "path": "/column/contact-tsuuhan-shohosen-nashi-kanzen-guide",
+      "slug": "contact-tsuuhan-shohosen-nashi-kanzen-guide",
+      "title": "contact-tsuuhan-shohosen-nashi-kanzen-guide",
       "metrics": {
         "sessions": 8,
-        "bounceRate": 0.25,
-        "avgSessionDuration": 31.0670165,
+        "bounceRate": 0.75,
+        "avgSessionDuration": 2.8522935,
         "affiliateClicks": 0
       },
       "flags": [
+        "avg_session_under_10s",
         "no_affiliate_clicks"
       ],
       "flagLabels": [
+        "平均滞在2.9秒（閾値10秒）",
         "セッション8件・affiliate_clickゼロ"
       ],
       "analysis": {
         "h2Count": 4,
-        "h3Count": 2,
+        "h3Count": 4,
         "hasAffiliateLinks": false,
         "ctaCount": 0,
-        "contentChars": 77797
+        "contentChars": 68241
       },
       "causes": [
+        "ページが正常にレンダリングされていない可能性（JSXエラー・白画面等）",
         "アフィリエイトリンク（楽天・A8）が記事に存在しない"
       ],
       "suggestions": [
+        "本番URLを実際に開いて表示確認をする。エラーがあればビルドログを確認する",
         "関連する楽天またはA8アフィリエイトリンクを記事内に追加する"
       ],
       "status": "未対応",
       "business": "lens-navi",
-      "priority": "medium",
+      "priority": "high",
       "source": "auto-ga4"
     }
   ]
